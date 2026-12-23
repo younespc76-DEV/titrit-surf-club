@@ -12,7 +12,7 @@ interface SurfboardModelProps {
 
 function SurfboardModel({ scrollProgress, tiltDeg }: SurfboardModelProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const gltf = useGLTF("/models/titrit-surfboard.glb");
+  const gltf = useGLTF("/models/ouazzi-surfboard.glb");
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
@@ -37,7 +37,7 @@ function SurfboardModel({ scrollProgress, tiltDeg }: SurfboardModelProps) {
   );
 }
 
-useGLTF.preload("/models/titrit-surfboard.glb");
+useGLTF.preload("/models/ouazzi-surfboard.glb");
 
 export default function SurfboardCanvas({
   scrollProgress,

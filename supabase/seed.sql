@@ -1,5 +1,5 @@
 -- =============================================================================
--- TITRIT SURF CLUB — DEVELOPMENT-ONLY SEED DATA
+-- OUAZZI SURF CLUB — DEVELOPMENT-ONLY SEED DATA
 -- WARNING: Do NOT run this file in production. Contains concept placeholders
 -- with NULL pricing and no invented customer reviews or credentials.
 -- =============================================================================

@@ -26,7 +26,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: `/journal/${article.slug}`,
-    title: `${tLoc(article.title, loc)} — TITRIT SURF CLUB Journal`,
+    title: `${tLoc(article.title, loc)} — OUAZZI SURF CLUB Journal`,
     description: tLoc(article.excerpt, loc),
     ogImage: article.coverImage,
   });
@@ -54,7 +54,7 @@ export default async function JournalArticlePage({
     datePublished: article.publishedAt,
     publisher: {
       "@type": "Organization",
-      name: "TITRIT SURF CLUB",
+      name: "OUAZZI SURF CLUB",
     },
   };
 

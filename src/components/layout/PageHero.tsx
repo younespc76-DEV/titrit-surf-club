@@ -1,5 +1,5 @@
 import { Link } from "@/i18n/navigation";
-import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
 
 interface PageHeroProps {
   eyebrow: string;
@@ -36,7 +36,7 @@ export function PageHero({
       </div>
 
       {/* Concept A Star Watermark */}
-      <TitritStar
+      <OuazziStar
         className="pointer-events-none absolute end-10 top-24 h-44 w-44 text-[#E9B65C] opacity-15"
         color="#E9B65C"
       />
@@ -65,7 +65,7 @@ export function PageHero({
         <div className="max-w-4xl space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <span className="eyebrow inline-flex items-center gap-2 text-[#E9B65C]">
-              <TitritStar className="h-3.5 w-3.5" color="#E9B65C" />
+              <OuazziStar className="h-3.5 w-3.5" color="#E9B65C" />
               <span>{eyebrow}</span>
             </span>
             {badge && <ConceptBadge label={badge} />}

@@ -15,7 +15,7 @@ const LazySurfboardCanvas = dynamic(() => import("./SurfboardCanvas"), {
     <div className="flex h-full w-full items-center justify-center">
       <img
         src="/images/surfboard-static.webp"
-        alt="TITRIT SURF CLUB custom 7'2 surfboard studio preview"
+        alt="OUAZZI SURF CLUB custom 7'2 surfboard studio preview"
         width={760}
         height={1080}
         className="h-full max-h-[460px] w-auto object-contain"
@@ -99,7 +99,7 @@ export function SurfboardSection() {
       >
         <img
           src="/images/surfboard-static.webp"
-          alt="TITRIT SURF CLUB custom 7'2 cream, Atlantic blue, and terracotta concept surfboard"
+          alt="OUAZZI SURF CLUB custom 7'2 cream, Atlantic blue, and terracotta concept surfboard"
           width={760}
           height={1080}
           className="h-[420px] w-auto object-contain sm:h-[480px]"
@@ -241,7 +241,7 @@ export function SurfboardSection() {
             <div className="border border-[#CBC6BC] bg-[#FAF8F3] p-6">
               <span className="eyebrow block text-[#974722]">CUSTOM QUIVER CONCEPT</span>
               <p className="mt-2 text-[15px] leading-relaxed text-[#17252B]">
-                Planned to join our Taghazout board rack once TITRIT SURF CLUB opens its doors.
+                Planned to join our Taghazout board rack once OUAZZI SURF CLUB opens its doors.
               </p>
               <Link
                 href="/surf/rentals"

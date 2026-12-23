@@ -15,7 +15,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/privacy",
-    title: "Privacy Policy Template — TITRIT SURF CLUB",
+    title: "Privacy Policy Template — OUAZZI SURF CLUB",
     description:
       "Draft privacy notice template aligned with Moroccan Law No. 09-08 (CNDP) and international privacy standards — pending formal legal review before launch.",
   });
@@ -35,7 +35,7 @@ export default async function PrivacyPage({
       <PageHero
         eyebrow="Legal Template · Pre-Launch Review Required"
         title="Privacy Policy"
-        subtitle="Prepared as a structured compliance template for TITRIT SURF CLUB ahead of legal counsel review under Moroccan Law No. 09-08 (CNDP) and international regulations."
+        subtitle="Prepared as a structured compliance template for OUAZZI SURF CLUB ahead of legal counsel review under Moroccan Law No. 09-08 (CNDP) and international regulations."
         image="/images/cta-night-atlantic.webp"
         imageAlt="Calm starry Atlantic horizon in Taghazout"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
@@ -69,7 +69,7 @@ export default async function PrivacyPage({
               2. Data Collected &amp; Minimization
             </h2>
             <p>
-              During pre-launch mode, TITRIT SURF CLUB collects only the information you voluntarily
+              During pre-launch mode, OUAZZI SURF CLUB collects only the information you voluntarily
               submit via Reservation Interest, Contact, or Newsletter forms (name, email, optional
               phone/WhatsApp, country, preferred stay preferences, and explicit marketing consent
               flag). No payment card information is collected or stored on this website.

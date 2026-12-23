@@ -1,6 +1,6 @@
-# TITRIT SURF CLUB — Implementation Plan
+# OUAZZI SURF CLUB — Implementation Plan
 
-**Brand:** TITRIT SURF CLUB (Amazigh: **ⵜⵉⵜⵔⵉⵜ** — *"star"* in Tamazight)  
+**Brand:** OUAZZI SURF CLUB (Amazigh: **ⵡⴰⵣⵣⵉ** — *"star"* in Tamazight)  
 **Location:** Taghazout, Morocco (Future Project — Default `SITE_MODE=prelaunch`)  
 **Primary Slogan:** *"Follow your star. Ride your wave."*  
 **Secondary Slogans:** *"Come for the waves. Stay for the people."* · *"An Atlantic escape with an Amazigh soul."* · *"More than a surf camp."* · *"Find your rhythm."* · *"Your next adventure starts here."*
@@ -9,7 +9,7 @@
 
 ## 1. Strategic & Architectural Overview
 
-TITRIT SURF CLUB is designed as an Awwwards-level editorial hospitality & surf culture web platform built with a production-grade full-stack architecture that cleanly separates **Pre-Launch Mode** (`SITE_MODE=prelaunch`, default) from **Live Operational Mode** (`SITE_MODE=live`).
+OUAZZI SURF CLUB is designed as an Awwwards-level editorial hospitality & surf culture web platform built with a production-grade full-stack architecture that cleanly separates **Pre-Launch Mode** (`SITE_MODE=prelaunch`, default) from **Live Operational Mode** (`SITE_MODE=live`).
 
 ### Core Business Integrity Guardrails
 - **No fabricated operational data**: Never invent an opening date, confirmed hostel address, room inventory count, verified pricing, reviews, instructor bios/certifications, or real hostel interior photos.
@@ -27,7 +27,7 @@ TITRIT SURF CLUB is designed as an Awwwards-level editorial hospitality & surf c
 | **Styling** | Tailwind CSS + Custom CSS Design Tokens | Coastal editorial typography, Atlantic/Sand/Terracotta/Gold palette, RTL support |
 | **Internationalization** | `next-intl` | Full EN (default), FR, AR (RTL) translations, localized metadata & hreflang |
 | **Motion** | GSAP + ScrollTrigger + Lenis + `motion` (React) | Brand intro, staggered reveals, parallax, SVG waves, horizontal storytelling, reduced-motion safe |
-| **3D / WebGL** | Three.js + React Three Fiber + Drei | Lazy-loaded interactive custom TITRIT GLB surfboard + static WebP fallback |
+| **3D / WebGL** | Three.js + React Three Fiber + Drei | Lazy-loaded interactive custom OUAZZI GLB surfboard + static WebP fallback |
 | **Icons** | `lucide-react` + bespoke geometric Amazigh/star SVG icons | Clean, consistent minimal iconography |
 | **Backend & DB** | Next.js Route Handlers + Supabase (PostgreSQL, Auth, Storage, RLS) | Relational schema, transactional booking RPCs, role-based access control |
 | **Validation & Forms** | Zod + React Hook Form | Shared client/server validation, spam protection, rate limiting |
@@ -42,7 +42,7 @@ TITRIT SURF CLUB is designed as an Awwwards-level editorial hospitality & surf c
 - **Atlantic Blue:** `#123F49` (primary brand depth, ocean anchors, dark interactive elements)
 - **Warm Sand:** `#F5EFE4` (editorial canvas, sun-baked warmth)
 - **Terracotta:** `#C66B43` (Moroccan earth accents, hover states, highlights)
-- **Starlight Gold:** `#E9B65C` (Titrit star motif, prestige accents, night transitions)
+- **Starlight Gold:** `#E9B65C` (Ouazzi star motif, prestige accents, night transitions)
 - **Midnight Blue:** `#17252B` (cinematic intro, night sky CTA, primary ink)
 - **Off White:** `#FAF8F3` (high-contrast reading surface, crisp spacing)
 
@@ -50,11 +50,11 @@ TITRIT SURF CLUB is designed as an Awwwards-level editorial hospitality & surf c
 - **Editorial Headings:** `Playfair Display` (expressive serif, high contrast, oversized scale)
 - **UI & Body:** `Manrope` (geometric humanist sans-serif)
 - **Arabic Script:** `Noto Sans Arabic` (clean modern Arabic legibility in RTL)
-- **Amazigh Script:** `Noto Sans Tifinagh` (authentic `ⵜⵉⵜⵔⵉⵜ` rendering across platforms)
+- **Amazigh Script:** `Noto Sans Tifinagh` (authentic `ⵡⴰⵣⵣⵉ` rendering across platforms)
 
 ### Logo Suite (`public/branding/`)
 Proposed brand identity pending owner approval and trademark checks:
-- Original four-point Titrit star intersecting minimalist Atlantic wave arcs and Amazigh diamond geometry.
+- Original four-point Ouazzi star intersecting minimalist Atlantic wave arcs and Amazigh diamond geometry.
 - Full deliverables: Primary, Horizontal, Vertical, Icon-only, Monochrome, Light, Dark — in both **SVG** and **transparent PNG**, plus Favicon (`icon.svg`, `favicon.ico`, `apple-touch-icon.png`), Social Avatar, and Open Graph image (`og-image.png`).
 - Documented in `BRAND_GUIDELINES.md`.
 
@@ -72,7 +72,7 @@ Proposed brand identity pending owner approval and trademark checks:
 - `/experiences` — Lifestyle, Moroccan gastronomy, yoga, excursions
 - `/explore` — Verified Taghazout & Atlantic coast guide with interactive destination map (Taghazout Beach, Anchor Point, Panorama Beach, Hash Point, Banana Beach, Tamraght, Imsouane, Paradise Valley, Agadir)
 - `/gallery` — Masonry visual gallery with category filters, lightbox, keyboard/swipe controls & concept/real badges
-- `/about` — Brand story, Amazigh heritage (`ⵜⵉⵜⵔⵉⵜ`), values & pre-launch roadmap
+- `/about` — Brand story, Amazigh heritage (`ⵡⴰⵣⵣⵉ`), values & pre-launch roadmap
 - `/journal` & `/journal/[slug]` — Editorial SEO journal (6 verified articles)
 - `/booking` — 8-step reservation engine (pre-launch interest mode & live transactional booking architecture)
 - `/contact` — Contact form, pre-launch inquiry channels, dynamic configured social/WhatsApp links
@@ -95,7 +95,7 @@ Proposed brand identity pending owner approval and trademark checks:
 ## 6. Phased Execution & Quality Gates
 
 1. **Phase 1 — Discovery:** Environment audit, verified Taghazout facts, Git init, `IMPLEMENTATION_PLAN.md`, `TASKS.md`.
-2. **Phase 2 — Branding & Assets:** Bespoke SVG/PNG logo suite, `BRAND_GUIDELINES.md`, original AI-generated editorial concept photography (converted to optimized WebP/AVIF), lightweight looping hero video via FFmpeg, custom sculpted `.glb` 3D TITRIT surfboard + static fallback, `ASSETS.md`.
+2. **Phase 2 — Branding & Assets:** Bespoke SVG/PNG logo suite, `BRAND_GUIDELINES.md`, original AI-generated editorial concept photography (converted to optimized WebP/AVIF), lightweight looping hero video via FFmpeg, custom sculpted `.glb` 3D OUAZZI surfboard + static fallback, `ASSETS.md`.
 3. **Phase 3 — Frontend Foundation:** Next.js App Router + strict TS + Tailwind v4 + `next-intl` (EN/FR/AR RTL) + centralized business config (`src/config/site.ts`) + design system UI primitives + Navigation & Footer.
 4. **Phase 4 — Homepage:** All 15 bespoke editorial sections with authentic copy and transparent pre-launch framing.
 5. **Phase 5 — Motion & 3D:** GSAP + ScrollTrigger + Lenis + Star-to-Wave session-once intro + R3F lazy-loaded GLB surfboard + static/reduced-motion fallbacks.

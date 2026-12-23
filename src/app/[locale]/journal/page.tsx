@@ -19,7 +19,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/journal",
-    title: "Atlantic Journal — Taghazout Surf & Travel Guides | TITRIT SURF CLUB",
+    title: "Atlantic Journal — Taghazout Surf & Travel Guides | OUAZZI SURF CLUB",
     description:
       "Fact-checked guides to surfing in Taghazout, packing for Morocco, Amazigh heritage, choosing your first surfboard, and planning an Atlantic coast holiday.",
   });

@@ -1,6 +1,6 @@
-# TITRIT SURF CLUB — Secure Administrator Provisioning Guide
+# OUAZZI SURF CLUB — Secure Administrator Provisioning Guide
 
-TITRIT SURF CLUB **never** includes hardcoded administrator accounts, default passwords, or client-side bypass routes. Follow this procedure to provision the first `owner` account securely using Supabase Authentication and PostgreSQL Row Level Security.
+OUAZZI SURF CLUB **never** includes hardcoded administrator accounts, default passwords, or client-side bypass routes. Follow this procedure to provision the first `owner` account securely using Supabase Authentication and PostgreSQL Row Level Security.
 
 ## 1. Apply Database Migrations
 Run the migrations in order against your Supabase PostgreSQL instance:
@@ -22,7 +22,7 @@ INSERT INTO public.profiles (id, role_id, full_name, email, preferred_locale, is
 VALUES (
   '<SUPABASE_AUTH_USER_UUID>',
   'owner',
-  'TITRIT Owner',
+  'OUAZZI Owner',
   '<OWNER_VERIFIED_EMAIL>',
   'en',
   true

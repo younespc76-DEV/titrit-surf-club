@@ -4,11 +4,11 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/animations/Reveal";
-import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept A — Section 01 / THE TITRIT SPIRIT (Warm Sand #F5EFE4)
+ * Concept A — Section 01 / THE OUAZZI SPIRIT (Warm Sand #F5EFE4)
  */
 export function BrandIntroSection() {
   const t = useTranslations("intro");
@@ -27,7 +27,7 @@ export function BrandIntroSection() {
           <div className="flex flex-col gap-7 pt-2 lg:col-span-5">
             <Reveal>
               <div className="flex items-center gap-2.5">
-                <TitritStar className="h-4 w-4" color="#974722" />
+                <OuazziStar className="h-4 w-4" color="#974722" />
                 <span className="eyebrow text-[#974722]">01 / {t("eyebrow")}</span>
               </div>
             </Reveal>
@@ -55,19 +55,19 @@ export function BrandIntroSection() {
             <Reveal delay={0.18}>
               <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-[#CBC6BC] pt-6">
                 <div>
-                  <span className="eyebrow block text-[#49473F]">AMAZIGH WORD</span>
+                  <span className="eyebrow block text-[#49473F]">AMAZIGH ROOTS</span>
                   <span className="mt-1 block font-display text-2xl font-semibold text-[#123F49]">
-                    <span className="font-tifinagh font-normal">ⵜⵉⵜⵔⵉⵜ</span> · TITRIT
+                    <span className="font-tifinagh font-normal">ⵡⴰⵣⵣⵉ</span> · OUAZZI
                   </span>
                 </div>
                 <div>
-                  <span className="eyebrow block text-[#49473F]">MEANING</span>
+                  <span className="eyebrow block text-[#49473F]">GUIDING EMBLEM</span>
                   <span className="mt-1 block font-headline text-3xl italic text-[#17252B] rtl:not-italic">
                     {locale === "fr"
-                      ? "Étoile Guide"
+                      ? "Étoile Atlantique"
                       : locale === "ar"
-                        ? "النجمة الهادية"
-                        : "Guiding Star"}
+                        ? "نجمة الأطلسي"
+                        : "Atlantic Star"}
                   </span>
                 </div>
               </div>

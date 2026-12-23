@@ -20,9 +20,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/packages",
-    title: "Surf Packages Concepts — TITRIT SURF CLUB | Taghazout, Morocco",
+    title: "Surf Packages Concepts — OUAZZI SURF CLUB | Taghazout, Morocco",
     description:
-      "Compare future TITRIT SURF CLUB stay & surf concepts: Surf & Stay, Beginner Surf Week, Advanced Surf Adventure, Digital Nomad Stay, Surf & Yoga Retreat, and Weekend Escape.",
+      "Compare future OUAZZI SURF CLUB stay & surf concepts: Surf & Stay, Beginner Surf Week, Advanced Surf Adventure, Digital Nomad Stay, Surf & Yoga Retreat, and Weekend Escape.",
   });
 }
 

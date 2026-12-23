@@ -19,7 +19,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/surf/lessons",
-    title: "Surf Lessons & Coaching — TITRIT SURF CLUB Taghazout",
+    title: "Surf Lessons & Coaching — OUAZZI SURF CLUB Taghazout",
     description:
       "Beginner surf lessons and intermediate surf coaching planned in Taghazout, Morocco. Group and private formats tailored to your Atlantic progression.",
   });

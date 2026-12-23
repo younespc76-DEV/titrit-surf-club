@@ -7,7 +7,7 @@ import { ArrowDown, PauseCircle, PlayCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
-import { TitritStar } from "@/components/ui/BrandMarks";
+import { OuazziStar } from "@/components/ui/BrandMarks";
 import { MagneticWrap } from "@/components/animations/Reveal";
 import type { Locale } from "@/types/domain";
 
@@ -69,7 +69,7 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      aria-label="TITRIT SURF CLUB Hero"
+      aria-label="OUAZZI SURF CLUB Hero"
       className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#17252B] text-[#FAF8F3]"
     >
       {/* Background Media Layer */}
@@ -107,7 +107,7 @@ export function HeroSection() {
       </div>
 
       {/* Concept A Large Subtle Four-Point Star Watermark */}
-      <TitritStar
+      <OuazziStar
         className="pointer-events-none absolute end-6 top-24 h-44 w-44 text-[#E9B65C] opacity-20 sm:end-12 sm:h-64 sm:w-64"
         color="#E9B65C"
       />

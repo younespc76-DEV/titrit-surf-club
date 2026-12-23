@@ -18,9 +18,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/experiences",
-    title: "Lifestyle & Experiences — TITRIT SURF CLUB Taghazout",
+    title: "Lifestyle & Experiences — OUAZZI SURF CLUB Taghazout",
     description:
-      "Discover the planned daily rhythm at TITRIT SURF CLUB: Moroccan rooftop breakfasts, mint tea rituals, community dinners, coastal yoga, Paradise Valley excursions, and Amazigh culture.",
+      "Discover the planned daily rhythm at OUAZZI SURF CLUB: Moroccan rooftop breakfasts, mint tea rituals, community dinners, coastal yoga, Paradise Valley excursions, and Amazigh culture.",
   });
 }
 

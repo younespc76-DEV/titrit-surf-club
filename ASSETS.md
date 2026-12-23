@@ -1,27 +1,27 @@
-# TITRIT SURF CLUB — Visual, 3D & Media Asset Registry
+# OUAZZI SURF CLUB — Visual, 3D & Media Asset Registry
 
-> **Transparency Notice:** Because TITRIT SURF CLUB is a future hospitality project currently in **pre-launch mode**, all hostel interior visuals and brand mood photographs are **illustrative concept assets** created for art direction and storytelling. They are explicitly labeled in the user interface and must not be represented as photographs of an already-operating hostel. Real Moroccan destination and cultural photographs are locally cached from verified Creative Commons commercial-use sources with full attribution below.
+> **Transparency Notice:** Because OUAZZI SURF CLUB is a future hospitality project currently in **pre-launch mode**, all hostel interior visuals and brand mood photographs are **illustrative concept assets** created for art direction and storytelling. They are explicitly labeled in the user interface and must not be represented as photographs of an already-operating hostel. Real Moroccan destination and cultural photographs are locally cached from verified Creative Commons commercial-use sources with full attribution below.
 
 ---
 
 ## 1. Original Brand Identity Assets (`public/branding/`)
 
-Created specifically for **TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ)** — proposed brand identity pending owner approval and trademark checks.
+Created specifically for **OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ)** — proposed brand identity pending owner approval and trademark checks.
 
-- `titrit-logo-primary.svg` / `.png`
-- `titrit-logo-horizontal.svg` / `.png`
-- `titrit-logo-vertical.svg` / `.png`
-- `titrit-icon.svg` / `.png`
-- `titrit-icon-light.svg` / `.png`
-- `titrit-logo-light.svg` / `.png`
-- `titrit-logo-dark.svg` / `.png`
-- `titrit-logo-monochrome-dark.svg` / `.png`
-- `titrit-logo-monochrome-light.svg` / `.png`
+- `ouazzi-logo-primary.svg` / `.png`
+- `ouazzi-logo-horizontal.svg` / `.png`
+- `ouazzi-logo-vertical.svg` / `.png`
+- `ouazzi-icon.svg` / `.png`
+- `ouazzi-icon-light.svg` / `.png`
+- `ouazzi-logo-light.svg` / `.png`
+- `ouazzi-logo-dark.svg` / `.png`
+- `ouazzi-logo-monochrome-dark.svg` / `.png`
+- `ouazzi-logo-monochrome-light.svg` / `.png`
 - `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`
 - `social-avatar.png` (1080×1080)
 - `og-image.png` (1200×630)
 
-**License:** Original project work created for TITRIT SURF CLUB.
+**License:** Original project work created for OUAZZI SURF CLUB.
 
 ---
 
@@ -29,15 +29,15 @@ Created specifically for **TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ)** — proposed 
 
 | File | Description | Technical Specs | Origin & License |
 | :--- | :--- | :--- | :--- |
-| `public/models/titrit-surfboard.glb` | Custom sculpted 7'2" TITRIT mid-length surfboard with thruster fins, cedar stringer, cream body, Atlantic Blue tail, Terracotta Amazigh diamond band, and Starlight Gold Titrit star emblem | Binary glTF 2.0 · 1,746 vertices · 3,196 triangles · 111 KB | Original procedural 3D model built via `scripts/generate-surfboard-glb.py` for TITRIT SURF CLUB |
-| `public/textures/titrit-surfboard-albedo.webp` | Reference PBR albedo map (deck & bottom UV layout) | 1024×1024 WebP | Original project work |
+| `public/models/ouazzi-surfboard.glb` | Custom sculpted 7'2" OUAZZI mid-length surfboard with thruster fins, cedar stringer, cream body, Atlantic Blue tail, Terracotta Amazigh diamond band, and Starlight Gold Ouazzi star emblem | Binary glTF 2.0 · 1,746 vertices · 3,196 triangles · 111 KB | Original procedural 3D model built via `scripts/generate-surfboard-glb.py` for OUAZZI SURF CLUB |
+| `public/textures/ouazzi-surfboard-albedo.webp` | Reference PBR albedo map (deck & bottom UV layout) | 1024×1024 WebP | Original project work |
 | `public/images/surfboard-static.webp` | Studio-lit static surfboard fallback render for non-WebGL / low-power / reduced-motion devices | 960×1200 WebP (38 KB) | Original project work |
 
 ---
 
 ## 3. Original Generated Editorial & Concept Imagery (`public/images/` & `public/videos/`)
 
-Generated specifically for TITRIT SURF CLUB's pre-launch concept presentation and optimized locally to WebP / compressed H.264 & VP9 video:
+Generated specifically for OUAZZI SURF CLUB's pre-launch concept presentation and optimized locally to WebP / compressed H.264 & VP9 video:
 
 | File | Usage | UI Labeling | Format / Size |
 | :--- | :--- | :--- | :--- |

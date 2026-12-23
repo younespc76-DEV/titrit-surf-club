@@ -18,7 +18,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/surf/rentals",
-    title: "Surfboard & Wetsuit Rentals — TITRIT SURF CLUB Taghazout",
+    title: "Surfboard & Wetsuit Rentals — OUAZZI SURF CLUB Taghazout",
     description:
       "Future surfboard quiver and wetsuit rental concepts in Taghazout: soft-tops, mid-lengths, single-fin longboards, shortboards, and seasonal 3/2 & 4/3 wetsuits.",
   });
@@ -32,7 +32,7 @@ const QUIVER_SPEC_ROWS = [
     notes: "High buoyancy, forgiving rails, leash & wax included",
   },
   {
-    category: "TITRIT Mid-Lengths & Eggs",
+    category: "OUAZZI Mid-Lengths & Eggs",
     sizes: "6'10\" – 7'8\"",
     idealFor: "Progressing intermediates & cruising Banana Point",
     notes: "Easy paddle glide with smooth drawn-out turns",
@@ -150,7 +150,7 @@ export default async function SurfRentalsPage({
         </div>
       </section>
 
-      {/* Embed interactive 3D custom TITRIT concept surfboard right on the Rentals page too! */}
+      {/* Embed interactive 3D custom OUAZZI concept surfboard right on the Rentals page too! */}
       <SurfboardSection />
       <FinalCtaSection />
     </>

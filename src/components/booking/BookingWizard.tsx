@@ -19,7 +19,7 @@ import { ACCOMMODATIONS } from "@/content/accommodations";
 import { SURF_PACKAGES } from "@/content/surf-and-packages";
 import { isPrelaunch } from "@/config/site";
 import { calculateNights, cn, tLoc } from "@/lib/utils";
-import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 const OPTIONAL_ACTIVITY_OPTIONS = [
@@ -670,7 +670,7 @@ export function BookingWizard() {
               <CheckCircle2 className="h-8 w-8" />
             </div>
             <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#A44F2C] uppercase">
-              <TitritStar className="h-3.5 w-3.5" color="#C66B43" />
+              <OuazziStar className="h-3.5 w-3.5" color="#C66B43" />
               <span>{t("referenceLabel")}: {result.referenceCode}</span>
             </div>
             <h2 className="font-editorial text-3xl text-[#17252B] sm:text-4xl">

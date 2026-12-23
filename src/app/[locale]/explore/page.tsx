@@ -19,7 +19,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/explore",
-    title: "Explore Taghazout & Morocco's Atlantic Coast — TITRIT SURF CLUB",
+    title: "Explore Taghazout & Morocco's Atlantic Coast — OUAZZI SURF CLUB",
     description:
       "Verified Taghazout surf spot guide, interactive map, distances, and travel logistics: Anchor Point, Panorama Beach, Hash Point, Banana Beach, Tamraght, Imsouane, Paradise Valley & Agadir.",
   });

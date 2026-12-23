@@ -21,9 +21,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/stay",
-    title: "Stay Concepts — TITRIT SURF CLUB | Surf Hostel Taghazout, Morocco",
+    title: "Stay Concepts — OUAZZI SURF CLUB | Surf Hostel Taghazout, Morocco",
     description:
-      "Explore illustrative architectural accommodation concepts for TITRIT SURF CLUB in Taghazout: cedar dormitories, private double rooms, twin rooms, premium suites, communal spaces, and rooftop terrace.",
+      "Explore illustrative architectural accommodation concepts for OUAZZI SURF CLUB in Taghazout: cedar dormitories, private double rooms, twin rooms, premium suites, communal spaces, and rooftop terrace.",
   });
 }
 
@@ -49,7 +49,7 @@ export default async function StayPage({
         title={t("headline")}
         subtitle={t("subtitle")}
         image="/images/stay-rooftop-terrace-concept.webp"
-        imageAlt="Illustrative architectural concept of TITRIT SURF CLUB rooftop terrace"
+        imageAlt="Illustrative architectural concept of OUAZZI SURF CLUB rooftop terrace"
         badge={tCommon("prelaunchBadge")}
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Stay" }]}
       />

@@ -21,7 +21,7 @@ export async function POST(request: Request) {
       {
         error: "PRELAUNCH_MODE_ACTIVE",
         message:
-          "Live confirmed bookings and payments are disabled while TITRIT SURF CLUB is in pre-launch mode. Please submit via /api/interest instead.",
+          "Live confirmed bookings and payments are disabled while OUAZZI SURF CLUB is in pre-launch mode. Please submit via /api/interest instead.",
       },
       { status: 409 }
     );

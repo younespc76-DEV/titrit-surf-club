@@ -1,4 +1,4 @@
-# TITRIT SURF CLUB — Final QA, Testing & Performance Report
+# OUAZZI SURF CLUB — Final QA, Testing & Performance Report
 
 **Date:** December 23, 2026  
 **Build Target:** Next.js 16.5.3 (App Router, Turbopack), React 19.3.1, TypeScript 5.9.3 (strict), Tailwind CSS 4.3.5, `next-intl` 4.17.5, GSAP 3.15.1, Lenis 1.3.32, Three.js 0.188.0 + React Three Fiber 9.8.2  
@@ -53,7 +53,7 @@ Captured and manually inspected across all required views:
 - `13-homepage-final-cta.png`
 
 ### Issues Caught & Fixed During Visual Inspection Passes
-1. **3D Surfboard Embedded Texture CSP Block:** Initial Playwright inspection scrolling to the 3D surfboard caught that `connect-src` blocked Three.js `blob:` texture decoding for `titrit-surfboard.glb`. Updated `next.config.ts` CSP (`connect-src 'self' blob: data:`) and pulled camera framing (`z=4.15`, `scale=0.96`) so the full custom textured surfboard renders crisp nose-to-tail with zero console errors.
+1. **3D Surfboard Embedded Texture CSP Block:** Initial Playwright inspection scrolling to the 3D surfboard caught that `connect-src` blocked Three.js `blob:` texture decoding for `ouazzi-surfboard.glb`. Updated `next.config.ts` CSP (`connect-src 'self' blob: data:`) and pulled camera framing (`z=4.15`, `scale=0.96`) so the full custom textured surfboard renders crisp nose-to-tail with zero console errors.
 2. **Duplicate Sub-Page Headings:** Removed repeated section headers on `/gallery`, `/explore`, and `/faq` where `PageHero` already introduced the page.
 3. **Arabic RTL Typographic Polish:** Added `rtl:not-italic` on display headlines so Arabic script sits cleanly upright, flipped the hero contrast scrim via `rtl:bg-gradient-to-l`, and ensured technical English admin documentation blocks maintain clean punctuation directionality.
 4. **Lighthouse 100/100 A11y & SEO Fixes:** Fixed `<dl>` semantic `<dt>/<dd>` nesting in `SurfboardSection.tsx`, aligned the language switcher's visible text with its accessible name in `SiteHeader.tsx`, and deferred desktop hero video hydration until after crisp WebP poster paint.
@@ -77,7 +77,7 @@ Captured and manually inspected across all required views:
 - [x] Session-once opening animation plays (<2s) and transitions smoothly into hero.
 - [x] Hero text reveals, video pause toggle, and scroll cue work.
 - [x] Scroll-triggered reveals & parallax animations work and clean up GSAP contexts cleanly.
-- [x] Interactive 3D GLB surfboard renders with custom TITRIT cream/Atlantic/terracotta/gold texture and drag/scroll controls.
+- [x] Interactive 3D GLB surfboard renders with custom OUAZZI cream/Atlantic/terracotta/gold texture and drag/scroll controls.
 - [x] Static 3D fallback (`surfboard-static.webp`) and manual toggle work cleanly.
 - [x] `prefers-reduced-motion: reduce` skips intro animation and uses static hero/3D views.
 - [x] Animations never hijack scrolling or block navigation.
@@ -129,7 +129,7 @@ Captured and manually inspected across all required views:
 - Authentic photography of completed rooms/rooftop (replacing illustrative concepts) and verified surf instructor profiles/certifications
 
 ### Remaining Owner Approvals
-- Final approval & OMPIC/international trademark clearance on the proposed **TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ)** logo suite (`BRAND_GUIDELINES.md`)
+- Final approval & OMPIC/international trademark clearance on the proposed **OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ)** logo suite (`BRAND_GUIDELINES.md`)
 - Review of `Privacy Policy` (`/privacy`) and `Terms & Conditions` (`/terms`) templates by qualified Moroccan legal counsel, including mandatory **CNDP Law No. 09-08** data-processing filings
 - Review of CC BY-SA 4.0 Wikimedia Commons destination photos listed in `ASSETS.md` (optional replacement with owner-commissioned photography prior to launch)
 

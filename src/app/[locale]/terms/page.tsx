@@ -15,9 +15,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/terms",
-    title: "Terms & Conditions Template — TITRIT SURF CLUB",
+    title: "Terms & Conditions Template — OUAZZI SURF CLUB",
     description:
-      "Draft pre-launch and future hospitality terms template for TITRIT SURF CLUB — pending formal legal review before commercial launch.",
+      "Draft pre-launch and future hospitality terms template for OUAZZI SURF CLUB — pending formal legal review before commercial launch.",
   });
 }
 
@@ -35,7 +35,7 @@ export default async function TermsPage({
       <PageHero
         eyebrow="Legal Template · Pre-Launch Review Required"
         title="Terms & Conditions"
-        subtitle="Structured pre-launch and future hospitality terms template for TITRIT SURF CLUB — to be reviewed and finalized by qualified legal counsel before commercial operations."
+        subtitle="Structured pre-launch and future hospitality terms template for OUAZZI SURF CLUB — to be reviewed and finalized by qualified legal counsel before commercial operations."
         image="/images/cta-night-atlantic.webp"
         imageAlt="Starry Atlantic night sky over Taghazout"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
@@ -58,7 +58,7 @@ export default async function TermsPage({
               1. Pre-Launch Project Status
             </h2>
             <p>
-              While <code>SITE_MODE</code> is set to <code>prelaunch</code>, TITRIT SURF CLUB is an
+              While <code>SITE_MODE</code> is set to <code>prelaunch</code>, OUAZZI SURF CLUB is an
               upcoming hospitality project. Accommodation visuals, surf packages, and descriptions
               are illustrative concepts subject to refinement prior to opening. Submitting a
               Reservation Interest form creates no legally binding reservation or payment obligation.
@@ -91,7 +91,7 @@ export default async function TermsPage({
           <section className="space-y-3">
             <h2 className="font-editorial text-2xl text-[#17252B]">4. Intellectual Property</h2>
             <p>
-              The proposed TITRIT SURF CLUB identity, original 3D models, custom copy, and website
+              The proposed OUAZZI SURF CLUB identity, original 3D models, custom copy, and website
               design are proprietary project assets pending final owner approval and trademark
               registration. Third-party Creative Commons destination photographs retain their
               respective attributions documented in <code>ASSETS.md</code>.

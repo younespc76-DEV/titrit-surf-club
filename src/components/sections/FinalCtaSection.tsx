@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
-import { TitritStar } from "@/components/ui/BrandMarks";
+import { OuazziStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
@@ -88,7 +88,7 @@ export function FinalCtaSection() {
       </div>
 
       <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-5 text-center sm:px-8 lg:px-16">
-        <TitritStar className="mb-8 h-16 w-16 sm:h-20 sm:w-20" color="#E9B65C" />
+        <OuazziStar className="mb-8 h-16 w-16 sm:h-20 sm:w-20" color="#E9B65C" />
 
         <p className="mb-4 font-headline text-2xl italic text-[#E9B65C] sm:text-4xl rtl:not-italic">
           {locale === "fr"

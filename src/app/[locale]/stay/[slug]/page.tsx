@@ -27,7 +27,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: `/stay/${room.slug}`,
-    title: `${tLoc(room.name, loc)} — TITRIT SURF CLUB Taghazout`,
+    title: `${tLoc(room.name, loc)} — OUAZZI SURF CLUB Taghazout`,
     description: tLoc(room.description, loc),
     ogImage: room.heroImage,
   });

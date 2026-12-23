@@ -20,10 +20,10 @@ export function buildInterestConfirmationEmail(params: {
   const isAr = params.locale === "ar";
 
   const subject = isFr
-    ? `TITRIT SURF CLUB — Intérêt enregistré (${params.referenceCode})`
+    ? `OUAZZI SURF CLUB — Intérêt enregistré (${params.referenceCode})`
     : isAr
-      ? `TITRIT SURF CLUB — تم تسجيل اهتمامك (${params.referenceCode})`
-      : `TITRIT SURF CLUB — Reservation Interest Received (${params.referenceCode})`;
+      ? `OUAZZI SURF CLUB — تم تسجيل اهتمامك (${params.referenceCode})`
+      : `OUAZZI SURF CLUB — Reservation Interest Received (${params.referenceCode})`;
 
   const greeting = isFr
     ? `Bonjour ${params.fullName},`
@@ -32,19 +32,19 @@ export function buildInterestConfirmationEmail(params: {
       : `Hello ${params.fullName},`;
 
   const bodyLine = isFr
-    ? `Merci pour votre intérêt pour TITRIT SURF CLUB à Taghazout. Ceci est une inscription pré-lancement sans engagement et sans paiement.`
+    ? `Merci pour votre intérêt pour OUAZZI SURF CLUB à Taghazout. Ceci est une inscription pré-lancement sans engagement et sans paiement.`
     : isAr
-      ? `شكراً لتسجيل اهتمامك في TITRIT SURF CLUB في تاغازوت. هذا التسجيل مخصّص لمرحلة ما قبل الافتتاح وهو غير مُلزم ولا يتضمن أي دفع.`
-      : `Thank you for registering your early interest with TITRIT SURF CLUB in Taghazout, Morocco. Because we are currently in pre-launch, this is a non-binding inquiry with no payment charged.`;
+      ? `شكراً لتسجيل اهتمامك في OUAZZI SURF CLUB في تاغازوت. هذا التسجيل مخصّص لمرحلة ما قبل الافتتاح وهو غير مُلزم ولا يتضمن أي دفع.`
+      : `Thank you for registering your early interest with OUAZZI SURF CLUB in Taghazout, Morocco. Because we are currently in pre-launch, this is a non-binding inquiry with no payment charged.`;
 
   const dir = isAr ? "rtl" : "ltr";
 
-  const text = `${greeting}\n\n${bodyLine}\n\nReference: ${params.referenceCode}\nDates: ${params.checkIn} -> ${params.checkOut}\nConcept: ${params.accommodationName}\n\nFollow your star. Ride your wave.\nTITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ) · Taghazout, Morocco`;
+  const text = `${greeting}\n\n${bodyLine}\n\nReference: ${params.referenceCode}\nDates: ${params.checkIn} -> ${params.checkOut}\nConcept: ${params.accommodationName}\n\nFollow your star. Ride your wave.\nOUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) · Taghazout, Morocco`;
 
   const html = `
     <div dir="${dir}" style="font-family: Georgia, serif; background:#F5EFE4; color:#17252B; padding:32px; max-width:600px; margin:0 auto;">
       <div style="border-bottom:1px solid #C66B43; padding-bottom:16px; margin-bottom:24px;">
-        <p style="margin:0; font-size:12px; letter-spacing:3px; color:#123F49; font-family:Arial,sans-serif; text-transform:uppercase;">TITRIT SURF CLUB · ⵜⵉⵜⵔⵉⵜ</p>
+        <p style="margin:0; font-size:12px; letter-spacing:3px; color:#123F49; font-family:Arial,sans-serif; text-transform:uppercase;">OUAZZI SURF CLUB · ⵡⴰⵣⵣⵉ</p>
         <h1 style="margin:8px 0 0; font-size:26px; font-weight:500;">Follow your star. Ride your wave.</h1>
       </div>
       <p style="font-family:Arial,sans-serif; font-size:15px; line-height:1.6;">${greeting}</p>

@@ -1,7 +1,7 @@
 """
 Renders crisp high-DPI transparent PNG brand logo assets, favicon.ico,
 apple-touch-icon.png, social-avatar.png (1080x1080), and og-image.png (1200x630)
-for TITRIT SURF CLUB using Pillow vector geometry + Georgia/Segoe typography.
+for OUAZZI SURF CLUB using Pillow vector geometry + Georgia/Segoe typography.
 """
 import math
 from pathlib import Path
@@ -50,7 +50,7 @@ def draw_wave(draw, x0, x1, y, amp, phase, width, color):
     draw.line(pts, fill=color, width=width, joint="curve")
 
 def draw_emblem(draw, ox, oy, s, palette):
-    """Draws the TITRIT emblem at origin (ox, oy) scaled by s (base 120x120)."""
+    """Draws the OUAZZI emblem at origin (ox, oy) scaled by s (base 120x120)."""
     arch_col, dia_col, star_col, dot_col, wave1_col, wave2_col, base_col = palette
     # Amazigh arch facets
     draw.line([(ox + 22 * s, oy + 60 * s), (ox + 50 * s, oy + 32 * s)], fill=arch_col, width=max(2, int(2.2 * s)))
@@ -58,7 +58,7 @@ def draw_emblem(draw, ox, oy, s, palette):
     # Flanking diamonds
     draw_diamond(draw, ox + 26 * s, oy + 44 * s, 4.2 * s, dia_col)
     draw_diamond(draw, ox + 94 * s, oy + 44 * s, 4.2 * s, dia_col)
-    # 4-point Titrit star
+    # 4-point Ouazzi star
     draw_star(draw, ox + 60 * s, oy + 44 * s, 30 * s, 6.2 * s, star_col)
     r_dot = 3 * s
     draw.ellipse([ox + 60 * s - r_dot, oy + 44 * s - r_dot, ox + 60 * s + r_dot, oy + 44 * s + r_dot], fill=dot_col)
@@ -82,7 +82,7 @@ def render_primary_lockup(filename, palette, text_col, sub_col):
     d.line([(326, 68), (326, 252)], fill=(text_col[0], text_col[1], text_col[2], 65), width=2)
     f_main = font(SERIF, 114)
     f_sub = font(SANS_BOLD, 30)
-    d.text((374, 62), "T I T R I T", fill=text_col, font=f_main)
+    d.text((374, 62), "O U A Z Z I", fill=text_col, font=f_main)
     d.text((380, 206), "S U R F   C L U B   ·   T A G H A Z O U T", fill=sub_col, font=f_sub)
     img.save(BRAND_DIR / filename, "PNG")
 
@@ -93,7 +93,7 @@ def render_horizontal(filename):
     draw_emblem(d, 16, 16, 1.56, PAL_COLOR)
     f_main = font(SERIF, 84)
     f_sub = font(SANS_BOLD, 24)
-    d.text((236, 36), "T I T R I T", fill=MIDNIGHT, font=f_main)
+    d.text((236, 36), "O U A Z Z I", fill=MIDNIGHT, font=f_main)
     d.text((240, 140), "S U R F   C L U B   ·   M O R O C C O", fill=ATLANTIC, font=f_sub)
     img.save(BRAND_DIR / filename, "PNG")
 
@@ -104,7 +104,7 @@ def render_vertical(filename):
     draw_emblem(d, 250, 28, 2.5, PAL_COLOR)
     f_main = font(SERIF, 108)
     f_sub = font(SANS_BOLD, 28)
-    t1 = "T I T R I T"
+    t1 = "O U A Z Z I"
     b1 = d.textbbox((0, 0), t1, font=f_main)
     d.text(((W - (b1[2] - b1[0])) / 2, 365), t1, fill=MIDNIGHT, font=f_main)
     t2 = "S U R F   C L U B"
@@ -133,7 +133,7 @@ def render_social_avatar():
     draw_emblem(d, 210, 125, 5.5, PAL_LIGHT)
     f_main = font(SERIF, 104)
     f_sub = font(SANS_BOLD, 28)
-    t1 = "T I T R I T"
+    t1 = "O U A Z Z I"
     b1 = d.textbbox((0, 0), t1, font=f_main)
     d.text(((S - (b1[2] - b1[0])) / 2, 795), t1, fill=OFFWHITE, font=f_main)
     t2 = "S U R F   C L U B"
@@ -181,7 +181,7 @@ def render_og_image():
     f_sub = font(SANS, 22)
 
     d.text((500, 152), "T A G H A Z O U T ,   M O R O C C O", fill=GOLD, font=f_eyebrow)
-    d.text((496, 198), "TITRIT", fill=OFFWHITE, font=f_title)
+    d.text((496, 198), "OUAZZI", fill=OFFWHITE, font=f_title)
     d.text((500, 294), "S U R F   C L U B", fill=SAND, font=font(SANS_BOLD, 26))
     d.line([(500, 348), (640, 348)], fill=TERRACOTTA, width=3)
     d.text((500, 376), "Follow your star. Ride your wave.", fill=OFFWHITE, font=f_slogan)
@@ -190,16 +190,16 @@ def render_og_image():
     img.convert("RGB").save(BRAND_DIR / "og-image.png", "PNG", optimize=True)
 
 if __name__ == "__main__":
-    render_primary_lockup("titrit-logo-primary.png", PAL_COLOR, MIDNIGHT, ATLANTIC)
-    render_primary_lockup("titrit-logo-light.png", PAL_LIGHT, OFFWHITE, SAND)
-    render_primary_lockup("titrit-logo-dark.png", PAL_DARK, MIDNIGHT, MIDNIGHT)
-    render_primary_lockup("titrit-logo-monochrome-dark.png", PAL_MONO_DARK, MIDNIGHT, MIDNIGHT)
-    render_primary_lockup("titrit-logo-monochrome-light.png", PAL_MONO_LIGHT, OFFWHITE, OFFWHITE)
-    render_horizontal("titrit-logo-horizontal.png")
-    render_vertical("titrit-logo-vertical.png")
-    render_icon("titrit-icon.png", PAL_COLOR, 512)
-    render_icon("titrit-icon-light.png", PAL_LIGHT, 512)
+    render_primary_lockup("ouazzi-logo-primary.png", PAL_COLOR, MIDNIGHT, ATLANTIC)
+    render_primary_lockup("ouazzi-logo-light.png", PAL_LIGHT, OFFWHITE, SAND)
+    render_primary_lockup("ouazzi-logo-dark.png", PAL_DARK, MIDNIGHT, MIDNIGHT)
+    render_primary_lockup("ouazzi-logo-monochrome-dark.png", PAL_MONO_DARK, MIDNIGHT, MIDNIGHT)
+    render_primary_lockup("ouazzi-logo-monochrome-light.png", PAL_MONO_LIGHT, OFFWHITE, OFFWHITE)
+    render_horizontal("ouazzi-logo-horizontal.png")
+    render_vertical("ouazzi-logo-vertical.png")
+    render_icon("ouazzi-icon.png", PAL_COLOR, 512)
+    render_icon("ouazzi-icon-light.png", PAL_LIGHT, 512)
     render_social_avatar()
     render_favicon_and_touch()
     render_og_image()
-    print("OK rendered complete TITRIT PNG brand suite, favicon.ico, social-avatar.png, and og-image.png")
+    print("OK rendered complete OUAZZI PNG brand suite, favicon.ico, social-avatar.png, and og-image.png")

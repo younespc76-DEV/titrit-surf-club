@@ -9,7 +9,7 @@ import type { Locale } from "@/types/domain";
 
 /**
  * Concept A Monumental Editorial Footer
- * - Giant 112px Space Grotesk TITRIT wordmark anchor
+ * - Giant 112px Space Grotesk OUAZZI wordmark anchor
  * - Clean uppercase horizontal navigation & info links
  * - Preserves dynamic configured contact/social links & language switcher
  */
@@ -30,13 +30,13 @@ export function SiteFooter() {
         <div className="flex flex-col justify-between gap-12 border-b border-[#FAF8F3]/15 pb-14 lg:flex-row lg:items-end">
           <div>
             <span className="eyebrow mb-3 block text-[#E9B65C]">
-              TAGHAZOUT · MOROCCO · <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span>
+              TAGHAZOUT · MOROCCO · <span className="font-tifinagh tracking-normal">ⵡⴰⵣⵣⵉ</span>
             </span>
             <Link
               href="/"
               className="block font-display text-6xl leading-[0.9] font-bold tracking-[-0.03em] text-[#FAF8F3] uppercase sm:text-8xl lg:text-[7rem]"
             >
-              TITRIT
+              OUAZZI
             </Link>
             <p className="mt-4 font-headline text-2xl italic text-[#FAF8F3]/90 rtl:not-italic">
               {t("slogan")}
@@ -115,7 +115,7 @@ export function SiteFooter() {
           </div>
 
           <div className="flex flex-wrap items-center gap-4">
-            <span>TITRIT SURF CLUB — {siteConfig.mode === "prelaunch" ? "COMING SOON" : "TAGHAZOUT"}</span>
+            <span>OUAZZI SURF CLUB — {siteConfig.mode === "prelaunch" ? "COMING SOON" : "TAGHAZOUT"}</span>
             <div className="flex items-center gap-1.5 border-s border-[#FAF8F3]/20 ps-4">
               {(["en", "fr", "ar"] as const).map((code, idx) => (
                 <span key={code} className="inline-flex items-center gap-1.5">

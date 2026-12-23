@@ -10,7 +10,7 @@ import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept A — Section 06 / LIFE AT TITRIT (Warm Sand #F5EFE4)
+ * Concept A — Section 06 / LIFE AT OUAZZI (Warm Sand #F5EFE4)
  */
 export function LifestyleStorySection() {
   const t = useTranslations("lifestyleSection");

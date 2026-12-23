@@ -1,15 +1,15 @@
 # =============================================================================
-# TITRIT SURF CLUB — Example Nginx Reverse Proxy Configuration (Ubuntu + HTTPS)
-# Replace "titritsurfclub.example.ma" with your verified production domain.
-# Install at: /etc/nginx/sites-available/titrit-surf-club
+# OUAZZI SURF CLUB — Example Nginx Reverse Proxy Configuration (Ubuntu + HTTPS)
+# Replace "ouazzisurfclub.example.ma" with your verified production domain.
+# Install at: /etc/nginx/sites-available/ouazzi-surf-club
 # =============================================================================
 
-limit_req_zone $binary_remote_addr zone=titrit_api:10m rate=15r/m;
+limit_req_zone $binary_remote_addr zone=ouazzi_api:10m rate=15r/m;
 
 server {
     listen 80;
     listen [::]:80;
-    server_name titritsurfclub.example.ma www.titritsurfclub.example.ma;
+    server_name ouazzisurfclub.example.ma www.ouazzisurfclub.example.ma;
 
     # Allow Let's Encrypt ACME challenge
     location /.well-known/acme-challenge/ {
@@ -17,28 +17,28 @@ server {
     }
 
     location / {
-        return 301 https://titritsurfclub.example.ma$request_uri;
+        return 301 https://ouazzisurfclub.example.ma$request_uri;
     }
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name www.titritsurfclub.example.ma;
+    server_name www.ouazzisurfclub.example.ma;
 
-    ssl_certificate /etc/letsencrypt/live/titritsurfclub.example.ma/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/titritsurfclub.example.ma/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/ouazzisurfclub.example.ma/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ouazzisurfclub.example.ma/privkey.pem;
 
-    return 301 https://titritsurfclub.example.ma$request_uri;
+    return 301 https://ouazzisurfclub.example.ma$request_uri;
 }
 
 server {
     listen 443 ssl http2;
     listen [::]:443 ssl http2;
-    server_name titritsurfclub.example.ma;
+    server_name ouazzisurfclub.example.ma;
 
-    ssl_certificate /etc/letsencrypt/live/titritsurfclub.example.ma/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/titritsurfclub.example.ma/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/ouazzisurfclub.example.ma/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/ouazzisurfclub.example.ma/privkey.pem;
     ssl_protocols TLSv1.2 TLSv1.3;
     ssl_prefer_server_ciphers off;
     ssl_session_timeout 1d;
@@ -72,7 +72,7 @@ server {
 
     # Stricter rate limiting on public API write routes
     location /api/ {
-        limit_req zone=titrit_api burst=10 nodelay;
+        limit_req zone=ouazzi_api burst=10 nodelay;
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
         proxy_set_header Host $host;

@@ -16,9 +16,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/gallery",
-    title: "Visual Gallery — TITRIT SURF CLUB Taghazout",
+    title: "Visual Gallery — OUAZZI SURF CLUB Taghazout",
     description:
-      "Browse authentic Taghazout & Moroccan coastal photography alongside clearly labeled TITRIT SURF CLUB architectural accommodation concepts.",
+      "Browse authentic Taghazout & Moroccan coastal photography alongside clearly labeled OUAZZI SURF CLUB architectural accommodation concepts.",
   });
 }
 

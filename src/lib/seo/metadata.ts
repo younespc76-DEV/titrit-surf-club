@@ -80,7 +80,7 @@ export function buildOrganizationJsonLd() {
     name: siteConfig.brand.name,
     alternateName: siteConfig.brand.amazighName,
     url: baseUrl,
-    logo: `${baseUrl}/branding/titrit-logo-primary.png`,
+    logo: `${baseUrl}/branding/ouazzi-logo-primary.png`,
     slogan: siteConfig.brand.primarySlogan,
     description:
       "Future surf hostel, surf club, and coastal travel community rooted in Amazigh heritage in Taghazout, Morocco.",

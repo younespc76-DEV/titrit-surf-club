@@ -1,4 +1,4 @@
-# TITRIT SURF CLUB — PostgreSQL Database Architecture
+# OUAZZI SURF CLUB — PostgreSQL Database Architecture
 
 The relational schema lives in:
 - `supabase/migrations/0001_initial_schema.sql` — 30 tables, primary/foreign keys, `CHECK` constraints, indexes, and automatic `updated_at` triggers.

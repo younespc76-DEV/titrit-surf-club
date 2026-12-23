@@ -1,6 +1,6 @@
-# TITRIT SURF CLUB — Ubuntu Production Deployment Guide
+# OUAZZI SURF CLUB — Ubuntu Production Deployment Guide
 
-> **Safety Reminder:** Never modify a live production server, firewall, or DNS records without explicit owner authorization. Replace all placeholder domains (`titritsurfclub.example.ma`) and environment credentials with verified production values.
+> **Safety Reminder:** Never modify a live production server, firewall, or DNS records without explicit owner authorization. Replace all placeholder domains (`ouazzisurfclub.example.ma`) and environment credentials with verified production values.
 
 ---
 
@@ -14,9 +14,9 @@ sudo apt install -y curl git build-essential nginx ufw certbot python3-certbot-n
 Create a dedicated non-root application user:
 
 ```bash
-sudo adduser --disabled-password --gecos "" titrit
-sudo mkdir -p /var/www/titrit-surf-club
-sudo chown -R titrit:titrit /var/www/titrit-surf-club
+sudo adduser --disabled-password --gecos "" ouazzi
+sudo mkdir -p /var/www/ouazzi-surf-club
+sudo chown -R ouazzi:ouazzi /var/www/ouazzi-surf-club
 ```
 
 ---
@@ -35,9 +35,9 @@ npm -v
 ## 3. Project Cloning & Dependency Installation
 
 ```bash
-sudo -u titrit git clone <YOUR_PRIVATE_REPO_URL> /var/www/titrit-surf-club
-cd /var/www/titrit-surf-club
-sudo -u titrit npm ci --no-audit --no-fund
+sudo -u ouazzi git clone <YOUR_PRIVATE_REPO_URL> /var/www/ouazzi-surf-club
+cd /var/www/ouazzi-surf-club
+sudo -u ouazzi npm ci --no-audit --no-fund
 ```
 
 ---
@@ -47,13 +47,13 @@ sudo -u titrit npm ci --no-audit --no-fund
 Copy the template and populate real credentials securely (`chmod 600`):
 
 ```bash
-sudo -u titrit cp .env.example .env.local
-sudo -u titrit nano .env.local
-sudo chmod 600 /var/www/titrit-surf-club/.env.local
+sudo -u ouazzi cp .env.example .env.local
+sudo -u ouazzi nano .env.local
+sudo chmod 600 /var/www/ouazzi-surf-club/.env.local
 ```
 
 Mandatory production keys:
-- `NEXT_PUBLIC_SITE_URL=https://titritsurfclub.example.ma`
+- `NEXT_PUBLIC_SITE_URL=https://ouazzisurfclub.example.ma`
 - `NEXT_PUBLIC_SITE_MODE=prelaunch` (keep `prelaunch` until property, legal terms, and rates are confirmed)
 - `NEXT_PUBLIC_SUPABASE_URL`
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
@@ -71,8 +71,8 @@ Provision the initial `owner` account using `docs/ADMIN_SETUP.md`.
 ## 5. Production Build
 
 ```bash
-cd /var/www/titrit-surf-club
-sudo -u titrit npm run build
+cd /var/www/ouazzi-surf-club
+sudo -u ouazzi npm run build
 ```
 
 ---
@@ -81,18 +81,18 @@ sudo -u titrit npm run build
 
 ### Option A: systemd Service (Recommended on Ubuntu LTS)
 
-Create `/etc/systemd/system/titrit-surf-club.service`:
+Create `/etc/systemd/system/ouazzi-surf-club.service`:
 
 ```ini
 [Unit]
-Description=TITRIT SURF CLUB Next.js Production Server
+Description=OUAZZI SURF CLUB Next.js Production Server
 After=network.target
 
 [Service]
 Type=simple
-User=titrit
-WorkingDirectory=/var/www/titrit-surf-club
-EnvironmentFile=/var/www/titrit-surf-club/.env.local
+User=ouazzi
+WorkingDirectory=/var/www/ouazzi-surf-club
+EnvironmentFile=/var/www/ouazzi-surf-club/.env.local
 Environment=NODE_ENV=production
 Environment=PORT=3000
 Environment=HOSTNAME=127.0.0.1
@@ -101,7 +101,7 @@ Restart=always
 RestartSec=5
 StandardOutput=journal
 StandardError=journal
-SyslogIdentifier=titrit-surf-club
+SyslogIdentifier=ouazzi-surf-club
 
 [Install]
 WantedBy=multi-user.target
@@ -111,16 +111,16 @@ Enable and start:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemctl enable --now titrit-surf-club
-sudo systemctl status titrit-surf-club
+sudo systemctl enable --now ouazzi-surf-club
+sudo systemctl status ouazzi-surf-club
 ```
 
 ### Option B: PM2
 
 ```bash
 sudo npm install -g pm2
-sudo -u titrit pm2 start npm --name "titrit-surf-club" -- start
-sudo -u titrit pm2 save
+sudo -u ouazzi pm2 start npm --name "ouazzi-surf-club" -- start
+sudo -u ouazzi pm2 save
 pm2 startup systemd
 ```
 
@@ -130,15 +130,15 @@ pm2 startup systemd
 
 1. Copy the example configuration from `docs/nginx.conf.example`:
    ```bash
-   sudo cp /var/www/titrit-surf-club/docs/nginx.conf.example /etc/nginx/sites-available/titrit-surf-club
-   sudo nano /etc/nginx/sites-available/titrit-surf-club   # Replace placeholder domain
-   sudo ln -s /etc/nginx/sites-available/titrit-surf-club /etc/nginx/sites-enabled/
+   sudo cp /var/www/ouazzi-surf-club/docs/nginx.conf.example /etc/nginx/sites-available/ouazzi-surf-club
+   sudo nano /etc/nginx/sites-available/ouazzi-surf-club   # Replace placeholder domain
+   sudo ln -s /etc/nginx/sites-available/ouazzi-surf-club /etc/nginx/sites-enabled/
    sudo rm -f /etc/nginx/sites-enabled/default
    ```
 2. Configure Domain DNS records (`A` and optional `AAAA` records for `@` and `www` pointing to your Ubuntu server public IP).
 3. Issue TLS certificate via Certbot:
    ```bash
-   sudo certbot --nginx -d titritsurfclub.example.ma -d www.titritsurfclub.example.ma
+   sudo certbot --nginx -d ouazzisurfclub.example.ma -d www.ouazzisurfclub.example.ma
    sudo nginx -t && sudo systemctl reload nginx
    ```
 4. Verify automatic renewal timer:
@@ -167,7 +167,7 @@ Port `3000` remains bound strictly to `127.0.0.1` and is never exposed directly 
 
 ```bash
 docker compose up -d --build
-docker compose logs -f titrit-web
+docker compose logs -f ouazzi-web
 ```
 
 ---
@@ -176,33 +176,33 @@ docker compose logs -f titrit-web
 
 ### Log Inspection
 ```bash
-sudo journalctl -u titrit-surf-club -n 100 --no-pager
+sudo journalctl -u ouazzi-surf-club -n 100 --no-pager
 sudo tail -n 100 /var/log/nginx/error.log
 ```
 
 ### Backup Strategy
 - **Database:** Enable automated daily Supabase PITR/snapshots AND schedule encrypted `pg_dump` exports to off-server storage.
-- **Media:** Mirror Supabase Storage buckets and local `/var/www/titrit-surf-club/public/` assets daily.
-- **Config:** Back up `/etc/nginx/sites-available/titrit-surf-club` and encrypted `.env.local` in a secure secrets vault.
+- **Media:** Mirror Supabase Storage buckets and local `/var/www/ouazzi-surf-club/public/` assets daily.
+- **Config:** Back up `/etc/nginx/sites-available/ouazzi-surf-club` and encrypted `.env.local` in a secure secrets vault.
 
 ### Zero-Friction Updates
 ```bash
-cd /var/www/titrit-surf-club
-sudo -u titrit git fetch origin
-sudo -u titrit git checkout main
-sudo -u titrit git pull --ff-only
-sudo -u titrit npm ci --no-audit --no-fund
-sudo -u titrit npm run build
-sudo systemctl restart titrit-surf-club
+cd /var/www/ouazzi-surf-club
+sudo -u ouazzi git fetch origin
+sudo -u ouazzi git checkout main
+sudo -u ouazzi git pull --ff-only
+sudo -u ouazzi npm ci --no-audit --no-fund
+sudo -u ouazzi npm run build
+sudo systemctl restart ouazzi-surf-club
 curl -fsS http://127.0.0.1:3000/api/health
 ```
 
 ### Rollback Procedure
 ```bash
-cd /var/www/titrit-surf-club
-sudo -u titrit git log --oneline -n 5
-sudo -u titrit git checkout <PREVIOUS_KNOWN_GOOD_COMMIT>
-sudo -u titrit npm ci --no-audit --no-fund
-sudo -u titrit npm run build
-sudo systemctl restart titrit-surf-club
+cd /var/www/ouazzi-surf-club
+sudo -u ouazzi git log --oneline -n 5
+sudo -u ouazzi git checkout <PREVIOUS_KNOWN_GOOD_COMMIT>
+sudo -u ouazzi npm ci --no-audit --no-fund
+sudo -u ouazzi npm run build
+sudo systemctl restart ouazzi-surf-club
 ```

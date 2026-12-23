@@ -1,12 +1,12 @@
 """
-Generates Concept A's custom sculpted 3D TITRIT SURF CLUB mid-length twin/thruster surfboard
+Generates Concept A's custom sculpted 3D OUAZZI SURF CLUB mid-length twin/thruster surfboard
 as a spec-compliant binary glTF 2.0 (.glb) model matching Concept A's exact visual identity:
 - Cream / Off-White body (#FAF8F3)
 - Deep Atlantic Blue nose dip (#123F49)
 - Terracotta twin vertical racing stripes (#C66B43)
 - Midnight Blue Amazigh geometric diamond waist band (#17252B) with Starlight Gold diamonds (#E9B65C)
-- Sculpted Starlight Gold four-point Titrit star (#E9B65C)
-- Bold Space-Grotesk-style TITRIT wordmark
+- Sculpted Starlight Gold four-point Ouazzi star (#E9B65C)
+- Bold Space-Grotesk-style OUAZZI wordmark
 - Matching Warm Sand studio static fallback (public/images/surfboard-static.webp)
 """
 import io
@@ -74,7 +74,7 @@ def build_surfboard_texture():
                 fill=(23, 37, 43),
             )
 
-        # 4. Sculpted Starlight Gold Four-Point Titrit Star centered above waist band (y ~ 372)
+        # 4. Sculpted Starlight Gold Four-Point Ouazzi Star centered above waist band (y ~ 372)
         sy = 374
         R = 64 if half_idx == 0 else 50
         r = 14 if half_idx == 0 else 11
@@ -88,12 +88,12 @@ def build_surfboard_texture():
         r_in = 5
         draw.ellipse([cx - r_in, sy - r_in, cx + r_in, sy + r_in], fill=(250, 248, 243))
 
-        # 5. Bold TITRIT Wordmark below waist band (y ~ 668) on Deck
+        # 5. Bold OUAZZI Wordmark below waist band (y ~ 668) on Deck
         if half_idx == 0:
             # Clean cream nameplate clearing the terracotta stripes right behind the wordmark
             draw.rectangle([cx - 118, 646, cx + 118, 718], fill=(250, 248, 243))
             f_title = load_font(SANS_BOLD, 48)
-            title = "T I T R I T"
+            title = "O U A Z Z I"
             bbox = draw.textbbox((0, 0), title, font=f_title)
             tw = bbox[2] - bbox[0]
             draw.text((cx - tw / 2, 654), title, fill=(18, 63, 73), font=f_title)
@@ -102,7 +102,7 @@ def build_surfboard_texture():
         draw.rectangle([x0 + 22, 0, x0 + 30, H], fill=(23, 37, 43))
         draw.rectangle([x1 - 30, 0, x1 - 22, H], fill=(23, 37, 43))
 
-    tex_webp = TEX_DIR / "titrit-surfboard-albedo.webp"
+    tex_webp = TEX_DIR / "ouazzi-surfboard-albedo.webp"
     img.save(tex_webp, "WEBP", quality=90, method=6)
     buf = io.BytesIO()
     img.save(buf, format="PNG", optimize=True)
@@ -237,22 +237,22 @@ def write_glb(path: Path, positions, normals, uvs, indices, png_bytes: bytes):
     xs, ys, zs = [p[0] for p in positions], [p[1] for p in positions], [p[2] for p in positions]
 
     gltf = {
-        "asset": {"version": "2.0", "generator": "TITRIT Concept A Surfboard Builder"},
+        "asset": {"version": "2.0", "generator": "OUAZZI Concept A Surfboard Builder"},
         "scene": 0,
-        "scenes": [{"name": "TitritSurfboardScene", "nodes": [0]}],
-        "nodes": [{"name": "TitritSurfboard", "mesh": 0}],
+        "scenes": [{"name": "OuazziSurfboardScene", "nodes": [0]}],
+        "nodes": [{"name": "OuazziSurfboard", "mesh": 0}],
         "meshes": [{
-            "name": "TitritConceptASurfboard",
+            "name": "OuazziConceptASurfboard",
             "primitives": [{"attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2}, "indices": 3, "material": 0}],
         }],
         "materials": [{
-            "name": "TitritResinGloss",
+            "name": "OuazziResinGloss",
             "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0.04, "roughnessFactor": 0.2},
             "doubleSided": True,
         }],
         "textures": [{"sampler": 0, "source": 0}],
         "samplers": [{"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}],
-        "images": [{"bufferView": 4, "mimeType": "image/png", "name": "TitritBoardConceptA"}],
+        "images": [{"bufferView": 4, "mimeType": "image/png", "name": "OuazziBoardConceptA"}],
         "buffers": [{"byteLength": len(bin_blob)}],
         "bufferViews": [
             {"buffer": 0, "byteOffset": off_pos, "byteLength": len(pos_bytes), "target": 34962},
@@ -324,5 +324,5 @@ def build_static_fallback(png_bytes: bytes):
 if __name__ == "__main__":
     png_bytes = build_surfboard_texture()
     mesh = build_surfboard_mesh()
-    write_glb(MODEL_DIR / "titrit-surfboard.glb", *mesh, png_bytes)
+    write_glb(MODEL_DIR / "ouazzi-surfboard.glb", *mesh, png_bytes)
     build_static_fallback(png_bytes)

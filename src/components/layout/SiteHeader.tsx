@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { isPrelaunch, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { TitritEmblemMark, TitritStar } from "@/components/ui/BrandMarks";
+import { OuazziEmblemMark, OuazziStar } from "@/components/ui/BrandMarks";
 import { MagneticWrap } from "@/components/animations/Reveal";
 import type { Locale } from "@/types/domain";
 
@@ -53,7 +53,7 @@ export function SiteHeader() {
     setMenuOpen(false);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("titrit_locale", nextLocale);
+        localStorage.setItem("ouazzi_locale", nextLocale);
       } catch {
         // ignore storage errors
       }
@@ -90,18 +90,18 @@ export function SiteHeader() {
         )}
       >
         <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between gap-4 px-5 sm:px-8 lg:px-16">
-          {/* Concept A Custom TITRIT Logo: 4-point star + wave + Space Grotesk wordmark */}
+          {/* Concept A Custom OUAZZI Logo: 4-point star + wave + Space Grotesk wordmark */}
           <Link
             href="/"
             className="group flex items-center gap-3.5"
           >
-            <TitritEmblemMark
+            <OuazziEmblemMark
               waveColor={solidHeader ? "#123F49" : "#FAF8F3"}
               className="h-10 w-10 shrink-0 transition-transform duration-200 group-hover:rotate-45"
             />
             <div className="flex flex-col leading-none">
               <span className="font-display text-2xl font-bold tracking-[0.14em] uppercase">
-                TITRIT
+                OUAZZI
               </span>
               <span
                 className={cn(
@@ -109,7 +109,7 @@ export function SiteHeader() {
                   solidHeader ? "text-[#49473F]" : "text-[#FAF8F3]/90"
                 )}
               >
-                SURF CLUB · <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span>
+                SURF CLUB · <span className="font-tifinagh tracking-normal">ⵡⴰⵣⵣⵉ</span>
               </span>
             </div>
           </Link>
@@ -249,9 +249,9 @@ export function SiteHeader() {
         >
           <div className="space-y-8">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#E9B65C] uppercase">
-              <TitritStar className="h-3.5 w-3.5" />
+              <OuazziStar className="h-3.5 w-3.5" />
               <span>
-                {siteConfig.brand.location} · <span className="font-tifinagh">ⵜⵉⵜⵔⵉⵜ</span>
+                {siteConfig.brand.location} · <span className="font-tifinagh">ⵡⴰⵣⵣⵉ</span>
               </span>
             </div>
 
@@ -303,7 +303,7 @@ export function SiteHeader() {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate font-display text-sm font-bold tracking-wider text-[#17252B] uppercase">
-                TITRIT SURF CLUB
+                OUAZZI SURF CLUB
               </p>
               <p className="truncate text-[11px] text-[#49473F]">{siteConfig.brand.location}</p>
             </div>

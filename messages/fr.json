@@ -1,11 +1,11 @@
 {
   "meta": {
-    "siteTitle": "TITRIT SURF CLUB — Taghazout, Maroc | Suis ton étoile. Surfe ta vague.",
-    "siteDescription": "TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ) est un futur hostel de surf, club de surf et refuge atlantique à Taghazout, Maroc. Inscrivez-vous pour l'ouverture et les pré-réservations."
+    "siteTitle": "OUAZZI SURF CLUB — Taghazout, Maroc | Suis ton étoile. Surfe ta vague.",
+    "siteDescription": "OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) est un futur hostel de surf, club de surf et refuge atlantique à Taghazout, Maroc. Inscrivez-vous pour l'ouverture et les pré-réservations."
   },
   "common": {
-    "brandName": "TITRIT SURF CLUB",
-    "amazighName": "ⵜⵉⵜⵔⵉⵜ",
+    "brandName": "OUAZZI SURF CLUB",
+    "amazighName": "ⵡⴰⵣⵣⵉ",
     "location": "Taghazout, Maroc",
     "prelaunchBadge": "Projet à venir · Concept Pré-Lancement",
     "conceptImageLabel": "Concept Illustratif",
@@ -16,7 +16,7 @@
     "viewDetails": "Voir les détails",
     "registerInterest": "Exprimer mon intérêt",
     "bookYourStay": "Réserver votre séjour",
-    "joinCommunity": "Rejoindre la communauté Titrit",
+    "joinCommunity": "Rejoindre la communauté Ouazzi",
     "bookYourEscape": "Réserver votre escapade",
     "skipToContent": "Aller au contenu principal",
     "backToHome": "Retour à l'accueil",
@@ -45,11 +45,11 @@
     "languageLabel": "Langue"
   },
   "hero": {
-    "eyebrow": "Taghazout, Maroc · ⵜⵉⵜⵔⵉⵜ",
+    "eyebrow": "Taghazout, Maroc · ⵡⴰⵣⵣⵉ",
     "headlineLine1": "Follow your star.",
     "headlineLine2": "Ride your wave.",
     "supporting": "Une échappée atlantique à l'âme amazighe.",
-    "primaryCta": "Découvrir Titrit",
+    "primaryCta": "Découvrir Ouazzi",
     "secondaryCta": "Explorer les formules Surf",
     "scrollIndicator": "Défiler pour explorer",
     "pauseVideo": "Mettre la vidéo en pause",
@@ -57,11 +57,11 @@
     "prelaunchNote": "Actuellement en préparation à Taghazout — inscrivez-vous pour l'accès anticipé."
   },
   "intro": {
-    "eyebrow": "Notre Esprit · ⵜⵉⵜⵔⵉⵜ",
+    "eyebrow": "Notre Esprit · ⵡⴰⵣⵣⵉ",
     "headlineLine1": "Venez pour les vagues.",
     "headlineLine2": "Restez pour les rencontres.",
-    "meaningBadge": "Titrit (ⵜⵉⵜⵔⵉⵜ) signifie Étoile en tamazight",
-    "lead": "Inspiré par nos racines amazighes et la beauté sauvage de la côte atlantique marocaine, TITRIT SURF CLUB est pensé comme un lieu pour trouver votre rythme, découvrir de nouveaux horizons et partager votre amour de l'océan.",
+    "meaningBadge": "Ouazzi (ⵡⴰⵣⵣⵉ) · Ancré dans l'héritage amazigh et marocain",
+    "lead": "Inspiré par nos racines amazighes et la beauté sauvage de la côte atlantique marocaine, OUAZZI SURF CLUB est pensé comme un lieu pour trouver votre rythme, découvrir de nouveaux horizons et partager votre amour de l'océan.",
     "body": "Que vous preniez votre toute première vague, que vous poursuiviez la houle parfaite ou que vous cherchiez simplement un endroit où vous sentir chez vous, votre voyage commence ici.",
     "cta": "Découvrir notre histoire",
     "pillar1Title": "Héritage Amazigh",
@@ -74,7 +74,7 @@
   "staySection": {
     "eyebrow": "Concepts d'hébergement futurs",
     "headline": "Réveillez-vous face à l'Atlantique.",
-    "subtitle": "Concepts architecturaux illustrant les espaces côtiers en cours de création pour TITRIT SURF CLUB. L'inventaire exact et les tarifs en MAD seront confirmés avant l'ouverture.",
+    "subtitle": "Concepts architecturaux illustrant les espaces côtiers en cours de création pour OUAZZI SURF CLUB. L'inventaire exact et les tarifs en MAD seront confirmés avant l'ouverture.",
     "viewAll": "Voir tous les concepts d'hébergement",
     "conceptDisclaimer": "Concepts architecturaux illustratifs uniquement — il ne s'agit pas de photographies d'un établissement ouvert."
   },
@@ -90,12 +90,12 @@
   "surfboard3d": {
     "eyebrow": "Artisanat Signature · 3D Interactive",
     "headline": "Façonnée pour les lignes de l'Atlantique.",
-    "description": "Explorez le concept de planche TITRIT 7'2\" mid-length : résine crème, tail bleu Atlantique, motifs géométriques amazighs terracotta, latte en cèdre et étoile dorée Titrit.",
+    "description": "Explorez le concept de planche OUAZZI 7'2\" mid-length : résine crème, tail bleu Atlantique, motifs géométriques amazighs terracotta, latte en cèdre et étoile dorée Ouazzi.",
     "hint": "Faites glisser pour pivoter ou défilez",
     "fallbackNote": "Rendu statique activé pour des performances optimales ou un mouvement réduit.",
     "specLength": "Concept Mid-Length 7'2\"",
     "specFinish": "Résine Crème & Latte Cèdre",
-    "specIdentity": "Géométrie Amazighe & Étoile Titrit",
+    "specIdentity": "Géométrie Amazighe & Étoile Ouazzi",
     "resetView": "Réinitialiser l'angle",
     "toggleStatic": "Vue statique"
   },
@@ -107,7 +107,7 @@
     "cta": "Explorer le concept"
   },
   "lifestyleSection": {
-    "eyebrow": "La vie à Titrit",
+    "eyebrow": "La vie à Ouazzi",
     "headline": "Bien plus qu'un surf camp.",
     "subtitle": "Matins salés, petits-déjeuners marocains partagés, thé à la menthe sur le toit au coucher du soleil et rencontres venues du monde entier.",
     "cta": "Découvrir les expériences"
@@ -117,7 +117,7 @@
     "headline": "L'Atlantique vous appelle.",
     "subtitle": "Découvrez les spots emblématiques autour de Taghazout — des baies de sable accessibles aux point breaks réputés et aux piscines naturelles de la Vallée du Paradis.",
     "safetyNote": "Tous les spots autour de Taghazout ne conviennent pas aux débutants. Mises à l'eau rocheuses, courants et houles hivernales exigent prudence et conseils locaux.",
-    "locationDisclaimer": "La carte indique uniquement des spots et destinations régionales vérifiés. L'adresse exacte de TITRIT SURF CLUB sera publiée une fois confirmée.",
+    "locationDisclaimer": "La carte indique uniquement des spots et destinations régionales vérifiés. L'adresse exacte de OUAZZI SURF CLUB sera publiée une fois confirmée.",
     "fullGuideCta": "Ouvrir le guide de Taghazout",
     "distanceLabel": "Depuis Taghazout",
     "driveLabel": "Trajet approx.",
@@ -148,8 +148,8 @@
     "eyebrow": "Taghazout · Horizon Étoilé",
     "headline": "Votre prochaine aventure commence ici.",
     "subtitlePrelaunch": "Faites partie des premiers informés de notre ouverture face à l'Atlantique. Rejoignez notre communauté fondatrice pour un accès prioritaire.",
-    "subtitleLive": "Entrez dans le rythme de la côte atlantique. Réservez votre chambre, vos planches et vos sessions directement avec TITRIT SURF CLUB.",
-    "ctaPrelaunch": "Rejoindre la communauté Titrit",
+    "subtitleLive": "Entrez dans le rythme de la côte atlantique. Réservez votre chambre, vos planches et vos sessions directement avec OUAZZI SURF CLUB.",
+    "ctaPrelaunch": "Rejoindre la communauté Ouazzi",
     "ctaLive": "Réserver votre escapade",
     "secondaryCta": "Contacter notre équipe"
   },
@@ -157,8 +157,8 @@
     "eyebrowPrelaunch": "Intérêt de Pré-Réservation",
     "eyebrowLive": "Réservation Directe",
     "titlePrelaunch": "Imaginez votre futur séjour atlantique.",
-    "titleLive": "Réservez votre séjour à TITRIT.",
-    "bannerPrelaunch": "TITRIT SURF CLUB est actuellement en pré-lancement. Ce formulaire enregistre un intérêt sans engagement ni paiement — aucune réservation ferme n'est encore confirmée.",
+    "titleLive": "Réservez votre séjour à OUAZZI.",
+    "bannerPrelaunch": "OUAZZI SURF CLUB est actuellement en pré-lancement. Ce formulaire enregistre un intérêt sans engagement ni paiement — aucune réservation ferme n'est encore confirmée.",
     "steps": {
       "1": "Dates",
       "2": "Hébergement",
@@ -189,7 +189,7 @@
     "phone": "Téléphone / WhatsApp",
     "country": "Pays de résidence",
     "specialRequests": "Demandes particulières ou questions",
-    "marketingConsent": "J'accepte explicitement de recevoir les annonces d'ouverture et l'accès anticipé de TITRIT SURF CLUB.",
+    "marketingConsent": "J'accepte explicitement de recevoir les annonces d'ouverture et l'accès anticipé de OUAZZI SURF CLUB.",
     "reviewTitle": "Récapitulatif de votre intérêt",
     "nightsLabel": "nuits",
     "pricingNotePrelaunch": "Les tarifs définitifs en MAD et disponibilités seront communiqués avant l'ouverture. Aucun paiement aujourd'hui.",
@@ -197,7 +197,7 @@
     "submitLive": "Demander la réservation",
     "submitting": "Envoi en cours...",
     "successTitlePrelaunch": "Votre intérêt est enregistré sous les étoiles.",
-    "successBodyPrelaunch": "Merci de rejoindre les premiers membres de la communauté TITRIT SURF CLUB. Conservez votre référence ci-dessous.",
+    "successBodyPrelaunch": "Merci de rejoindre les premiers membres de la communauté OUAZZI SURF CLUB. Conservez votre référence ci-dessous.",
     "backendUnconfiguredNotice": "Note : cet environnement fonctionne sans identifiants Supabase en direct ; votre formulaire a été validé localement sans enregistrement en base de production.",
     "referenceLabel": "Code de référence"
   },
@@ -210,7 +210,7 @@
     "send": "Envoyer le message",
     "sending": "Envoi...",
     "successTitle": "Message reçu.",
-    "successBody": "Merci d'avoir contacté TITRIT SURF CLUB. Notre équipe vous répondra dès que possible.",
+    "successBody": "Merci d'avoir contacté OUAZZI SURF CLUB. Notre équipe vous répondra dès que possible.",
     "channelsTitle": "Taghazout, Maroc",
     "channelsNote": "Les coordonnées officielles (téléphone, WhatsApp, e-mail et adresse exacte) seront affichées ici une fois confirmées avant l'ouverture."
   },
@@ -218,21 +218,21 @@
     "title": "Suivez l'étoile jusqu'à l'ouverture.",
     "subtitle": "Recevez nos avancées, nos guides surf à Taghazout et un accès prioritaire à l'ouverture des réservations.",
     "placeholder": "Votre adresse e-mail",
-    "consent": "Oui, je souhaite recevoir les actualités d'ouverture de TITRIT SURF CLUB.",
+    "consent": "Oui, je souhaite recevoir les actualités d'ouverture de OUAZZI SURF CLUB.",
     "submit": "S'inscrire",
-    "success": "Bienvenue dans le cercle Titrit. À très bientôt.",
+    "success": "Bienvenue dans le cercle Ouazzi. À très bientôt.",
     "errorConsent": "Veuillez confirmer votre consentement explicite."
   },
   "footer": {
     "slogan": "Follow your star. Ride your wave.",
-    "amazighLine": "ⵜⵉⵜⵔⵉⵜ · Étoile en tamazight · Taghazout, Maroc",
+    "amazighLine": "ⵡⴰⵣⵣⵉ · Héritage amazigh · Taghazout, Maroc",
     "exploreCol": "Explorer",
     "surfCol": "Surf & Séjour",
     "infoCol": "Informations",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions générales",
     "admin": "Espace Admin",
-    "copyright": "TITRIT SURF CLUB. Identité proposée & plateforme pré-lancement.",
+    "copyright": "OUAZZI SURF CLUB. Identité proposée & plateforme pré-lancement.",
     "attribution": "Taghazout & Souss-Massa, Maroc."
   },
   "errors": {

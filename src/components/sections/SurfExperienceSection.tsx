@@ -6,7 +6,7 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_SERVICES } from "@/content/surf-and-packages";
 import { cn, tLoc } from "@/lib/utils";
-import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
@@ -133,7 +133,7 @@ export function SurfExperienceSection() {
                 </div>
               </div>
 
-              <TitritStar
+              <OuazziStar
                 className="pointer-events-none absolute -top-7 -end-5 hidden h-20 w-20 sm:block lg:-top-9 lg:-end-9 lg:h-24 lg:w-24"
                 color="#E9B65C"
               />

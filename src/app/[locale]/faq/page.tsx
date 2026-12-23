@@ -16,9 +16,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/faq",
-    title: "Frequently Asked Questions — TITRIT SURF CLUB Taghazout",
+    title: "Frequently Asked Questions — OUAZZI SURF CLUB Taghazout",
     description:
-      "Honest answers on Taghazout surfing levels, equipment, accommodation concepts, Agadir airport access, weather, payments, and TITRIT SURF CLUB pre-launch status.",
+      "Honest answers on Taghazout surfing levels, equipment, accommodation concepts, Agadir airport access, weather, payments, and OUAZZI SURF CLUB pre-launch status.",
   });
 }
 

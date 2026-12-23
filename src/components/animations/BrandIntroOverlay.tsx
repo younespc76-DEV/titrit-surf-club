@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
 
-const SESSION_KEY = "titrit_intro_played_v1";
+const SESSION_KEY = "ouazzi_intro_played_v1";
 
 /**
  * Section 1: Signature Star-to-Wave Brand Introduction
@@ -120,10 +120,10 @@ export function BrandIntroOverlay() {
 
         <div ref={wordmarkRef} className="space-y-1">
           <p className="font-display text-3xl font-bold tracking-[0.22em] text-[#FAF8F3] uppercase sm:text-4xl">
-            TITRIT
+            OUAZZI
           </p>
           <p className="text-[11px] font-semibold tracking-[0.3em] text-[#E9B65C] uppercase">
-            SURF CLUB · <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span>
+            SURF CLUB · <span className="font-tifinagh tracking-normal">ⵡⴰⵣⵣⵉ</span>
           </p>
         </div>
       </div>

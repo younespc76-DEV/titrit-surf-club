@@ -17,9 +17,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/contact",
-    title: "Contact — TITRIT SURF CLUB Taghazout, Morocco",
+    title: "Contact — OUAZZI SURF CLUB Taghazout, Morocco",
     description:
-      "Reach out to the TITRIT SURF CLUB team regarding our upcoming Taghazout surf hostel, retreats, collaborations, or early access.",
+      "Reach out to the OUAZZI SURF CLUB team regarding our upcoming Taghazout surf hostel, retreats, collaborations, or early access.",
   });
 }
 
@@ -32,7 +32,7 @@ export default async function ContactPage({
   const loc = (locale === "fr" || locale === "ar" ? locale : "en") as Locale;
   setRequestLocale(loc);
   const t = await getTranslations({ locale: loc, namespace: "contact" });
-  const whatsappUrl = getWhatsAppUrl("Hello TITRIT SURF CLUB! I have a question.");
+  const whatsappUrl = getWhatsAppUrl("Hello OUAZZI SURF CLUB! I have a question.");
 
   return (
     <>
@@ -53,7 +53,7 @@ export default async function ContactPage({
 
           <aside className="space-y-6 lg:col-span-5">
             <div className="space-y-4 border border-[#17252B]/14 bg-[#17252B] p-8 text-[#FAF8F3]">
-              <p className="eyebrow text-[#E9B65C]">TITRIT SURF CLUB · ⵜⵉⵜⵔⵉⵜ</p>
+              <p className="eyebrow text-[#E9B65C]">OUAZZI SURF CLUB · ⵡⴰⵣⵣⵉ</p>
               <h2 className="font-editorial text-3xl">{t("channelsTitle")}</h2>
               <p className="text-sm leading-relaxed text-[#F5EFE4]/80">{t("channelsNote")}</p>
 
