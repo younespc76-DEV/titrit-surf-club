@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-atlantic: #123F49;
+  --color-atlantic-dark: #0D2E36;
+  --color-atlantic-light: #1D5764;
+  --color-sand: #F5EFE4;
+  --color-sand-deep: #EAE0CE;
+  --color-terracotta: #C66B43;
+  --color-terracotta-accessible: #A44F2C;
+  --color-starlight: #E9B65C;
+  --color-midnight: #17252B;
+  --color-offwhite: #FAF8F3;
+
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-arabic: var(--font-noto-arabic), "Segoe UI", Tahoma, sans-serif;
+  --font-tifinagh: var(--font-noto-tifinagh), sans-serif;
+}
+
+:root {
+  --bg-canvas: #F5EFE4;
+  --bg-surface: #FAF8F3;
+  --ink-primary: #17252B;
+  --ink-muted: #46575E;
+  --accent-ocean: #123F49;
+  --accent-earth: #C66B43;
+  --accent-gold: #E9B65C;
+}
+
+html {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-sans);
+}
+
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-arabic), var(--font-serif);
+  letter-spacing: 0 !important;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Subtle natural linen & film grain overlay (non-interactive, ultra-lightweight) */
+.titrit-grain {
+  position: relative;
+}
+
+.titrit-grain::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: radial-gradient(rgba(23, 37, 43, 0.45) 0.5px, transparent 0.5px);
+  background-size: 4px 4px;
+  mix-blend-mode: multiply;
+}
+
+/* Editorial Typography Utilities */
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-tifinagh {
+  font-family: var(--font-tifinagh);
+}
+
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+html[dir="rtl"] .eyebrow {
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+/* Focus indicators for WCAG 2.2 AA */
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid #E9B65C;
+  outline-offset: 3px;
+}
+
+/* Subtle architectural image reveal mask */
+.editorial-image-wrap {
+  overflow: hidden;
+  position: relative;
+  background-color: #EAE0CE;
+}
+
+.editorial-image-wrap img {
+  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.editorial-image-wrap:hover img {
+  transform: scale(1.035);
+}
+
+/* Horizontal scrollbar hiding for desktop horizontal stories */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Safe area bottom padding for sticky mobile bar */
+.safe-pb {
+  padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+}
+
+/* Reduced motion strict safeguard */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

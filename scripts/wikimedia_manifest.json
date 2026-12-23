@@ -1,0 +1,42 @@
+[
+  {
+    "file": "public/images/explore-paradise-valley.webp",
+    "title": "File:Paradise_valley.JPG",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Paradise_valley.JPG",
+    "artist": "Kad09",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "public/images/explore-imsouane-bay.webp",
+    "title": "File:Imsouane_bay_Morocco_5.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Imsouane_bay_Morocco_5.jpg",
+    "artist": "Mounir Neddi",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "public/images/lifestyle-tea-culture.webp",
+    "title": "File:Moroccan_Mint_Tea_-_1.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moroccan_Mint_Tea_-_1.jpg",
+    "artist": "Sarkar Sayantan",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "public/images/lifestyle-moroccan-breakfast.webp",
+    "title": "File:Moroccan_Breakfast.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Moroccan_Breakfast.jpg",
+    "artist": "Khammal92",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  },
+  {
+    "file": "public/images/explore-taghazout-sunset.webp",
+    "title": "File:Taghazout_beach_sunset.jpg",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Taghazout_beach_sunset.jpg",
+    "artist": "Elyassini yassine",
+    "license": "CC BY-SA 4.0",
+    "license_url": "https://creativecommons.org/licenses/by-sa/4.0"
+  }
+]

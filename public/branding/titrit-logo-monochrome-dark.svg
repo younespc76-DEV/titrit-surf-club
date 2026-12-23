@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" fill="none" role="img" aria-label="TITRIT SURF CLUB Monochrome Dark Logo">
+  <g transform="translate(8, 8) scale(0.866)">
+    <path d="M22 60 L50 32" stroke="#17252B" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M98 60 L70 32" stroke="#17252B" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+    <path d="M22 44 L26 40 L30 44 L26 48 Z" fill="#17252B"/>
+    <path d="M90 44 L94 40 L98 44 L94 48 Z" fill="#17252B"/>
+    <path d="M60 10 Q62.5 41 90 44 Q62.5 47 60 72 Q57.5 47 30 44 Q57.5 41 60 10 Z" fill="#17252B"/>
+    <path d="M16 83 C32 69, 47 70, 60 80 C73 90, 88 90, 104 77" stroke="#17252B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 96 C41 85, 53 86, 65 94 C77 102, 88 100, 98 92" stroke="#17252B" stroke-width="3" stroke-linecap="round"/>
+    <path d="M56 107 L60 103 L64 107 L60 111 Z" fill="#17252B"/>
+  </g>
+  <line x1="126" y1="26" x2="126" y2="94" stroke="#17252B" stroke-width="1" opacity="0.3"/>
+  <text x="148" y="64" fill="#17252B" font-family="'Playfair Display', Georgia, serif" font-size="46" font-weight="600" letter-spacing="11">TITRIT</text>
+  <text x="150" y="90" fill="#17252B" font-family="'Manrope', Arial, sans-serif" font-size="13" font-weight="600" letter-spacing="5.5">SURF CLUB</text>
+  <circle cx="294" cy="85" r="2.2" fill="#17252B"/>
+  <text x="308" y="90" fill="#17252B" font-family="'Noto Sans Tifinagh', sans-serif" font-size="15" font-weight="500" letter-spacing="3">ⵜⵉⵜⵔⵉⵜ</text>
+</svg>

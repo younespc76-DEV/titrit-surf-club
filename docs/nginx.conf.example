@@ -1,0 +1,95 @@
+# =============================================================================
+# TITRIT SURF CLUB — Example Nginx Reverse Proxy Configuration (Ubuntu + HTTPS)
+# Replace "titritsurfclub.example.ma" with your verified production domain.
+# Install at: /etc/nginx/sites-available/titrit-surf-club
+# =============================================================================
+
+limit_req_zone $binary_remote_addr zone=titrit_api:10m rate=15r/m;
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name titritsurfclub.example.ma www.titritsurfclub.example.ma;
+
+    # Allow Let's Encrypt ACME challenge
+    location /.well-known/acme-challenge/ {
+        root /var/www/certbot;
+    }
+
+    location / {
+        return 301 https://titritsurfclub.example.ma$request_uri;
+    }
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name www.titritsurfclub.example.ma;
+
+    ssl_certificate /etc/letsencrypt/live/titritsurfclub.example.ma/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/titritsurfclub.example.ma/privkey.pem;
+
+    return 301 https://titritsurfclub.example.ma$request_uri;
+}
+
+server {
+    listen 443 ssl http2;
+    listen [::]:443 ssl http2;
+    server_name titritsurfclub.example.ma;
+
+    ssl_certificate /etc/letsencrypt/live/titritsurfclub.example.ma/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/titritsurfclub.example.ma/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    ssl_prefer_server_ciphers off;
+    ssl_session_timeout 1d;
+    ssl_session_cache shared:SSL:10m;
+
+    # Security Headers (supplementing Next.js headers)
+    add_header Strict-Transport-Security "max-age=63072000; includeSubDomains; preload" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header X-Frame-Options "DENY" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    # Gzip Compression
+    gzip on;
+    gzip_vary on;
+    gzip_proxied any;
+    gzip_comp_level 6;
+    gzip_types text/plain text/css application/json application/javascript text/xml application/xml image/svg+xml model/gltf-binary;
+
+    client_max_body_size 15M;
+
+    # Long-term immutable cache for static Next.js chunks & public brand/3D assets
+    location /_next/static/ {
+        proxy_pass http://127.0.0.1:3000;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+    }
+
+    location ~* ^/(branding|models|images|videos)/ {
+        proxy_pass http://127.0.0.1:3000;
+        add_header Cache-Control "public, max-age=2592000";
+    }
+
+    # Stricter rate limiting on public API write routes
+    location /api/ {
+        limit_req zone=titrit_api burst=10 nodelay;
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+
+    location / {
+        proxy_pass http://127.0.0.1:3000;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_cache_bypass $http_upgrade;
+    }
+}
