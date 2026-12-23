@@ -283,8 +283,14 @@ def write_glb(path: Path, positions, normals, uvs, indices, png_bytes: bytes):
 
 def build_static_fallback(png_bytes: bytes):
     W, H = 760, 1080
-    # Warm Sand (#F5EFE4) seamless Concept A background
-    bg = Image.new("RGBA", (W, H), (245, 239, 228, 255))
+    # Midnight Blue (#17252B) seamless Concept B nocturnal studio backdrop with subtle Atlantic radial glow
+    bg = Image.new("RGBA", (W, H), (23, 37, 43, 255))
+    glow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    gdraw = ImageDraw.Draw(glow)
+    for r in range(360, 20, -14):
+        alpha = int(28 * (1 - r / 360))
+        gdraw.ellipse((W // 2 - r, H // 2 - int(r * 1.25), W // 2 + r, H // 2 + int(r * 1.25)), fill=(18, 63, 73, alpha))
+    bg = Image.alpha_composite(bg, glow)
     tex = Image.open(io.BytesIO(png_bytes)).convert("RGBA")
     deck_crop = tex.crop((0, 0, 512, 1024))
 
@@ -304,13 +310,13 @@ def build_static_fallback(png_bytes: bytes):
     deck_resized = deck_crop.resize((bw, bh), Image.Resampling.LANCZOS)
     board_canvas.paste(deck_resized, (0, 0), mask)
     bdraw = ImageDraw.Draw(board_canvas)
-    bdraw.line(outline_poly + [outline_poly[0]], fill=(23, 37, 43, 210), width=3)
+    bdraw.line(outline_poly + [outline_poly[0]], fill=(233, 182, 92, 190), width=3)
 
     rot_board = board_canvas.rotate(-6, resample=Image.Resampling.BICUBIC, expand=True)
     shadow = Image.new("RGBA", rot_board.size, (0, 0, 0, 0))
-    s_alpha = rot_board.split()[3].point(lambda a: int(a * 0.22))
-    shadow.paste((23, 37, 43, 255), (0, 0), s_alpha)
-    shadow = shadow.filter(ImageFilter.GaussianBlur(22))
+    s_alpha = rot_board.split()[3].point(lambda a: int(a * 0.45))
+    shadow.paste((7, 13, 16, 255), (0, 0), s_alpha)
+    shadow = shadow.filter(ImageFilter.GaussianBlur(26))
 
     px = (W - rot_board.width) // 2
     py = (H - rot_board.height) // 2
@@ -319,7 +325,7 @@ def build_static_fallback(png_bytes: bytes):
 
     out = IMG_DIR / "surfboard-static.webp"
     bg.convert("RGB").save(out, "WEBP", quality=90, method=6)
-    print(f"OK surfboard-static.webp (Concept A Warm Sand): {W}x{H} ({out.stat().st_size // 1024} KB)")
+    print(f"OK surfboard-static.webp (Concept B Midnight Atlantic): {W}x{H} ({out.stat().st_size // 1024} KB)")
 
 if __name__ == "__main__":
     png_bytes = build_surfboard_texture()

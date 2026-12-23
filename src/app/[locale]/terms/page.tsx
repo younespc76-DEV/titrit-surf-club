@@ -41,10 +41,10 @@ export default async function TermsPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Terms & Conditions" }]}
       />
 
-      <section className="bg-[#FAF8F3] py-16 sm:py-24">
-        <div className="mx-auto max-w-3xl space-y-8 px-4 text-sm leading-relaxed text-[#17252B]/85 sm:px-6 sm:text-base">
-          <div className="flex items-start gap-3 border-s-4 border-[#C66B43] bg-[#F5EFE4] p-5 text-xs leading-relaxed text-[#17252B] sm:text-sm">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C66B43]" />
+      <section className="bg-[#17252B] py-16 text-[#FAF8F3] sm:py-24">
+        <div className="mx-auto max-w-3xl space-y-8 px-4 text-sm leading-relaxed text-[#BAC9D1] sm:px-6 sm:text-base">
+          <div className="flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#243239] p-5 text-xs leading-relaxed text-[#FAF8F3] sm:text-sm">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E9B65C]" />
             <p>
               <strong>Template Notice — Not Reviewed Legal Advice:</strong> These terms are a draft
               template provided for project preparation only. Final commercial hospitality,
@@ -54,19 +54,20 @@ export default async function TermsPage({
           </div>
 
           <section className="space-y-3">
-            <h2 className="font-editorial text-2xl text-[#17252B]">
+            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
               1. Pre-Launch Project Status
             </h2>
             <p>
-              While <code>SITE_MODE</code> is set to <code>prelaunch</code>, OUAZZI SURF CLUB is an
-              upcoming hospitality project. Accommodation visuals, surf packages, and descriptions
-              are illustrative concepts subject to refinement prior to opening. Submitting a
-              Reservation Interest form creates no legally binding reservation or payment obligation.
+              While <code className="text-[#E9B65C]">SITE_MODE</code> is set to{" "}
+              <code className="text-[#E9B65C]">prelaunch</code>, OUAZZI SURF CLUB is an upcoming
+              hospitality project. Accommodation visuals, surf packages, and descriptions are
+              illustrative concepts subject to refinement prior to opening. Submitting a Reservation
+              Interest form creates no legally binding reservation or payment obligation.
             </p>
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-editorial text-2xl text-[#17252B]">
+            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
               2. Future Bookings, Currency &amp; Cancellations
             </h2>
             <p>
@@ -77,7 +78,7 @@ export default async function TermsPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-editorial text-2xl text-[#17252B]">
+            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
               3. Surfing &amp; Ocean Risk Acknowledgment
             </h2>
             <p>
@@ -89,12 +90,14 @@ export default async function TermsPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-editorial text-2xl text-[#17252B]">4. Intellectual Property</h2>
+            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+              4. Intellectual Property
+            </h2>
             <p>
               The proposed OUAZZI SURF CLUB identity, original 3D models, custom copy, and website
               design are proprietary project assets pending final owner approval and trademark
               registration. Third-party Creative Commons destination photographs retain their
-              respective attributions documented in <code>ASSETS.md</code>.
+              respective attributions documented in <code className="text-[#E9B65C]">ASSETS.md</code>.
             </p>
           </section>
         </div>

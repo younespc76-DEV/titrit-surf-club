@@ -62,14 +62,14 @@ export function ContactForm() {
 
   if (status === "success") {
     return (
-      <div className="space-y-4 border border-[#123F49]/25 bg-[#FAF8F3] p-8">
-        <CheckCircle2 className="h-8 w-8 text-[#123F49]" />
-        <h2 className="font-editorial text-3xl text-[#17252B]">{t("successTitle")}</h2>
-        <p className="text-sm leading-relaxed text-[#46575E]">{feedback}</p>
+      <div className="space-y-4 border border-[#E9B65C]/30 bg-[#243239] p-8 text-[#FAF8F3]">
+        <CheckCircle2 className="h-8 w-8 text-[#E9B65C]" />
+        <h2 className="font-display text-2xl font-bold uppercase">{t("successTitle")}</h2>
+        <p className="text-sm leading-relaxed text-[#BAC9D1]">{feedback}</p>
         <button
           type="button"
           onClick={() => setStatus("idle")}
-          className="text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase underline underline-offset-4"
+          className="text-xs font-bold tracking-[0.16em] text-[#E9B65C] uppercase underline underline-offset-4 hover:text-[#FAF8F3]"
         >
           Send another message
         </button>
@@ -78,7 +78,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-5 border border-[#17252B]/14 bg-[#FAF8F3] p-7 sm:p-9">
+    <form
+      onSubmit={handleSubmit}
+      className="space-y-5 border border-[#FAF8F3]/15 bg-[#243239] p-7 text-[#FAF8F3] sm:p-9"
+    >
       <input
         type="text"
         name="website"
@@ -92,7 +95,7 @@ export function ContactForm() {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="contact-name" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
+          <label htmlFor="contact-name" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
             {tBooking("fullName")} *
           </label>
           <input
@@ -101,11 +104,11 @@ export function ContactForm() {
             required
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
+            className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="contact-email" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
+          <label htmlFor="contact-email" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
             {tBooking("email")} *
           </label>
           <input
@@ -114,14 +117,14 @@ export function ContactForm() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
+            className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
           />
         </div>
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor="contact-phone" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
+          <label htmlFor="contact-phone" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
             {tBooking("phone")}
           </label>
           <input
@@ -129,11 +132,11 @@ export function ContactForm() {
             type="tel"
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
-            className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
+            className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
           />
         </div>
         <div className="space-y-1.5">
-          <label htmlFor="contact-subject" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
+          <label htmlFor="contact-subject" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
             {t("subject")} *
           </label>
           <input
@@ -142,13 +145,13 @@ export function ContactForm() {
             required
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
+            className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
           />
         </div>
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor="contact-message" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
+        <label htmlFor="contact-message" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
           {t("message")} *
         </label>
         <textarea
@@ -158,12 +161,12 @@ export function ContactForm() {
           minLength={10}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
+          className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
         />
       </div>
 
       {status === "error" && (
-        <p role="alert" className="text-xs font-medium text-[#A44F2C]">
+        <p role="alert" className="text-xs font-medium text-[#F69166]">
           {feedback}
         </p>
       )}
@@ -171,7 +174,7 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={status === "loading"}
-        className="inline-flex items-center gap-2 bg-[#123F49] px-7 py-4 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B] disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-7 py-4 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3] disabled:opacity-60"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
         <span>{status === "loading" ? t("sending") : t("send")}</span>

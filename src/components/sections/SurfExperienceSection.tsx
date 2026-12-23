@@ -10,7 +10,9 @@ import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept A — Section 03 / THE SURF CLUB (Atlantic Blue #123F49)
+ * Concept B — Section 03 / THE OCEAN IS YOUR PLAYGROUND (Atlantic Blue #123F49)
+ * Widescreen Cinema Band: 7-col left Atlantic surf cinema image + 5-col right copy,
+ * discipline switcher, signature OUAZZI custom resin board preview row, and gold pill CTA.
  */
 export function SurfExperienceSection() {
   const t = useTranslations("surfSection");
@@ -24,55 +26,65 @@ export function SurfExperienceSection() {
     <section
       id="surf"
       aria-labelledby="surf-experience-heading"
-      className="relative overflow-hidden bg-[#123F49] py-24 text-[#FAF8F3] sm:py-32"
+      className="relative overflow-hidden border-t border-[#FAF8F3]/10 bg-[#123F49] py-24 text-[#FAF8F3] sm:py-32"
     >
-      {/* Concept A Subtle Ocean-Mist Wave Linework */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 1440 160"
-        className="pointer-events-none absolute bottom-0 left-0 w-full text-[#224C57] opacity-55"
-        fill="none"
-      >
-        <path
-          d="M0 80 C240 10 480 150 720 80 C960 10 1200 150 1440 80"
-          stroke="currentColor"
-          strokeWidth="2"
-        />
-        <path
-          d="M0 110 C240 40 480 180 720 110 C960 40 1200 180 1440 110"
-          stroke="currentColor"
-          strokeWidth="1"
-        />
-      </svg>
-
       <div className="relative z-10 mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
         <div className="grid items-center gap-12 lg:grid-cols-12">
-          {/* Left 6 Columns */}
-          <div className="relative z-20 lg:col-span-6">
-            <span className="eyebrow mb-4 block text-[#E9B65C]">03 / {t("eyebrow")}</span>
+          {/* Left 7 Columns: Widescreen Cinema Surf Frame */}
+          <div className="lg:col-span-7">
+            <span className="eyebrow mb-4 block text-[#E9B65C]">
+              03 /{" "}
+              {locale === "fr"
+                ? "L'OCÉAN EST VOTRE TERRAIN DE JEU"
+                : locale === "ar"
+                  ? t("eyebrow")
+                  : "THE OCEAN IS YOUR PLAYGROUND"}
+            </span>
 
+            <div className="editorial-image-wrap relative h-[380px] w-full border border-[#FAF8F3]/15 sm:h-[520px]">
+              <img
+                src={active.image}
+                alt={tLoc(active.title, locale)}
+                width={1200}
+                height={900}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute top-4 start-4">
+                <ConceptBadge label={tCommon("conceptImageLabel")} />
+              </div>
+            </div>
+
+            {/* Honest Atlantic Ocean Safety Note */}
+            <div className="mt-5 flex items-start gap-3 border border-[#FAF8F3]/15 bg-[#17252B]/75 p-4 text-xs leading-relaxed text-[#FAF8F3]/90">
+              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" aria-hidden="true" />
+              <p>{t("safetyReminder")}</p>
+            </div>
+          </div>
+
+          {/* Right 5 Columns: Concept B Typography, Disciplines & Signature Board Row */}
+          <div className="flex flex-col items-start gap-6 lg:col-span-5">
             <h2
               id="surf-experience-heading"
-              className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#FAF8F3] uppercase sm:text-6xl lg:text-[4.5rem]"
+              className="font-display text-3xl leading-[1.06] font-bold tracking-[-0.02em] text-[#FAF8F3] uppercase sm:text-5xl"
             >
               {locale === "ar" ? (
                 t("headline")
               ) : (
                 <>
-                  EVERY WAVE IS A NEW{" "}
+                  GUIDED BY TIDE,{" "}
                   <span className="font-headline font-medium lowercase italic text-[#E9B65C]">
-                    beginning.
-                  </span>
+                    shaped
+                  </span>{" "}
+                  BY HERITAGE.
                 </>
               )}
             </h2>
 
-            <p className="mt-6 max-w-prose text-base leading-[1.68] text-[#9FAEB5] sm:text-lg">
-              {t("subtitle")}
-            </p>
+            <p className="text-base leading-[1.68] text-[#BAC9D1] sm:text-lg">{t("subtitle")}</p>
 
-            {/* Concept A 2x2 Numbered Disciplines */}
-            <div className="mt-10 grid grid-cols-1 gap-6 border-t border-[#FAF8F3]/20 pt-8 sm:grid-cols-2">
+            {/* Compact 4-Discipline Selector */}
+            <div className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2">
               {SURF_SERVICES.map((svc, idx) => {
                 const isSelected = svc.id === active.id;
                 return (
@@ -80,69 +92,57 @@ export function SurfExperienceSection() {
                     key={svc.id}
                     onMouseEnter={() => setActiveId(svc.id)}
                     className={cn(
-                      "border-s-2 ps-4 transition-colors",
-                      isSelected ? "border-[#E9B65C]" : "border-[#FAF8F3]/20"
+                      "border-s-2 py-1 ps-3.5 transition-colors",
+                      isSelected ? "border-[#E9B65C] bg-[#17252B]/40" : "border-[#FAF8F3]/20"
                     )}
                   >
-                    <span className="eyebrow block text-[#E9B65C]">0{idx + 1}</span>
+                    <button
+                      type="button"
+                      onClick={() => setActiveId(svc.id)}
+                      className="text-start"
+                    >
+                      <span className="eyebrow block text-[#E9B65C]">0{idx + 1}</span>
+                      <span className="mt-0.5 block font-display text-sm font-semibold text-[#FAF8F3] uppercase">
+                        {tLoc(svc.title, locale)}
+                      </span>
+                    </button>
                     <Link
                       href={svc.route}
-                      className="mt-1 block font-display text-lg font-semibold text-[#FAF8F3] uppercase transition-colors hover:text-[#E9B65C]"
+                      className="mt-1 inline-flex items-center gap-1 text-[11px] font-semibold tracking-[0.14em] text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
                     >
-                      {tLoc(svc.title, locale)}
+                      <span>{tCommon("learnMore")}</span>
+                      <ArrowRight className="h-3 w-3 rtl:rotate-180" aria-hidden="true" />
                     </Link>
-                    <p className="mt-1 text-xs leading-relaxed text-[#9FAEB5]">
-                      {tLoc(svc.summary, locale)}
-                    </p>
                   </div>
                 );
               })}
             </div>
 
-            <div className="mt-10 flex flex-wrap items-center gap-4">
+            {/* Concept B Signature Custom Resin Board Row */}
+            <div className="flex w-full items-center justify-between border-t border-[#FAF8F3]/20 pt-5">
+              <div>
+                <span className="eyebrow block text-[#E9B65C]">SIGNATURE MID-LENGTH</span>
+                <span className="mt-0.5 block font-display text-lg font-semibold text-[#FAF8F3]">
+                  OUAZZI Custom Resin Board
+                </span>
+              </div>
+              <OuazziStar className="h-8 w-8 shrink-0" color="#E9B65C" />
+            </div>
+
+            <div className="flex flex-wrap items-center gap-4 pt-1">
               <Link
                 href="/surf"
                 className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-8 py-4 font-display text-[13px] font-semibold tracking-[0.14em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3]"
               >
-                <span>{t("lessonsCta")}</span>
+                <span>{locale === "en" ? "Find Your Wave" : t("lessonsCta")}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
               <Link
                 href="/surf/rentals"
-                className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F3]/40 px-6 py-4 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:border-[#E9B65C] hover:text-[#E9B65C]"
+                className="inline-flex items-center gap-2 border-b border-[#FAF8F3]/40 pb-1 font-display text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase transition-colors hover:border-[#E9B65C] hover:text-[#E9B65C]"
               >
                 <span>{t("rentalsCta")}</span>
               </Link>
-            </div>
-          </div>
-
-          {/* Right 6 Columns: Crisp Editorial Surf Image + Concept A Overlapping Gold Star */}
-          <div className="relative lg:col-span-6">
-            <div className="relative">
-              <div className="editorial-image-wrap relative h-[420px] w-full sm:h-[560px]">
-                <img
-                  src={active.image}
-                  alt={tLoc(active.title, locale)}
-                  width={1200}
-                  height={900}
-                  className="h-full w-full object-cover"
-                  loading="lazy"
-                />
-                <div className="absolute top-4 start-4">
-                  <ConceptBadge label={tCommon("conceptImageLabel")} />
-                </div>
-              </div>
-
-              <OuazziStar
-                className="pointer-events-none absolute -top-7 -end-5 hidden h-20 w-20 sm:block lg:-top-9 lg:-end-9 lg:h-24 lg:w-24"
-                color="#E9B65C"
-              />
-            </div>
-
-            {/* Honest Atlantic Ocean Safety Note */}
-            <div className="mt-5 flex items-start gap-3 border border-[#FAF8F3]/15 bg-[#17252B]/65 p-4 text-xs leading-relaxed text-[#FAF8F3]/85">
-              <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" aria-hidden="true" />
-              <p>{t("safetyReminder")}</p>
             </div>
           </div>
         </div>

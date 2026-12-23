@@ -61,20 +61,20 @@ export default function SurfboardCanvas({
           });
         }}
       >
-        <ambientLight intensity={1.15} color="#FAF8F3" />
-        <directionalLight position={[4, 5, 5]} intensity={1.65} color="#FFF8EC" />
-        <directionalLight position={[-4, -1, 3]} intensity={0.65} color="#DCEEF2" />
-        <pointLight position={[0, 2, 3]} intensity={0.4} color="#E9B65C" />
+        <ambientLight intensity={0.95} color="#D8E6EC" />
+        <directionalLight position={[4, 5, 5]} intensity={1.8} color="#FFF4E0" />
+        <directionalLight position={[-4, -1, 3]} intensity={0.95} color="#4EA6B8" />
+        <pointLight position={[0, 2.2, 3.2]} intensity={0.65} color="#E9B65C" />
 
         <Suspense fallback={null}>
           <SurfboardModel scrollProgress={scrollProgress} tiltDeg={tiltDeg} />
           <ContactShadows
             position={[0, -1.36, 0]}
-            opacity={0.28}
+            opacity={0.52}
             scale={3.8}
-            blur={2.6}
+            blur={2.8}
             far={2.6}
-            color="#17252B"
+            color="#060B0E"
           />
         </Suspense>
 

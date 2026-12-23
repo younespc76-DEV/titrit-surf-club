@@ -45,13 +45,13 @@ export default async function JournalPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Journal" }]}
       />
 
-      <section className="bg-[#F5EFE4] py-20 sm:py-28">
+      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
             {JOURNAL_ARTICLES.map((article) => (
               <article
                 key={article.slug}
-                className="group flex flex-col border border-[#17252B]/12 bg-[#FAF8F3]"
+                className="group flex flex-col border border-[#FAF8F3]/15 bg-[#243239]"
               >
                 <Link
                   href={`/journal/${article.slug}`}
@@ -67,30 +67,30 @@ export default async function JournalPage({
 
                 <div className="flex flex-1 flex-col justify-between space-y-5 p-6">
                   <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[#A44F2C]">
+                    <div className="flex items-center justify-between text-xs text-[#E9B65C]">
                       <span className="eyebrow">{tLoc(article.category, loc)}</span>
-                      <span className="inline-flex items-center gap-1 text-[#46575E]">
+                      <span className="inline-flex items-center gap-1 text-[#9FAEB5]">
                         <Clock className="h-3.5 w-3.5" />
                         {article.readingTimeMinutes} min
                       </span>
                     </div>
 
-                    <h2 className="font-editorial text-2xl leading-snug font-medium text-[#17252B] group-hover:text-[#123F49]">
+                    <h2 className="font-display text-xl leading-snug font-semibold text-[#FAF8F3] uppercase group-hover:text-[#E9B65C]">
                       <Link href={`/journal/${article.slug}`}>{tLoc(article.title, loc)}</Link>
                     </h2>
 
-                    <p className="text-sm leading-relaxed text-[#46575E]">
+                    <p className="text-sm leading-relaxed text-[#9FAEB5]">
                       {tLoc(article.excerpt, loc)}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-[#17252B]/10 pt-4 text-xs">
-                    <time dateTime={article.publishedAt} className="text-[#46575E]">
+                  <div className="flex items-center justify-between border-t border-[#FAF8F3]/12 pt-4 text-xs">
+                    <time dateTime={article.publishedAt} className="text-[#9FAEB5]">
                       {formatLocalizedDate(article.publishedAt, loc)}
                     </time>
                     <Link
                       href={`/journal/${article.slug}`}
-                      className="inline-flex items-center gap-1 font-bold tracking-[0.14em] text-[#123F49] uppercase group-hover:text-[#A44F2C]"
+                      className="inline-flex items-center gap-1 font-bold tracking-[0.14em] text-[#E9B65C] uppercase group-hover:text-[#FAF8F3]"
                     >
                       <span>Read</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

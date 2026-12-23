@@ -46,13 +46,13 @@ export default async function ExperiencesPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Experiences" }]}
       />
 
-      <section className="bg-[#F5EFE4] py-20 sm:py-28">
+      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2">
             {LIFESTYLE_EXPERIENCES.map((exp, idx) => (
               <article
                 key={exp.id}
-                className="grid overflow-hidden border border-[#17252B]/12 bg-[#FAF8F3] sm:grid-cols-12"
+                className="grid overflow-hidden border border-[#FAF8F3]/15 bg-[#243239] sm:grid-cols-12"
               >
                 <div className="editorial-image-wrap relative min-h-[220px] sm:col-span-5">
                   <img
@@ -72,15 +72,15 @@ export default async function ExperiencesPage({
                 </div>
                 <div className="flex flex-col justify-center space-y-3 p-6 sm:col-span-7">
                   <div className="flex items-center justify-between">
-                    <span className="eyebrow text-[#A44F2C]">{tLoc(exp.category, loc)}</span>
-                    <span className="font-mono text-xs text-[#17252B]/40">
+                    <span className="eyebrow text-[#E9B65C]">{tLoc(exp.category, loc)}</span>
+                    <span className="font-headline text-xl italic text-[#E9B65C] rtl:not-italic">
                       {String(idx + 1).padStart(2, "0")}
                     </span>
                   </div>
-                  <h2 className="font-editorial text-2xl font-medium text-[#17252B]">
+                  <h2 className="font-display text-xl font-semibold text-[#FAF8F3] uppercase">
                     {tLoc(exp.title, loc)}
                   </h2>
-                  <p className="text-sm leading-relaxed text-[#46575E]">
+                  <p className="text-sm leading-relaxed text-[#9FAEB5]">
                     {tLoc(exp.description, loc)}
                   </p>
                 </div>

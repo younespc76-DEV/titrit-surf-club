@@ -50,11 +50,11 @@ export default async function BookingPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Booking" }]}
       />
 
-      <section className="bg-[#F5EFE4] py-16 sm:py-24">
+      <section className="bg-[#17252B] py-16 text-[#FAF8F3] sm:py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Suspense
             fallback={
-              <div className="mx-auto max-w-5xl border border-[#17252B]/12 bg-[#FAF8F3] p-12 text-center text-sm text-[#46575E]">
+              <div className="mx-auto max-w-5xl border border-[#FAF8F3]/15 bg-[#243239] p-12 text-center text-sm text-[#9FAEB5]">
                 Loading reservation flow...
               </div>
             }

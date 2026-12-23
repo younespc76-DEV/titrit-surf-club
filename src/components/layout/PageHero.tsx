@@ -11,6 +11,9 @@ interface PageHeroProps {
   breadcrumbs?: { label: string; href?: string }[];
 }
 
+/**
+ * Concept 2 (Midnight Atlantic) — Centered Nocturnal Sub-Page Hero with Celestial Axis Line
+ */
 export function PageHero({
   eyebrow,
   title,
@@ -21,31 +24,31 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[54vh] items-end overflow-hidden bg-[#17252B] pt-32 pb-16 text-[#FAF8F3] sm:min-h-[60vh] sm:pb-20">
+    <section className="relative flex min-h-[54vh] items-center justify-center overflow-hidden bg-[#17252B] pt-32 pb-16 text-center text-[#FAF8F3] sm:min-h-[58vh] sm:pb-20">
       <div className="absolute inset-0">
         <img
           src={image}
           alt={imageAlt}
-          className="h-full w-full object-cover object-center opacity-75"
+          className="h-full w-full object-cover object-center opacity-55"
           fetchPriority="high"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/80 via-[#17252B]/50 to-[#17252B]/95"
+          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/90 via-[#17252B]/65 to-[#17252B]"
         />
       </div>
 
-      {/* Concept A Star Watermark */}
-      <OuazziStar
-        className="pointer-events-none absolute end-10 top-24 h-44 w-44 text-[#E9B65C] opacity-15"
-        color="#E9B65C"
+      {/* Concept 2 Celestial Axis Line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#E9B65C]/20"
       />
 
-      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16">
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-col items-center px-5 sm:px-8 lg:px-16">
         {breadcrumbs && breadcrumbs.length > 0 && (
           <nav
             aria-label="Breadcrumb"
-            className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#9FAEB5] uppercase"
+            className="mb-5 flex flex-wrap items-center justify-center gap-2 text-xs font-semibold tracking-[0.16em] text-[#9FAEB5] uppercase"
           >
             {breadcrumbs.map((crumb, i) => (
               <span key={crumb.label} className="inline-flex items-center gap-2">
@@ -62,8 +65,8 @@ export function PageHero({
           </nav>
         )}
 
-        <div className="max-w-4xl space-y-5">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="max-w-3xl space-y-5">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <span className="eyebrow inline-flex items-center gap-2 text-[#E9B65C]">
               <OuazziStar className="h-3.5 w-3.5" color="#E9B65C" />
               <span>{eyebrow}</span>
@@ -71,11 +74,11 @@ export function PageHero({
             {badge && <ConceptBadge label={badge} />}
           </div>
 
-          <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] uppercase sm:text-6xl lg:text-[4.5rem]">
+          <h1 className="font-headline text-4xl leading-[1.06] font-medium italic text-[#FAF8F3] sm:text-6xl lg:text-[4.5rem] rtl:not-italic">
             {title}
           </h1>
 
-          <p className="max-w-2xl font-headline text-xl italic leading-relaxed text-[#FAF8F3]/90 sm:text-2xl rtl:not-italic">
+          <p className="mx-auto max-w-2xl text-base leading-relaxed text-[#9FAEB5] sm:text-lg">
             {subtitle}
           </p>
         </div>

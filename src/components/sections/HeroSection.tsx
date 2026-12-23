@@ -7,10 +7,14 @@ import { ArrowDown, PauseCircle, PlayCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
-import { OuazziStar } from "@/components/ui/BrandMarks";
 import { MagneticWrap } from "@/components/animations/Reveal";
 import type { Locale } from "@/types/domain";
 
+/**
+ * Concept B — Nocturnal Celestial Hero (Midnight Blue #17252B)
+ * Vertical Starlight Gold celestial axis, centered poetic Cormorant Garamond italic headline,
+ * solid Starlight Gold pill CTA + underlined ghost CTA, and Taghazout coordinate telemetry rail.
+ */
 export function HeroSection() {
   const t = useTranslations("hero");
   const locale = useLocale() as Locale;
@@ -37,7 +41,7 @@ export function HeroSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".hero-stagger",
-        { opacity: 0, y: 24 },
+        { opacity: 0, y: 22 },
         {
           opacity: 1,
           y: 0,
@@ -65,21 +69,22 @@ export function HeroSection() {
   };
 
   const isAr = locale === "ar";
+  const isFr = locale === "fr";
 
   return (
     <section
       ref={heroRef}
       aria-label="OUAZZI SURF CLUB Hero"
-      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#17252B] text-[#FAF8F3]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#17252B] text-[#FAF8F3]"
     >
-      {/* Background Media Layer */}
+      {/* Background Starry Atlantic Media Layer */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-atlantic-surf.webp"
-          alt="Golden-hour Atlantic Ocean waves peeling along Taghazout coastline in Morocco"
+          src="/images/cta-night-atlantic.webp"
+          alt="Atlantic waves beneath a star-filled Moroccan night sky in Taghazout"
           width={1344}
           height={756}
-          className="h-full w-full object-cover object-center opacity-85"
+          className="h-full w-full object-cover object-center opacity-70"
           fetchPriority="high"
         />
         {showVideo && (
@@ -90,122 +95,142 @@ export function HeroSection() {
             loop
             playsInline
             preload="metadata"
-            poster="/images/hero-atlantic-surf.webp"
+            poster="/images/cta-night-atlantic.webp"
             aria-label="Ambient Atlantic Ocean and Taghazout coastline footage"
-            className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-35 mix-blend-lighten"
           >
             <source src="/videos/hero-atlantic.webm" type="video/webm" />
             <source src="/videos/hero-atlantic.mp4" type="video/mp4" />
           </video>
         )}
 
-        {/* Concept A Atmospheric Vertical Scrim */}
+        {/* Concept B Nocturnal Gradient Scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/85 via-[#17252B]/45 to-[#17252B]/95"
+          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/90 via-[#17252B]/65 to-[#17252B]"
         />
       </div>
 
-      {/* Concept A Large Subtle Four-Point Star Watermark */}
-      <OuazziStar
-        className="pointer-events-none absolute end-6 top-24 h-44 w-44 text-[#E9B65C] opacity-20 sm:end-12 sm:h-64 sm:w-64"
-        color="#E9B65C"
+      {/* Concept B Vertical Celestial Axis Line */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 left-1/2 w-px bg-[#E9B65C]/25"
       />
 
-      {/* Concept A Editorial Centerpiece */}
+      {/* Top Spacer for Fixed Centered Celestial Nav */}
+      <div className="h-28 sm:h-36" aria-hidden="true" />
+
+      {/* Centered Poetic Hero */}
       <div
         ref={headlineRef}
-        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-32 pb-12 sm:px-8 sm:pb-16 lg:px-16"
+        className="relative z-10 mx-auto my-auto flex w-full max-w-[1440px] flex-col items-center px-5 py-12 text-center sm:px-8 sm:py-16 lg:px-16"
       >
-        {/* Top Telemetry Strip */}
-        <div className="hero-stagger mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
-          <div className="flex items-center gap-2.5">
-            <span className="inline-block h-2 w-2 rounded-full bg-[#E9B65C]" aria-hidden="true" />
-            <span className="eyebrow text-[#FAF8F3]">
-              30.5463° N · {t("eyebrow")} {prelaunch ? "· COMING SOON" : ""}
-            </span>
-          </div>
-          <span className="eyebrow hidden text-[#FAF8F3]/85 md:inline">
-            ATLANTIC COAST · SOUSS-MASSA
-          </span>
-        </div>
+        <span className="hero-stagger eyebrow mb-6 text-[#E9B65C]">
+          {t("eyebrow")}
+          {prelaunch
+            ? isFr
+              ? " · ATLANTIQUE DE MINUIT · BIENTÔT"
+              : isAr
+                ? " · أطلسي منتصف الليل · قريباً"
+                : " · MIDNIGHT ATLANTIC · COMING SOON"
+            : ""}
+        </span>
 
-        {/* Monumental Concept A Mixed Space Grotesk + Cormorant Garamond Italic Headline */}
         {isAr ? (
-          <h1 className="hero-stagger max-w-6xl font-display text-5xl leading-[1.1] font-bold text-[#FAF8F3] sm:text-7xl lg:text-[5.75rem]">
+          <h1 className="hero-stagger max-w-4xl font-display text-4xl leading-[1.12] font-bold text-[#FAF8F3] sm:text-6xl lg:text-[5rem]">
             <span className="block">{t("headlineLine1")}</span>
-            <span className="block text-[#E9B65C]">{t("headlineLine2")}</span>
+            <span className="mt-1 block text-[#E9B65C]">{t("headlineLine2")}</span>
+          </h1>
+        ) : isFr ? (
+          <h1 className="hero-stagger max-w-4xl font-headline text-5xl leading-[1.02] font-medium tracking-[-0.015em] text-[#FAF8F3] italic sm:text-7xl lg:text-[5.25rem]">
+            Suivez votre <span className="text-[#E9B65C]">étoile.</span>
+            <br />
+            Surfez votre vague.
           </h1>
         ) : (
-          <h1 className="hero-stagger max-w-6xl font-display text-[2.75rem] leading-[0.94] font-bold tracking-[-0.03em] text-[#FAF8F3] uppercase sm:text-7xl lg:text-[6.25rem] xl:text-[7rem]">
-            FOLLOW YOUR{" "}
-            <span className="font-headline font-medium lowercase italic text-[#E9B65C]">
-              star.
-            </span>
+          <h1 className="hero-stagger max-w-4xl font-headline text-5xl leading-[1.02] font-medium tracking-[-0.015em] text-[#FAF8F3] italic sm:text-7xl lg:text-[5.25rem]">
+            Follow your <span className="text-[#E9B65C]">star.</span>
             <br />
-            RIDE YOUR{" "}
-            <span className="font-headline font-medium lowercase italic text-[#FAF8F3]">
-              wave.
-            </span>
+            Ride your wave.
           </h1>
         )}
 
-        {/* Concept A 12-Column Architectural Bottom Rail */}
-        <div className="hero-stagger mt-10 grid items-end gap-6 border-t border-[#FAF8F3]/20 pt-8 lg:mt-14 lg:grid-cols-12 lg:gap-6">
-          <div className="lg:col-span-4">
-            <p className="font-headline text-2xl italic leading-snug text-[#FAF8F3] sm:text-3xl rtl:not-italic">
-              {t("supporting")}
-            </p>
-            {prelaunch && (
-              <p className="mt-2 text-xs tracking-wide text-[#9FAEB5]">
-                ✦ {t("prelaunchNote")}
-              </p>
-            )}
-          </div>
+        <p className="hero-stagger mt-6 max-w-xl text-base leading-[1.68] text-[#FAF8F3]/90 sm:text-lg">
+          {t("supporting")}{" "}
+          {isFr
+            ? "Là où la houle de l'océan rencontre les nuits étoilées de Taghazout."
+            : isAr
+              ? ""
+              : "Where ocean swells meet quiet Moroccan nights under the Taghazout stars."}
+        </p>
 
-          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:flex-nowrap">
-            <MagneticWrap>
-              <a
-                href="#brand-story"
-                className="inline-flex items-center whitespace-nowrap rounded-full bg-[#974722] px-6 py-3.5 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:bg-[#E9B65C] hover:text-[#17252B]"
-              >
-                {t("primaryCta")}
-              </a>
-            </MagneticWrap>
+        {prelaunch && (
+          <p className="hero-stagger mt-3 text-xs tracking-wide text-[#9FAEB5]">
+            ✦ {t("prelaunchNote")}
+          </p>
+        )}
 
-            <Link
-              href="/packages"
-              className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FAF8F3] px-6 py-3.5 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:bg-[#FAF8F3] hover:text-[#17252B]"
-            >
-              {t("secondaryCta")}
-            </Link>
-          </div>
-
-          <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
-            {showVideo && (
-              <button
-                type="button"
-                onClick={toggleVideo}
-                aria-pressed={paused}
-                className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase transition-colors hover:text-[#E9B65C]"
-              >
-                {paused ? (
-                  <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                ) : (
-                  <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                )}
-                <span>{paused ? t("playVideo") : "Ambient Reel"}</span>
-              </button>
-            )}
-
+        <div className="hero-stagger mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-7">
+          <MagneticWrap>
             <a
               href="#brand-story"
-              className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-[0.18em] text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
+              className="inline-flex items-center whitespace-nowrap rounded-full bg-[#E9B65C] px-8 py-4 font-display text-[13px] font-semibold tracking-[0.14em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3]"
             >
-              <span>Scroll</span>
-              <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+              {t("primaryCta")}
             </a>
-          </div>
+          </MagneticWrap>
+
+          <Link
+            href="/packages"
+            className="inline-flex items-center whitespace-nowrap border-b border-[#FAF8F3]/40 px-4 py-3 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:border-[#E9B65C] hover:text-[#E9B65C]"
+          >
+            {t("secondaryCta")}
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom Nocturnal Coordinates & Navigation Rail */}
+      <div className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-wrap items-center justify-between gap-4 px-5 pb-8 text-xs font-semibold tracking-[0.18em] text-[#9FAEB5] uppercase sm:px-8 sm:pb-10 lg:px-16">
+        <span dir="ltr">30°32&apos;43&quot;N 9°42&apos;38&quot;W</span>
+
+        <div className="flex items-center gap-5">
+          {showVideo && (
+            <button
+              type="button"
+              onClick={toggleVideo}
+              aria-pressed={paused}
+              className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase transition-colors hover:text-[#E9B65C]"
+            >
+              {paused ? (
+                <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              ) : (
+                <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+              )}
+              <span>
+                {paused
+                  ? t("playVideo")
+                  : isFr
+                    ? "Ambiance"
+                    : isAr
+                      ? "إيقاف الفيديو"
+                      : "Ambient Reel"}
+              </span>
+            </button>
+          )}
+
+          <a
+            href="#brand-story"
+            className="inline-flex items-center gap-2 whitespace-nowrap text-[#9FAEB5] transition-colors hover:text-[#E9B65C]"
+          >
+            <span>
+              {isFr
+                ? "EXPLORER LA NUIT"
+                : isAr
+                  ? t("scrollIndicator")
+                  : "SCROLL TO NAVIGATE THE NIGHT"}
+            </span>
+            <ArrowDown className="h-3.5 w-3.5 text-[#E9B65C]" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

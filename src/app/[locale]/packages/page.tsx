@@ -49,13 +49,13 @@ export default async function PackagesPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Packages" }]}
       />
 
-      <section className="bg-[#F5EFE4] py-20 sm:py-28">
+      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {SURF_PACKAGES.map((pkg) => (
+            {SURF_PACKAGES.map((pkg, idx) => (
               <article
                 key={pkg.slug}
-                className="flex flex-col border border-[#17252B]/12 bg-[#FAF8F3]"
+                className="flex flex-col border border-[#FAF8F3]/15 bg-[#243239]"
               >
                 <Link
                   href={`/packages/${pkg.slug}`}
@@ -74,36 +74,41 @@ export default async function PackagesPage({
 
                 <div className="flex flex-1 flex-col justify-between space-y-6 p-7">
                   <div className="space-y-4">
-                    <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#A44F2C] uppercase">
-                      <Clock className="h-3.5 w-3.5" />
-                      {tLoc(pkg.durationLabel, loc)}
-                    </p>
-                    <h2 className="font-editorial text-3xl font-medium text-[#17252B]">
-                      <Link href={`/packages/${pkg.slug}`} className="hover:text-[#123F49]">
+                    <div className="flex items-center justify-between">
+                      <p className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#E9B65C] uppercase">
+                        <Clock className="h-3.5 w-3.5" />
+                        {tLoc(pkg.durationLabel, loc)}
+                      </p>
+                      <span className="font-headline text-2xl italic text-[#E9B65C] rtl:not-italic">
+                        0{idx + 1}
+                      </span>
+                    </div>
+                    <h2 className="font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+                      <Link href={`/packages/${pkg.slug}`} className="hover:text-[#E9B65C]">
                         {tLoc(pkg.name, loc)}
                       </Link>
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#46575E]">
+                    <p className="text-sm leading-relaxed text-[#9FAEB5]">
                       {tLoc(pkg.description, loc)}
                     </p>
 
-                    <ul className="space-y-2 border-t border-[#17252B]/10 pt-4 text-xs text-[#17252B]/85">
+                    <ul className="space-y-2 border-t border-[#FAF8F3]/12 pt-4 text-xs text-[#BAC9D1]">
                       {(pkg.included[loc] || pkg.included.en).slice(0, 4).map((inc) => (
                         <li key={inc} className="flex items-start gap-2">
-                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C66B43]" />
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#E9B65C]" />
                           <span>{inc}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17252B]/10 pt-5">
-                    <span className="text-xs font-semibold text-[#123F49] uppercase">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#FAF8F3]/12 pt-5">
+                    <span className="text-xs font-semibold text-[#E9B65C] uppercase">
                       {tCommon("pricingTba")}
                     </span>
                     <Link
                       href={`/packages/${pkg.slug}`}
-                      className="inline-flex items-center gap-1.5 bg-[#123F49] px-4 py-2.5 text-xs font-bold tracking-[0.14em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#E9B65C] px-4 py-2.5 text-xs font-bold tracking-[0.14em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
                     >
                       <span>{tCommon("viewDetails")}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />

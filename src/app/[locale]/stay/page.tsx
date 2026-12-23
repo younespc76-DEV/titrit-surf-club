@@ -55,20 +55,20 @@ export default async function StayPage({
       />
 
       {/* Transparency Banner */}
-      <div className="border-b border-[#17252B]/12 bg-[#FAF8F3] py-4">
-        <div className="mx-auto max-w-7xl px-4 text-xs font-medium text-[#A44F2C] sm:px-6 lg:px-8">
+      <div className="border-b border-[#FAF8F3]/10 bg-[#243239] py-4">
+        <div className="mx-auto max-w-7xl px-4 text-xs font-medium text-[#E9B65C] sm:px-6 lg:px-8">
           ✦ {t("conceptDisclaimer")} {tCommon("pricingTba")}.
         </div>
       </div>
 
       {/* Bookable Room Concepts */}
-      <section className="bg-[#F5EFE4] py-20 sm:py-28">
+      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 md:grid-cols-2">
             {bookableRooms.map((room) => (
               <article
                 key={room.slug}
-                className="flex flex-col border border-[#17252B]/12 bg-[#FAF8F3]"
+                className="flex flex-col border border-[#FAF8F3]/15 bg-[#243239]"
               >
                 <Link
                   href={`/stay/${room.slug}`}
@@ -87,51 +87,51 @@ export default async function StayPage({
 
                 <div className="flex flex-1 flex-col justify-between space-y-6 p-7">
                   <div className="space-y-3">
-                    <p className="eyebrow text-[#A44F2C]">{tLoc(room.guestCapacityLabel, loc)}</p>
-                    <h2 className="font-editorial text-3xl font-medium text-[#17252B]">
-                      <Link href={`/stay/${room.slug}`} className="hover:text-[#123F49]">
+                    <p className="eyebrow text-[#E9B65C]">{tLoc(room.guestCapacityLabel, loc)}</p>
+                    <h2 className="font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+                      <Link href={`/stay/${room.slug}`} className="hover:text-[#E9B65C]">
                         {tLoc(room.name, loc)}
                       </Link>
                     </h2>
-                    <p className="text-sm leading-relaxed text-[#46575E]">
+                    <p className="text-sm leading-relaxed text-[#9FAEB5]">
                       {tLoc(room.description, loc)}
                     </p>
 
-                    <div className="flex flex-wrap gap-4 border-y border-[#17252B]/10 py-3.5 text-xs text-[#17252B]/85">
+                    <div className="flex flex-wrap gap-4 border-y border-[#FAF8F3]/12 py-3.5 text-xs text-[#FAF8F3]/90">
                       <span className="inline-flex items-center gap-1.5">
-                        <BedDouble className="h-4 w-4 text-[#C66B43]" />
+                        <BedDouble className="h-4 w-4 text-[#E9B65C]" />
                         {tLoc(room.bedConfig, loc)}
                       </span>
                       <span className="inline-flex items-center gap-1.5">
-                        <Users className="h-4 w-4 text-[#123F49]" />
+                        <Users className="h-4 w-4 text-[#E9B65C]" />
                         Max {room.maxGuests}
                       </span>
                     </div>
 
-                    <ul className="grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#46575E] sm:grid-cols-2">
+                    <ul className="grid grid-cols-1 gap-1.5 pt-1 text-xs text-[#BAC9D1] sm:grid-cols-2">
                       {(room.amenities[loc] || room.amenities.en).slice(0, 4).map((am) => (
                         <li key={am} className="flex items-center gap-1.5">
-                          <Check className="h-3.5 w-3.5 shrink-0 text-[#C66B43]" />
+                          <Check className="h-3.5 w-3.5 shrink-0 text-[#E9B65C]" />
                           <span>{am}</span>
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#17252B]/10 pt-5">
-                    <span className="text-xs font-semibold text-[#123F49] uppercase">
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#FAF8F3]/12 pt-5">
+                    <span className="text-xs font-semibold text-[#E9B65C] uppercase">
                       {tCommon("pricingTba")}
                     </span>
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-4">
                       <Link
                         href={`/stay/${room.slug}`}
-                        className="text-xs font-bold tracking-[0.14em] text-[#17252B] uppercase hover:text-[#A44F2C]"
+                        className="text-xs font-bold tracking-[0.14em] text-[#FAF8F3] uppercase hover:text-[#E9B65C]"
                       >
                         {tCommon("viewDetails")}
                       </Link>
                       <Link
                         href={`/booking?stay=${room.slug}`}
-                        className="inline-flex items-center gap-1.5 bg-[#123F49] px-4 py-2.5 text-xs font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#E9B65C] px-4 py-2.5 text-xs font-bold tracking-[0.14em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
                       >
                         <span>{tCommon("registerInterest")}</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -145,14 +145,17 @@ export default async function StayPage({
 
           {/* Shared Communal Spaces & Rooftop Terrace */}
           <div className="mt-20 space-y-8">
-            <h2 className="font-editorial text-3xl font-medium text-[#17252B] sm:text-4xl">
-              Communal Spaces &amp; Rooftop Terrace
+            <h2 className="font-display text-3xl font-bold text-[#FAF8F3] uppercase sm:text-4xl">
+              Communal Spaces &amp;{" "}
+              <span className="font-headline font-medium lowercase italic text-[#E9B65C] rtl:not-italic">
+                rooftop terrace
+              </span>
             </h2>
             <div className="grid gap-8 lg:grid-cols-2">
               {sharedSpaces.map((space) => (
                 <article
                   key={space.slug}
-                  className="overflow-hidden border border-[#17252B]/12 bg-[#FAF8F3]"
+                  className="overflow-hidden border border-[#FAF8F3]/15 bg-[#243239]"
                 >
                   <Link
                     href={`/stay/${space.slug}`}
@@ -169,17 +172,17 @@ export default async function StayPage({
                     </div>
                   </Link>
                   <div className="space-y-3 p-7">
-                    <h3 className="font-editorial text-2xl font-medium text-[#17252B]">
-                      <Link href={`/stay/${space.slug}`} className="hover:text-[#123F49]">
+                    <h3 className="font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+                      <Link href={`/stay/${space.slug}`} className="hover:text-[#E9B65C]">
                         {tLoc(space.name, loc)}
                       </Link>
                     </h3>
-                    <p className="text-sm leading-relaxed text-[#46575E]">
+                    <p className="text-sm leading-relaxed text-[#9FAEB5]">
                       {tLoc(space.description, loc)}
                     </p>
                     <Link
                       href={`/stay/${space.slug}`}
-                      className="inline-flex items-center gap-1.5 pt-2 text-xs font-bold tracking-[0.14em] text-[#123F49] uppercase hover:text-[#A44F2C]"
+                      className="inline-flex items-center gap-1.5 pt-2 text-xs font-bold tracking-[0.14em] text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
                     >
                       <span>{tCommon("viewDetails")}</span>
                       <ArrowUpRight className="h-3.5 w-3.5" />
