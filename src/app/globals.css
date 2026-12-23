@@ -1,19 +1,35 @@
 @import "tailwindcss";
 
 @theme inline {
+  /* Concept A: Atlantic Editorial Palette */
   --color-atlantic: #123F49;
+  --color-atlantic-blue: #123F49;
   --color-atlantic-dark: #0D2E36;
-  --color-atlantic-light: #1D5764;
+  --color-ocean-mist: #224C57;
+  --color-warm-sand: #F5EFE4;
   --color-sand: #F5EFE4;
-  --color-sand-deep: #EAE0CE;
+  --color-sand-muted: #E8E2D7;
+  --color-sand-border: #CBC6BC;
   --color-terracotta: #C66B43;
-  --color-terracotta-accessible: #A44F2C;
+  --color-terracotta-deep: #974722;
+  --color-terracotta-accessible: #974722;
   --color-starlight: #E9B65C;
+  --color-starlight-gold: #E9B65C;
   --color-midnight: #17252B;
+  --color-midnight-blue: #17252B;
+  --color-midnight-elevated: #243239;
+  --color-midnight-muted: #9FAEB5;
   --color-offwhite: #FAF8F3;
+  --color-off-white: #FAF8F3;
+  --color-earth-ink: #49473F;
 
-  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  /* Concept A Typography */
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-headline: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-body: var(--font-manrope), system-ui, -apple-system, sans-serif;
+  --font-label: var(--font-manrope), system-ui, -apple-system, sans-serif;
   --font-arabic: var(--font-noto-arabic), "Segoe UI", Tahoma, sans-serif;
   --font-tifinagh: var(--font-noto-tifinagh), sans-serif;
 }
@@ -22,9 +38,10 @@
   --bg-canvas: #F5EFE4;
   --bg-surface: #FAF8F3;
   --ink-primary: #17252B;
-  --ink-muted: #46575E;
+  --ink-muted: #49473F;
+  --border-hairline: #CBC6BC;
   --accent-ocean: #123F49;
-  --accent-earth: #C66B43;
+  --accent-earth: #974722;
   --accent-gold: #E9B65C;
 }
 
@@ -35,43 +52,40 @@ html {
   overflow-x: clip;
 }
 
-html[dir="rtl"] body {
-  font-family: var(--font-arabic), var(--font-sans);
-}
-
-html[dir="rtl"] .font-editorial {
-  font-family: var(--font-arabic), var(--font-serif);
-  letter-spacing: 0 !important;
-}
-
 body {
   background-color: var(--bg-canvas);
   color: var(--ink-primary);
-  font-family: var(--font-sans);
+  font-family: var(--font-body);
   overflow-x: clip;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle natural linen & film grain overlay (non-interactive, ultra-lightweight) */
-.titrit-grain {
-  position: relative;
+html[dir="rtl"] body {
+  font-family: var(--font-arabic), var(--font-body);
 }
 
-.titrit-grain::after {
-  content: "";
-  pointer-events: none;
-  position: absolute;
-  inset: 0;
-  opacity: 0.035;
-  background-image: radial-gradient(rgba(23, 37, 43, 0.45) 0.5px, transparent 0.5px);
-  background-size: 4px 4px;
-  mix-blend-mode: multiply;
+html[dir="rtl"] .font-display,
+html[dir="rtl"] .font-headline,
+html[dir="rtl"] .font-editorial {
+  font-family: var(--font-arabic), var(--font-display);
+  letter-spacing: 0 !important;
+  text-transform: none !important;
 }
 
-/* Editorial Typography Utilities */
+/* Concept A Typography Helpers */
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-headline {
+  font-family: var(--font-headline);
+}
+
+/* Preserves compatibility across sub-pages while shifting headlines cleanly into Concept A's Space Grotesk editorial voice */
 .font-editorial {
-  font-family: var(--font-serif);
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
 }
 
 .font-tifinagh {
@@ -79,9 +93,10 @@ body {
 }
 
 .eyebrow {
+  font-family: var(--font-label);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
@@ -96,22 +111,21 @@ html[dir="rtl"] .eyebrow {
   outline-offset: 3px;
 }
 
-/* Subtle architectural image reveal mask */
+/* Clean architectural image zoom without shadows */
 .editorial-image-wrap {
   overflow: hidden;
   position: relative;
-  background-color: #EAE0CE;
+  background-color: #E8E2D7;
 }
 
 .editorial-image-wrap img {
-  transition: transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .editorial-image-wrap:hover img {
-  transform: scale(1.035);
+  transform: scale(1.03);
 }
 
-/* Horizontal scrollbar hiding for desktop horizontal stories */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
@@ -121,12 +135,10 @@ html[dir="rtl"] .eyebrow {
   scrollbar-width: none;
 }
 
-/* Safe area bottom padding for sticky mobile bar */
 .safe-pb {
   padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 }
 
-/* Reduced motion strict safeguard */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;

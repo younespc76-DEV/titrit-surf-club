@@ -2,11 +2,11 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { GALLERY_ITEMS } from "@/content/explore-and-gallery";
 import { cn, tLoc } from "@/lib/utils";
-import { ConceptBadge, SectionHeader } from "@/components/ui/BrandMarks";
+import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { GalleryCategory, Locale } from "@/types/domain";
 
 const CATEGORIES: ("all" | GalleryCategory)[] = [
@@ -18,6 +18,9 @@ const CATEGORIES: ("all" | GalleryCategory)[] = [
   "culture",
 ];
 
+/**
+ * Concept A — Section 08 / VISUAL ARCHIVE (Warm Sand #F5EFE4)
+ */
 export function GalleryMasonrySection({
   limit,
   hideHeader = false,
@@ -42,7 +45,9 @@ export function GalleryMasonrySection({
 
   const closeLightbox = useCallback(() => setLightboxIdx(null), []);
   const prevImage = useCallback(() => {
-    setLightboxIdx((idx) => (idx === null ? null : (idx - 1 + visibleItems.length) % visibleItems.length));
+    setLightboxIdx((idx) =>
+      idx === null ? null : (idx - 1 + visibleItems.length) % visibleItems.length
+    );
   }, [visibleItems.length]);
   const nextImage = useCallback(() => {
     setLightboxIdx((idx) => (idx === null ? null : (idx + 1) % visibleItems.length));
@@ -68,30 +73,46 @@ export function GalleryMasonrySection({
   return (
     <section
       aria-labelledby="gallery-masonry-heading"
-      className="bg-[#FAF8F3] py-24 sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#F5EFE4] py-24 text-[#17252B] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
         {!hideHeader && (
-          <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
-            <SectionHeader
-              eyebrow={t("eyebrow")}
-              title={<span id="gallery-masonry-heading">{t("headline")}</span>}
-              subtitle={t("subtitle")}
-            />
+          <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <span className="eyebrow mb-3 block text-[#974722]">08 / {t("eyebrow")}</span>
+              <h2
+                id="gallery-masonry-heading"
+                className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-5xl lg:text-[4rem]"
+              >
+                {locale === "ar" ? (
+                  t("headline")
+                ) : (
+                  <>
+                    LIGHT, SALT &amp;{" "}
+                    <span className="font-headline font-medium lowercase italic text-[#974722]">
+                      warm earth.
+                    </span>
+                  </>
+                )}
+              </h2>
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#49473F]">
+                {t("subtitle")}
+              </p>
+            </div>
 
             {limit && (
               <Link
                 href="/gallery"
-                className="inline-flex shrink-0 items-center gap-2 border border-[#123F49] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase transition-colors hover:bg-[#123F49] hover:text-[#FAF8F3]"
+                className="inline-flex shrink-0 items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase hover:border-[#974722] hover:text-[#974722]"
               >
                 <span>{t("viewAll")}</span>
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
             )}
           </div>
         )}
 
-        {/* Category Filters */}
+        {/* Filter Tabs */}
         <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Gallery categories">
           {CATEGORIES.map((cat) => (
             <button
@@ -104,10 +125,10 @@ export function GalleryMasonrySection({
                 setLightboxIdx(null);
               }}
               className={cn(
-                "border px-4 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-colors",
+                "border px-4 py-2 text-xs font-semibold tracking-[0.16em] uppercase transition-colors",
                 activeCategory === cat
                   ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
-                  : "border-[#17252B]/18 bg-transparent text-[#17252B] hover:border-[#C66B43]"
+                  : "border-[#CBC6BC] bg-[#FAF8F3] text-[#17252B] hover:border-[#974722]"
               )}
             >
               {t(`categories.${cat}`)}
@@ -120,7 +141,7 @@ export function GalleryMasonrySection({
           {visibleItems.map((item, idx) => (
             <figure
               key={item.id}
-              className="group relative break-inside-avoid overflow-hidden border border-[#17252B]/10 bg-[#F5EFE4]"
+              className="group relative break-inside-avoid overflow-hidden border border-[#CBC6BC] bg-[#FAF8F3]"
             >
               <button
                 type="button"
@@ -146,16 +167,16 @@ export function GalleryMasonrySection({
                     tone={item.imageKind === "concept" ? "dark" : "light"}
                   />
                 </div>
-                <span className="absolute end-3 bottom-3 inline-flex h-9 w-9 items-center justify-center bg-[#17252B]/75 text-[#FAF8F3] opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="absolute end-3 bottom-3 inline-flex h-9 w-9 items-center justify-center bg-[#17252B]/80 text-[#FAF8F3] opacity-0 transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
 
               <figcaption className="space-y-1 p-4">
-                <p className="font-editorial text-lg font-medium text-[#17252B]">
+                <p className="font-display text-base font-semibold text-[#17252B] uppercase">
                   {tLoc(item.title, locale)}
                 </p>
-                <p className="text-xs leading-relaxed text-[#46575E]">
+                <p className="text-xs leading-relaxed text-[#49473F]">
                   {tLoc(item.caption, locale)}
                 </p>
               </figcaption>
@@ -164,7 +185,7 @@ export function GalleryMasonrySection({
         </div>
       </div>
 
-      {/* Full-Screen Accessible Lightbox with Keyboard & Swipe Navigation */}
+      {/* Full-Screen Accessible Lightbox */}
       {activeItem && lightboxIdx !== null && (
         <div
           role="dialog"
@@ -185,7 +206,7 @@ export function GalleryMasonrySection({
           }}
         >
           <div className="flex items-center justify-between">
-            <span className="font-mono text-xs text-[#E9B65C]">
+            <span className="eyebrow text-[#E9B65C]">
               {lightboxIdx + 1} / {visibleItems.length}
             </span>
             <button
@@ -232,10 +253,10 @@ export function GalleryMasonrySection({
                   : tCommon("realLocationLabel")
               }
             />
-            <h3 className="mt-2 font-editorial text-2xl font-medium">
+            <h3 className="mt-2 font-display text-2xl font-semibold uppercase">
               {tLoc(activeItem.title, locale)}
             </h3>
-            <p className="mt-1 text-sm text-[#F5EFE4]/75">{tLoc(activeItem.caption, locale)}</p>
+            <p className="mt-1 text-sm text-[#9FAEB5]">{tLoc(activeItem.caption, locale)}</p>
           </div>
         </div>
       )}

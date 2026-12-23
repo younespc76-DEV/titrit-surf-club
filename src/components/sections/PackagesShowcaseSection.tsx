@@ -1,12 +1,15 @@
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, Clock, Compass } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_PACKAGES } from "@/content/surf-and-packages";
 import { tLoc } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
-import { ConceptBadge, SectionHeader } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
+/**
+ * Concept A — Section 05 / SURF PACKAGES (Off White #FAF8F3)
+ * Architectural border-t-2 numbered editorial gallery columns.
+ */
 export function PackagesShowcaseSection() {
   const t = useTranslations("packagesSection");
   const tCommon = useTranslations("common");
@@ -14,85 +17,90 @@ export function PackagesShowcaseSection() {
 
   return (
     <section
+      id="packages"
       aria-labelledby="packages-showcase-heading"
-      className="bg-[#F5EFE4] py-24 sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#FAF8F3] py-24 text-[#17252B] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#17252B]/12 pb-12 lg:flex-row lg:items-end">
-          <SectionHeader
-            eyebrow={t("eyebrow")}
-            title={<span id="packages-showcase-heading">{t("headline")}</span>}
-            subtitle={t("subtitle")}
-          />
-          <Link
-            href="/packages"
-            className="inline-flex shrink-0 items-center gap-2 border border-[#123F49] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase transition-colors hover:bg-[#123F49] hover:text-[#FAF8F3]"
-          >
-            <span>{t("viewAll")}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+        <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span className="eyebrow mb-3 block text-[#974722]">05 / {t("eyebrow")}</span>
+            <h2
+              id="packages-showcase-heading"
+              className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-6xl lg:text-[4.5rem]"
+            >
+              {locale === "ar" ? (
+                t("headline")
+              ) : (
+                <>
+                  FIND YOUR PERFECT{" "}
+                  <span className="font-headline font-medium lowercase italic text-[#123F49]">
+                    escape.
+                  </span>
+                </>
+              )}
+            </h2>
+          </div>
+
+          <div className="max-w-sm space-y-3">
+            <p className="text-[15px] leading-relaxed text-[#49473F]">{t("subtitle")}</p>
+            <Link
+              href="/packages"
+              className="inline-flex items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase hover:border-[#974722] hover:text-[#974722]"
+            >
+              <span>{t("viewAll")}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        {/* Editorial Asymmetric Package Grid */}
-        <div className="mt-14 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+        {/* Concept A Numbered Editorial Columns */}
+        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {SURF_PACKAGES.map((pkg, idx) => (
-            <Reveal key={pkg.slug} delay={(idx % 3) * 0.08}>
-              <article className="group flex h-full flex-col border border-[#17252B]/12 bg-[#FAF8F3] transition-colors hover:border-[#C66B43]">
+            <Reveal key={pkg.slug} delay={(idx % 3) * 0.06}>
+              <article className="group flex h-full flex-col border-t-2 border-[#17252B] pt-6">
+                <div className="mb-4 flex items-baseline justify-between">
+                  <span className="font-display text-4xl font-semibold tracking-tight text-[#974722] sm:text-5xl">
+                    0{idx + 1}
+                  </span>
+                  <span className="eyebrow text-[#49473F]">
+                    {tLoc(pkg.durationLabel, locale)}
+                  </span>
+                </div>
+
                 <Link
                   href={`/packages/${pkg.slug}`}
-                  className="editorial-image-wrap relative block aspect-[4/3]"
+                  className="editorial-image-wrap mb-6 block h-64 w-full"
                 >
                   <img
                     src={pkg.heroImage}
                     alt={tLoc(pkg.name, locale)}
+                    width={1200}
+                    height={900}
                     className="h-full w-full object-cover"
                     loading="lazy"
                   />
-                  <div className="absolute top-3 start-3">
-                    <ConceptBadge label={tLoc(pkg.highlightTag, locale)} />
-                  </div>
                 </Link>
 
-                <div className="flex flex-1 flex-col justify-between space-y-6 p-6 sm:p-7">
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-xs text-[#A44F2C]">
-                      <span className="inline-flex items-center gap-1.5 font-semibold tracking-wider uppercase">
-                        <Clock className="h-3.5 w-3.5" aria-hidden="true" />
-                        {tLoc(pkg.durationLabel, locale)}
-                      </span>
-                      <span className="font-mono text-[#17252B]/45">0{idx + 1}</span>
-                    </div>
+                <h3 className="font-display text-2xl font-semibold text-[#17252B] uppercase group-hover:text-[#123F49]">
+                  <Link href={`/packages/${pkg.slug}`}>{tLoc(pkg.name, locale)}</Link>
+                </h3>
 
-                    <h3 className="font-editorial text-2xl font-medium text-[#17252B] transition-colors group-hover:text-[#123F49]">
-                      <Link href={`/packages/${pkg.slug}`}>{tLoc(pkg.name, locale)}</Link>
-                    </h3>
+                <p className="mt-2 mb-6 flex-1 text-[15px] leading-relaxed text-[#49473F]">
+                  {tLoc(pkg.description, locale)}
+                </p>
 
-                    <p className="text-sm leading-relaxed text-[#46575E]">
-                      {tLoc(pkg.description, locale)}
-                    </p>
+                <p className="mb-3 text-[11px] font-semibold tracking-[0.14em] text-[#974722] uppercase">
+                  {tCommon("pricingTba")}
+                </p>
 
-                    <div className="space-y-1.5 border-t border-[#17252B]/10 pt-4 text-xs text-[#17252B]/80">
-                      <p className="flex items-start gap-2">
-                        <Compass className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#C66B43]" aria-hidden="true" />
-                        <span>{tLoc(pkg.surfSessionsSummary, locale)}</span>
-                      </p>
-                      <p className="ps-5 text-[#46575E]">{tLoc(pkg.mealsSummary, locale)}</p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-[#17252B]/10 pt-4">
-                    <span className="text-[11px] font-semibold tracking-wider text-[#123F49] uppercase">
-                      {tCommon("pricingTba")}
-                    </span>
-                    <Link
-                      href={`/packages/${pkg.slug}`}
-                      className="inline-flex items-center gap-1 text-xs font-bold tracking-[0.14em] text-[#17252B] uppercase group-hover:text-[#A44F2C]"
-                    >
-                      <span>{t("cta")}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </Link>
-                  </div>
-                </div>
+                <Link
+                  href={`/packages/${pkg.slug}`}
+                  className="inline-flex items-center justify-between border-t border-[#CBC6BC] pt-4 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase transition-colors hover:text-[#974722]"
+                >
+                  <span>{t("cta")}</span>
+                  <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+                </Link>
               </article>
             </Reveal>
           ))}

@@ -75,13 +75,14 @@ The TITRIT emblem weaves three symbolic anchors into one timeless mark:
 
 ---
 
-## 4. Typography System
+## 4. Typography System (Concept A: Atlantic Editorial)
 
 | Role | Font Family | Weights | Usage |
 | :--- | :--- | :--- | :--- |
-| **Editorial Display** | `Playfair Display` | 400, 500, 600, Italic | Hero headlines, section titles, pull quotes, editorial numerals |
-| **UI & Body** | `Manrope` | 400, 500, 600, 700 | Body copy, navigation, forms, pricing tables, uppercase tracked labels |
-| **Arabic Script (RTL)** | `Noto Sans Arabic` | 400, 500, 600, 700 | Complete Arabic localization with generous line-height (`1.75`) |
+| **Architectural Display** | `Space Grotesk` | 500, 600, 700 | Bold uppercase hero headlines, section titles, monumental footer wordmark, pill CTAs |
+| **Poetic Editorial Accent** | `Cormorant Garamond` | 400, 500, 600, Italic | Lowercase italic inline highlights (`star.`, `wave.`, `atlantic`, `escape.`), taglines, editorial numerals |
+| **UI & Body** | `Manrope` | 400, 500, 600, 700 | Body copy, tracked uppercase eyebrows (`01 / THE TITRIT SPIRIT`), navigation & forms |
+| **Arabic Script (RTL)** | `Noto Sans Arabic` | 400, 500, 600, 700 | Clean upright Arabic localization with full RTL mirroring |
 | **Amazigh Script** | `Noto Sans Tifinagh` | 400 | Authentic rendering of `ⵜⵉⵜⵔⵉⵜ` across all operating systems |
 
 ### Type Scale & Rhythm

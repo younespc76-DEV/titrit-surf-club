@@ -2,11 +2,12 @@
 
 import dynamic from "next/dynamic";
 import { Component, useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
-import { RotateCcw, Sparkles } from "lucide-react";
+import { useLocale, useTranslations } from "next-intl";
+import { ArrowRight } from "lucide-react";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
-import { SectionHeader, TitritStar } from "@/components/ui/BrandMarks";
+import { cn } from "@/lib/utils";
 import { Link } from "@/i18n/navigation";
+import type { Locale } from "@/types/domain";
 
 const LazySurfboardCanvas = dynamic(() => import("./SurfboardCanvas"), {
   ssr: false,
@@ -15,7 +16,9 @@ const LazySurfboardCanvas = dynamic(() => import("./SurfboardCanvas"), {
       <img
         src="/images/surfboard-static.webp"
         alt="TITRIT SURF CLUB custom 7'2 surfboard studio preview"
-        className="h-full max-h-[520px] w-auto object-contain opacity-90"
+        width={760}
+        height={1080}
+        className="h-full max-h-[460px] w-auto object-contain"
       />
     </div>
   ),
@@ -37,15 +40,20 @@ class WebGLErrorBoundary extends Component<
   }
 }
 
+/**
+ * Concept A — Section 04 / SIGNATURE OBJECT · 3D READY (Warm Sand #F5EFE4)
+ * Symmetrical 3-column architectural showcase with interactive 3D GLB surfboard + Tilt Left / Center / Tilt Right presets.
+ */
 export function SurfboardSection() {
   const t = useTranslations("surfboard3d");
+  const locale = useLocale() as Locale;
   const { reducedMotion, lowPerformance, webglSupported, hydrated } = useMotionPreferences();
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [forceStatic, setForceStatic] = useState(false);
   const [webglFailed, setWebglFailed] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
-  const [resetSignal, setResetSignal] = useState(0);
+  const [tiltDeg, setTiltDeg] = useState<number>(0);
 
   useEffect(() => {
     const el = sectionRef.current;
@@ -53,9 +61,7 @@ export function SurfboardSection() {
 
     const io = new IntersectionObserver(
       ([entry]) => {
-        if (entry?.isIntersecting) {
-          setInView(true);
-        }
+        if (entry?.isIntersecting) setInView(true);
       },
       { rootMargin: "220px 0px" }
     );
@@ -77,17 +83,30 @@ export function SurfboardSection() {
   }, []);
 
   const showInteractive3D =
-    hydrated && inView && webglSupported && !reducedMotion && !lowPerformance && !forceStatic && !webglFailed;
+    hydrated &&
+    inView &&
+    webglSupported &&
+    !reducedMotion &&
+    !lowPerformance &&
+    !forceStatic &&
+    !webglFailed;
 
   const staticFallback = (
-    <div className="relative flex h-full w-full flex-col items-center justify-center p-4">
-      <img
-        src="/images/surfboard-static.webp"
-        alt="TITRIT SURF CLUB custom 7'2 cream, Atlantic blue, and terracotta concept surfboard"
-        className="h-full max-h-[500px] w-auto object-contain"
-        loading="lazy"
-      />
-      <p className="mt-2 text-center text-xs text-[#F5EFE4]/65">{t("fallbackNote")}</p>
+    <div className="flex h-full w-full flex-col items-center justify-center">
+      <div
+        className="transition-transform duration-700"
+        style={{ transform: `rotate(${tiltDeg}deg)` }}
+      >
+        <img
+          src="/images/surfboard-static.webp"
+          alt="TITRIT SURF CLUB custom 7'2 cream, Atlantic blue, and terracotta concept surfboard"
+          width={760}
+          height={1080}
+          className="h-[420px] w-auto object-contain sm:h-[480px]"
+          loading="lazy"
+        />
+      </div>
+      <p className="mt-2 text-center text-[11px] text-[#49473F]">{t("fallbackNote")}</p>
     </div>
   );
 
@@ -95,64 +114,62 @@ export function SurfboardSection() {
     <section
       ref={sectionRef}
       aria-labelledby="surfboard-3d-heading"
-      className="relative overflow-hidden bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28"
+      className="bg-[#F5EFE4] py-24 text-[#17252B] sm:py-32"
     >
-      {/* Subtle radial Atlantic ambiance */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_68%_50%,rgba(18,63,73,0.68),transparent_60%)]"
-      />
-
-      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* Left Editorial Narrative */}
-        <div className="space-y-8 lg:col-span-5">
-          <SectionHeader
-            eyebrow={t("eyebrow")}
-            title={<span id="surfboard-3d-heading">{t("headline")}</span>}
-            subtitle={t("description")}
-            theme="dark"
-          />
-
-          <dl className="grid gap-4 border-y border-[#FAF8F3]/12 py-6 sm:grid-cols-1">
-            {[
-              { k: "01", v: t("specLength") },
-              { k: "02", v: t("specFinish") },
-              { k: "03", v: t("specIdentity") },
-            ].map((spec) => (
-              <div key={spec.k} className="flex items-center gap-4">
-                <dt className="font-mono text-xs text-[#E9B65C]">{spec.k}</dt>
-                <dd className="flex items-center gap-4 text-sm font-medium text-[#F5EFE4]/90">
-                  <span className="h-px w-6 bg-[#E9B65C]/40" aria-hidden="true" />
-                  <span>{spec.v}</span>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/surf/rentals"
-              className="inline-flex items-center gap-2 bg-[#E9B65C] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3]"
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+        {/* Concept A Header + Angle Controls */}
+        <div className="mb-14 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span className="eyebrow mb-3 block text-[#974722]">04 / {t("eyebrow")}</span>
+            <h2
+              id="surfboard-3d-heading"
+              className="font-display text-3xl leading-[1.04] font-bold tracking-[-0.02em] text-[#17252B] uppercase sm:text-5xl"
             >
-              <span>{t("specLength")}</span>
-            </Link>
+              {locale === "ar" ? (
+                t("headline")
+              ) : (
+                <>
+                  CRAFTED FOR{" "}
+                  <span className="font-headline font-medium lowercase italic text-[#123F49]">
+                    atlantic
+                  </span>{" "}
+                  LINES.
+                </>
+              )}
+            </h2>
+          </div>
 
-            {showInteractive3D && (
+          <div
+            className="flex flex-wrap items-center gap-2"
+            role="group"
+            aria-label="Surfboard rotation preview"
+          >
+            {[
+              { label: "Tilt Left", deg: -14 },
+              { label: "Center", deg: 0 },
+              { label: "Tilt Right", deg: 14 },
+            ].map((btn) => (
               <button
+                key={btn.label}
                 type="button"
-                onClick={() => setResetSignal((n) => n + 1)}
-                className="inline-flex items-center gap-2 border border-[#FAF8F3]/25 px-4 py-3.5 text-xs font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase hover:border-[#E9B65C] hover:text-[#E9B65C]"
+                onClick={() => setTiltDeg(btn.deg)}
+                aria-pressed={tiltDeg === btn.deg}
+                className={cn(
+                  "px-4 py-2 text-xs font-semibold tracking-[0.16em] uppercase transition-colors",
+                  tiltDeg === btn.deg
+                    ? "bg-[#123F49] text-[#FAF8F3]"
+                    : "border border-[#CBC6BC] text-[#17252B] hover:bg-[#123F49] hover:text-[#FAF8F3]"
+                )}
               >
-                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{t("resetView")}</span>
+                {btn.label}
               </button>
-            )}
+            ))}
 
             {hydrated && webglSupported && !reducedMotion && !lowPerformance && (
               <button
                 type="button"
                 onClick={() => setForceStatic((v) => !v)}
-                className="text-xs text-[#F5EFE4]/65 underline underline-offset-4 hover:text-[#E9B65C]"
+                className="ms-2 text-xs font-semibold tracking-wider text-[#49473F] underline underline-offset-4 hover:text-[#974722]"
               >
                 {t("toggleStatic")}
               </button>
@@ -160,31 +177,80 @@ export function SurfboardSection() {
           </div>
         </div>
 
-        {/* Right Interactive 3D Stage */}
-        <div className="relative lg:col-span-7">
-          <div className="relative h-[460px] w-full border border-[#FAF8F3]/12 bg-[#123F49]/25 sm:h-[560px]">
-            {/* Corner Amazigh Star framing marks */}
-            <TitritStar className="pointer-events-none absolute top-4 start-4 h-4 w-4 opacity-70" />
-            <TitritStar className="pointer-events-none absolute bottom-4 end-4 h-4 w-4 opacity-70" />
+        {/* Concept A Symmetrical 3-Column Layout */}
+        <div className="grid items-center gap-10 lg:grid-cols-12">
+          {/* Left Callouts (Cols 1-4) */}
+          <div className="flex flex-col gap-10 lg:col-span-4">
+            <div className="border-s-2 border-[#123F49] ps-6">
+              <span className="eyebrow block text-[#123F49]">01 · SHAPE</span>
+              <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#17252B]">
+                {t("specLength")}
+              </h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#49473F]">
+                Mid-length outline sculpted for long right-hand Atlantic walls from Panorama Beach
+                to Imsouane Bay.
+              </p>
+            </div>
 
-            {showInteractive3D ? (
-              <WebGLErrorBoundary fallback={staticFallback}>
-                <LazySurfboardCanvas
-                  scrollProgress={scrollProgress}
-                  resetSignal={resetSignal}
-                  onError={() => setWebglFailed(true)}
-                />
-              </WebGLErrorBoundary>
-            ) : (
-              staticFallback
-            )}
+            <div className="border-s-2 border-[#974722] ps-6">
+              <span className="eyebrow block text-[#974722]">02 · FEEL</span>
+              <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#17252B]">
+                {t("specFinish")}
+              </h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#49473F]">
+                Cream resin finish, Atlantic Blue nose dip, and twin Terracotta stripes built for
+                effortless glide.
+              </p>
+            </div>
+          </div>
 
-            {showInteractive3D && (
-              <div className="pointer-events-none absolute bottom-4 start-4 inline-flex items-center gap-2 border border-[#FAF8F3]/15 bg-[#17252B]/75 px-3 py-1.5 text-[11px] tracking-wider text-[#F5EFE4]/85 backdrop-blur-xs">
-                <Sparkles className="h-3.5 w-3.5 text-[#E9B65C]" aria-hidden="true" />
-                <span>{t("hint")}</span>
-              </div>
-            )}
+          {/* Center Interactive 3D Surfboard Stage (Cols 5-8) */}
+          <div className="lg:col-span-4">
+            <div className="relative flex h-[470px] w-full flex-col items-center justify-center sm:h-[520px]">
+              {showInteractive3D ? (
+                <WebGLErrorBoundary fallback={staticFallback}>
+                  <LazySurfboardCanvas
+                    scrollProgress={scrollProgress}
+                    tiltDeg={tiltDeg}
+                    onError={() => setWebglFailed(true)}
+                  />
+                </WebGLErrorBoundary>
+              ) : (
+                staticFallback
+              )}
+              {showInteractive3D && (
+                <span className="pointer-events-none mt-1 text-[11px] font-semibold tracking-[0.16em] text-[#49473F] uppercase">
+                  {t("hint")}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* Right Callouts (Cols 9-12) */}
+          <div className="flex flex-col gap-10 lg:col-span-4">
+            <div className="border-s-2 border-[#E9B65C] ps-6">
+              <span className="eyebrow block text-[#49473F]">03 · HERITAGE</span>
+              <h3 className="mt-1.5 font-display text-2xl font-semibold text-[#17252B]">
+                {t("specIdentity")}
+              </h3>
+              <p className="mt-1.5 text-[15px] leading-relaxed text-[#49473F]">
+                {t("description")}
+              </p>
+            </div>
+
+            <div className="border border-[#CBC6BC] bg-[#FAF8F3] p-6">
+              <span className="eyebrow block text-[#974722]">CUSTOM QUIVER CONCEPT</span>
+              <p className="mt-2 text-[15px] leading-relaxed text-[#17252B]">
+                Planned to join our Taghazout board rack once TITRIT SURF CLUB opens its doors.
+              </p>
+              <Link
+                href="/surf/rentals"
+                className="mt-4 inline-flex items-center gap-1.5 font-display text-xs font-semibold tracking-[0.16em] text-[#123F49] uppercase hover:text-[#974722]"
+              >
+                <span>Explore Future Quiver</span>
+                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       </div>

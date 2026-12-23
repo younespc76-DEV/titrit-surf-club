@@ -119,10 +119,10 @@ export function BrandIntroOverlay() {
         </svg>
 
         <div ref={wordmarkRef} className="space-y-1">
-          <p className="font-editorial text-2xl tracking-[0.28em] text-[#FAF8F3] sm:text-3xl">
+          <p className="font-display text-3xl font-bold tracking-[0.22em] text-[#FAF8F3] uppercase sm:text-4xl">
             TITRIT
           </p>
-          <p className="text-[11px] font-semibold tracking-[0.34em] text-[#E9B65C] uppercase">
+          <p className="text-[11px] font-semibold tracking-[0.3em] text-[#E9B65C] uppercase">
             SURF CLUB · <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span>
           </p>
         </div>

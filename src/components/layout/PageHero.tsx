@@ -21,7 +21,7 @@ export function PageHero({
   breadcrumbs,
 }: PageHeroProps) {
   return (
-    <section className="relative flex min-h-[54vh] items-end overflow-hidden bg-[#17252B] pt-28 pb-16 text-[#FAF8F3] sm:min-h-[60vh] sm:pb-20">
+    <section className="relative flex min-h-[54vh] items-end overflow-hidden bg-[#17252B] pt-32 pb-16 text-[#FAF8F3] sm:min-h-[60vh] sm:pb-20">
       <div className="absolute inset-0">
         <img
           src={image}
@@ -31,13 +31,22 @@ export function PageHero({
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#17252B] via-[#17252B]/55 to-[#17252B]/35"
+          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/80 via-[#17252B]/50 to-[#17252B]/95"
         />
       </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Concept A Star Watermark */}
+      <TitritStar
+        className="pointer-events-none absolute end-10 top-24 h-44 w-44 text-[#E9B65C] opacity-15"
+        color="#E9B65C"
+      />
+
+      <div className="relative z-10 mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-16">
         {breadcrumbs && breadcrumbs.length > 0 && (
-          <nav aria-label="Breadcrumb" className="mb-5 flex flex-wrap items-center gap-2 text-xs text-[#F5EFE4]/70">
+          <nav
+            aria-label="Breadcrumb"
+            className="mb-5 flex flex-wrap items-center gap-2 text-xs font-semibold tracking-[0.14em] text-[#9FAEB5] uppercase"
+          >
             {breadcrumbs.map((crumb, i) => (
               <span key={crumb.label} className="inline-flex items-center gap-2">
                 {i > 0 && <span aria-hidden="true">/</span>}
@@ -53,20 +62,20 @@ export function PageHero({
           </nav>
         )}
 
-        <div className="max-w-3xl space-y-5">
+        <div className="max-w-4xl space-y-5">
           <div className="flex flex-wrap items-center gap-3">
             <span className="eyebrow inline-flex items-center gap-2 text-[#E9B65C]">
-              <TitritStar className="h-3.5 w-3.5" />
+              <TitritStar className="h-3.5 w-3.5" color="#E9B65C" />
               <span>{eyebrow}</span>
             </span>
             {badge && <ConceptBadge label={badge} />}
           </div>
 
-          <h1 className="font-editorial text-4xl leading-[1.05] font-medium tracking-[-0.02em] sm:text-5xl lg:text-6xl">
+          <h1 className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] uppercase sm:text-6xl lg:text-[4.5rem]">
             {title}
           </h1>
 
-          <p className="max-w-2xl text-base leading-relaxed text-[#F5EFE4]/85 sm:text-lg">
+          <p className="max-w-2xl font-headline text-xl italic leading-relaxed text-[#FAF8F3]/90 sm:text-2xl rtl:not-italic">
             {subtitle}
           </p>
         </div>

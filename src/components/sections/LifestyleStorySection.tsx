@@ -2,17 +2,15 @@
 
 import { useRef } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LIFESTYLE_EXPERIENCES } from "@/content/explore-and-gallery";
 import { tLoc } from "@/lib/utils";
-import { ConceptBadge, SectionHeader } from "@/components/ui/BrandMarks";
+import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Section 9: Lifestyle & Community Storytelling
- * - Horizontal narrative reel on desktop (smooth buttons + scroll-snap, zero scroll hijacking)
- * - Natural vertical editorial rhythm on mobile
+ * Concept A — Section 06 / LIFE AT TITRIT (Warm Sand #F5EFE4)
  */
 export function LifestyleStorySection() {
   const t = useTranslations("lifestyleSection");
@@ -24,22 +22,37 @@ export function LifestyleStorySection() {
     const el = scrollerRef.current;
     if (!el) return;
     const isRtl = document.documentElement.dir === "rtl";
-    const delta = (isRtl ? -direction : direction) * 420;
-    el.scrollBy({ left: delta, behavior: "smooth" });
+    el.scrollBy({ left: (isRtl ? -direction : direction) * 420, behavior: "smooth" });
   };
 
   return (
     <section
       aria-labelledby="lifestyle-story-heading"
-      className="bg-[#FAF8F3] py-24 sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#F5EFE4] py-24 text-[#17252B] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
-          <SectionHeader
-            eyebrow={t("eyebrow")}
-            title={<span id="lifestyle-story-heading">{t("headline")}</span>}
-            subtitle={t("subtitle")}
-          />
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+        <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+          <div>
+            <span className="eyebrow mb-3 block text-[#974722]">06 / {t("eyebrow")}</span>
+            <h2
+              id="lifestyle-story-heading"
+              className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-6xl lg:text-[4.25rem]"
+            >
+              {locale === "ar" ? (
+                t("headline")
+              ) : (
+                <>
+                  MORE THAN A{" "}
+                  <span className="font-headline font-medium lowercase italic text-[#123F49]">
+                    surf camp.
+                  </span>
+                </>
+              )}
+            </h2>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-[#49473F]">
+              {t("subtitle")}
+            </p>
+          </div>
 
           <div className="flex items-center gap-3">
             <div className="hidden items-center gap-2 md:flex">
@@ -47,7 +60,7 @@ export function LifestyleStorySection() {
                 type="button"
                 onClick={() => nudge(-1)}
                 aria-label={tCommon("previous")}
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#17252B]/20 text-[#17252B] transition-colors hover:border-[#123F49] hover:bg-[#123F49] hover:text-[#FAF8F3]"
+                className="inline-flex h-11 w-11 items-center justify-center border border-[#CBC6BC] text-[#17252B] transition-colors hover:border-[#123F49] hover:bg-[#123F49] hover:text-[#FAF8F3]"
               >
                 <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
               </button>
@@ -55,7 +68,7 @@ export function LifestyleStorySection() {
                 type="button"
                 onClick={() => nudge(1)}
                 aria-label={tCommon("next")}
-                className="inline-flex h-11 w-11 items-center justify-center border border-[#17252B]/20 text-[#17252B] transition-colors hover:border-[#123F49] hover:bg-[#123F49] hover:text-[#FAF8F3]"
+                className="inline-flex h-11 w-11 items-center justify-center border border-[#CBC6BC] text-[#17252B] transition-colors hover:border-[#123F49] hover:bg-[#123F49] hover:text-[#FAF8F3]"
               >
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
               </button>
@@ -63,29 +76,31 @@ export function LifestyleStorySection() {
 
             <Link
               href="/experiences"
-              className="inline-flex items-center gap-2 border border-[#123F49] px-5 py-3 text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase transition-colors hover:bg-[#123F49] hover:text-[#FAF8F3]"
+              className="inline-flex items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase hover:border-[#974722] hover:text-[#974722]"
             >
               <span>{t("cta")}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </div>
         </div>
       </div>
 
-      {/* Desktop horizontal snap reel / Mobile natural vertical stack */}
+      {/* Horizontal Editorial Reel on Desktop / Natural Vertical Stack on Mobile */}
       <div
         ref={scrollerRef}
-        className="no-scrollbar mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 md:flex md:max-w-none md:snap-x md:snap-mandatory md:gap-7 md:overflow-x-auto md:px-8 lg:px-[max(2rem,calc((100vw-80rem)/2+2rem))]"
+        className="no-scrollbar mx-auto grid max-w-[1440px] gap-8 px-5 sm:px-8 md:flex md:max-w-none md:snap-x md:snap-mandatory md:gap-7 md:overflow-x-auto md:px-16 lg:px-[max(4rem,calc((100vw-1440px)/2+4rem))]"
       >
         {LIFESTYLE_EXPERIENCES.map((exp, idx) => (
           <article
             key={exp.id}
-            className="group flex flex-col border border-[#17252B]/10 bg-[#F5EFE4] md:w-[360px] md:shrink-0 md:snap-start lg:w-[400px]"
+            className="flex flex-col border-t-2 border-[#17252B] bg-[#FAF8F3] md:w-[360px] md:shrink-0 md:snap-start lg:w-[390px]"
           >
             <div className="editorial-image-wrap relative aspect-[4/3]">
               <img
                 src={exp.image}
                 alt={tLoc(exp.title, locale)}
+                width={1200}
+                height={900}
                 className="h-full w-full object-cover"
                 loading="lazy"
               />
@@ -97,17 +112,19 @@ export function LifestyleStorySection() {
                   tone={exp.isConcept ? "dark" : "light"}
                 />
               </div>
-              <span className="absolute bottom-3 end-3 bg-[#17252B]/80 px-2.5 py-0.5 font-mono text-[11px] text-[#E9B65C]">
-                {String(idx + 1).padStart(2, "0")}
-              </span>
             </div>
 
-            <div className="space-y-3 p-6">
-              <p className="eyebrow text-[#A44F2C]">{tLoc(exp.category, locale)}</p>
-              <h3 className="font-editorial text-2xl font-medium text-[#17252B]">
+            <div className="space-y-2.5 p-6">
+              <div className="flex items-center justify-between">
+                <p className="eyebrow text-[#974722]">{tLoc(exp.category, locale)}</p>
+                <span className="font-headline text-xl italic text-[#974722] rtl:not-italic">
+                  {String(idx + 1).padStart(2, "0")}
+                </span>
+              </div>
+              <h3 className="font-display text-xl font-semibold text-[#17252B] uppercase">
                 {tLoc(exp.title, locale)}
               </h3>
-              <p className="text-sm leading-relaxed text-[#46575E]">
+              <p className="text-[14px] leading-relaxed text-[#49473F]">
                 {tLoc(exp.description, locale)}
               </p>
             </div>

@@ -1,17 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import gsap from "gsap";
-import { ArrowDown, ArrowUpRight, Pause, Play } from "lucide-react";
+import { ArrowDown, PauseCircle, PlayCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
 import { TitritStar } from "@/components/ui/BrandMarks";
 import { MagneticWrap } from "@/components/animations/Reveal";
+import type { Locale } from "@/types/domain";
 
 export function HeroSection() {
   const t = useTranslations("hero");
+  const locale = useLocale() as Locale;
   const { reducedMotion, lowPerformance, hydrated } = useMotionPreferences();
   const [paused, setPaused] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
@@ -35,13 +37,13 @@ export function HeroSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         ".hero-stagger",
-        { opacity: 0, y: 28 },
+        { opacity: 0, y: 24 },
         {
           opacity: 1,
           y: 0,
-          duration: 0.95,
-          stagger: 0.12,
-          delay: 0.15,
+          duration: 0.85,
+          stagger: 0.1,
+          delay: 0.1,
           ease: "power3.out",
           clearProps: "transform",
         }
@@ -62,11 +64,13 @@ export function HeroSection() {
     }
   };
 
+  const isAr = locale === "ar";
+
   return (
     <section
       ref={heroRef}
       aria-label="TITRIT SURF CLUB Hero"
-      className="relative flex min-h-[100svh] w-full items-end overflow-hidden bg-[#17252B] text-[#FAF8F3]"
+      className="relative flex min-h-[100svh] w-full flex-col justify-end overflow-hidden bg-[#17252B] text-[#FAF8F3]"
     >
       {/* Background Media Layer */}
       <div className="absolute inset-0">
@@ -75,7 +79,7 @@ export function HeroSection() {
           alt="Golden-hour Atlantic Ocean waves peeling along Taghazout coastline in Morocco"
           width={1344}
           height={756}
-          className="h-full w-full object-cover object-center"
+          className="h-full w-full object-cover object-center opacity-85"
           fetchPriority="high"
         />
         {showVideo && (
@@ -88,98 +92,120 @@ export function HeroSection() {
             preload="metadata"
             poster="/images/hero-atlantic-surf.webp"
             aria-label="Ambient Atlantic Ocean and Taghazout coastline footage"
-            className="absolute inset-0 h-full w-full object-cover object-center"
+            className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
           >
             <source src="/videos/hero-atlantic.webm" type="video/webm" />
             <source src="/videos/hero-atlantic.mp4" type="video/mp4" />
           </video>
         )}
 
-        {/* Editorial Atmospheric Gradient Scrim — preserves natural warmth while guaranteeing AAA text contrast */}
+        {/* Concept A Atmospheric Vertical Scrim */}
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-[#17252B]/90 via-[#17252B]/40 to-[#17252B]/35"
-        />
-        <div
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-r from-[#17252B]/65 via-transparent to-transparent rtl:bg-gradient-to-l"
+          className="absolute inset-0 bg-gradient-to-b from-[#17252B]/85 via-[#17252B]/45 to-[#17252B]/95"
         />
       </div>
 
-      {/* Main Content */}
+      {/* Concept A Large Subtle Four-Point Star Watermark */}
+      <TitritStar
+        className="pointer-events-none absolute end-6 top-24 h-44 w-44 text-[#E9B65C] opacity-20 sm:end-12 sm:h-64 sm:w-64"
+        color="#E9B65C"
+      />
+
+      {/* Concept A Editorial Centerpiece */}
       <div
         ref={headlineRef}
-        className="relative z-10 mx-auto w-full max-w-7xl px-4 pt-32 pb-16 sm:px-6 sm:pb-20 lg:px-8 lg:pb-24"
+        className="relative z-10 mx-auto flex w-full max-w-[1440px] flex-1 flex-col justify-end px-5 pt-32 pb-12 sm:px-8 sm:pb-16 lg:px-16"
       >
-        <div className="max-w-4xl space-y-6">
-          <div className="hero-stagger inline-flex items-center gap-3 border border-[#E9B65C]/40 bg-[#17252B]/55 px-4 py-1.5 backdrop-blur-xs">
-            <TitritStar className="h-3.5 w-3.5" />
-            <span className="text-[11px] font-semibold tracking-[0.24em] text-[#E9B65C] uppercase">
-              {t("eyebrow")}
+        {/* Top Telemetry Strip */}
+        <div className="hero-stagger mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-8">
+          <div className="flex items-center gap-2.5">
+            <span className="inline-block h-2 w-2 rounded-full bg-[#E9B65C]" aria-hidden="true" />
+            <span className="eyebrow text-[#FAF8F3]">
+              30.5463° N · {t("eyebrow")} {prelaunch ? "· COMING SOON" : ""}
             </span>
           </div>
+          <span className="eyebrow hidden text-[#FAF8F3]/85 md:inline">
+            ATLANTIC COAST · SOUSS-MASSA
+          </span>
+        </div>
 
-          <h1 className="hero-stagger font-editorial text-[2.85rem] leading-[1.06] font-medium tracking-[-0.025em] text-[#FAF8F3] sm:text-6xl md:text-7xl lg:text-[5.5rem]">
+        {/* Monumental Concept A Mixed Space Grotesk + Cormorant Garamond Italic Headline */}
+        {isAr ? (
+          <h1 className="hero-stagger max-w-6xl font-display text-5xl leading-[1.1] font-bold text-[#FAF8F3] sm:text-7xl lg:text-[5.75rem]">
             <span className="block">{t("headlineLine1")}</span>
-            <span className="block text-[#E9B65C] italic rtl:not-italic">{t("headlineLine2")}</span>
+            <span className="block text-[#E9B65C]">{t("headlineLine2")}</span>
           </h1>
+        ) : (
+          <h1 className="hero-stagger max-w-6xl font-display text-[2.75rem] leading-[0.94] font-bold tracking-[-0.03em] text-[#FAF8F3] uppercase sm:text-7xl lg:text-[6.25rem] xl:text-[7rem]">
+            FOLLOW YOUR{" "}
+            <span className="font-headline font-medium lowercase italic text-[#E9B65C]">
+              star.
+            </span>
+            <br />
+            RIDE YOUR{" "}
+            <span className="font-headline font-medium lowercase italic text-[#FAF8F3]">
+              wave.
+            </span>
+          </h1>
+        )}
 
-          <p className="hero-stagger max-w-xl text-lg leading-relaxed text-[#F5EFE4]/90 sm:text-xl">
-            {t("supporting")}
-          </p>
+        {/* Concept A 12-Column Architectural Bottom Rail */}
+        <div className="hero-stagger mt-10 grid items-end gap-6 border-t border-[#FAF8F3]/20 pt-8 lg:mt-14 lg:grid-cols-12 lg:gap-6">
+          <div className="lg:col-span-4">
+            <p className="font-headline text-2xl italic leading-snug text-[#FAF8F3] sm:text-3xl rtl:not-italic">
+              {t("supporting")}
+            </p>
+            {prelaunch && (
+              <p className="mt-2 text-xs tracking-wide text-[#9FAEB5]">
+                ✦ {t("prelaunchNote")}
+              </p>
+            )}
+          </div>
 
-          <div className="hero-stagger flex flex-wrap items-center gap-4 pt-2">
+          <div className="flex flex-wrap items-center gap-3 lg:col-span-5 lg:flex-nowrap">
             <MagneticWrap>
               <a
                 href="#brand-story"
-                className="inline-flex items-center gap-2.5 bg-[#E9B65C] px-7 py-4 text-xs font-bold tracking-[0.18em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3]"
+                className="inline-flex items-center whitespace-nowrap rounded-full bg-[#974722] px-6 py-3.5 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:bg-[#E9B65C] hover:text-[#17252B]"
               >
-                <span>{t("primaryCta")}</span>
-                <ArrowDown className="h-4 w-4" aria-hidden="true" />
+                {t("primaryCta")}
               </a>
             </MagneticWrap>
 
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2.5 border border-[#FAF8F3]/45 bg-[#17252B]/35 px-7 py-4 text-xs font-semibold tracking-[0.18em] text-[#FAF8F3] uppercase backdrop-blur-xs transition-colors hover:border-[#E9B65C] hover:text-[#E9B65C]"
+              className="inline-flex items-center whitespace-nowrap rounded-full border border-[#FAF8F3] px-6 py-3.5 font-display text-[13px] font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase transition-colors hover:bg-[#FAF8F3] hover:text-[#17252B]"
             >
-              <span>{t("secondaryCta")}</span>
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              {t("secondaryCta")}
             </Link>
           </div>
 
-          {prelaunch && (
-            <p className="hero-stagger pt-2 text-xs tracking-wide text-[#F5EFE4]/75">
-              ✦ {t("prelaunchNote")}
-            </p>
-          )}
-        </div>
+          <div className="flex items-center justify-between gap-4 lg:col-span-3 lg:justify-end">
+            {showVideo && (
+              <button
+                type="button"
+                onClick={toggleVideo}
+                aria-pressed={paused}
+                className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase transition-colors hover:text-[#E9B65C]"
+              >
+                {paused ? (
+                  <PlayCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                ) : (
+                  <PauseCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
+                )}
+                <span>{paused ? t("playVideo") : "Ambient Reel"}</span>
+              </button>
+            )}
 
-        {/* Bottom Utility Row: Scroll Cue & Video Pause Control */}
-        <div className="mt-12 flex items-center justify-between border-t border-[#FAF8F3]/18 pt-6">
-          <a
-            href="#brand-story"
-            className="group inline-flex items-center gap-3 text-xs tracking-[0.22em] text-[#F5EFE4]/80 uppercase hover:text-[#E9B65C]"
-          >
-            <span className="h-px w-10 bg-[#E9B65C] transition-all duration-500 group-hover:w-16" />
-            <span>{t("scrollIndicator")}</span>
-          </a>
-
-          {showVideo && (
-            <button
-              type="button"
-              onClick={toggleVideo}
-              aria-pressed={paused}
-              className="inline-flex items-center gap-2 border border-[#FAF8F3]/30 bg-[#17252B]/60 px-3.5 py-2 text-[11px] font-medium tracking-wider text-[#FAF8F3] uppercase backdrop-blur-xs transition-colors hover:border-[#E9B65C] hover:text-[#E9B65C]"
+            <a
+              href="#brand-story"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap text-xs font-semibold tracking-[0.18em] text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
             >
-              {paused ? (
-                <Play className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <Pause className="h-3.5 w-3.5" aria-hidden="true" />
-              )}
-              <span>{paused ? t("playVideo") : t("pauseVideo")}</span>
-            </button>
-          )}
+              <span>Scroll</span>
+              <ArrowDown className="h-4 w-4 shrink-0" aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </div>
     </section>

@@ -1,11 +1,24 @@
-import { Playfair_Display, Manrope, Noto_Sans_Arabic, Noto_Sans_Tifinagh } from "next/font/google";
+import {
+  Space_Grotesk,
+  Cormorant_Garamond,
+  Manrope,
+  Noto_Sans_Arabic,
+  Noto_Sans_Tifinagh,
+} from "next/font/google";
 import "./globals.css";
 
-const playfair = Playfair_Display({
+const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
+  variable: "--font-space-grotesk",
+  display: "swap",
+});
+
+const cormorantGaramond = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
   style: ["normal", "italic"],
-  variable: "--font-playfair",
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -30,7 +43,7 @@ const notoTifinagh = Noto_Sans_Tifinagh({
   display: "swap",
 });
 
-export const fontVariables = `${playfair.variable} ${manrope.variable} ${notoArabic.variable} ${notoTifinagh.variable}`;
+export const fontVariables = `${spaceGrotesk.variable} ${cormorantGaramond.variable} ${manrope.variable} ${notoArabic.variable} ${notoTifinagh.variable}`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return children;

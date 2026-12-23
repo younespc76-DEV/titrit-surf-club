@@ -19,12 +19,12 @@ test.describe("TITRIT SURF CLUB — End-to-End, Responsive, RTL & Accessibility 
     // Allow session intro animation (~1.85s) to complete naturally
     await page.waitForTimeout(2300);
 
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Follow your star.");
-    await expect(page.getByText("Wake up by the Atlantic.")).toBeVisible();
-    await expect(page.getByText("Every wave is a new beginning.")).toBeVisible();
-    await expect(page.getByText("Find your perfect escape.")).toBeVisible();
-    await expect(page.getByText("The Atlantic is calling.")).toBeVisible();
-    await expect(page.getByText("Your next adventure starts here.")).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/follow your star\./i);
+    await expect(page.getByText(/wake up by the atlantic\./i)).toBeVisible();
+    await expect(page.getByText(/every wave is a new beginning\./i)).toBeVisible();
+    await expect(page.getByText(/find your perfect escape\./i)).toBeVisible();
+    await expect(page.getByText(/the atlantic is calling\./i)).toBeVisible();
+    await expect(page.getByText(/your next adventure starts here\./i)).toBeVisible();
 
     // Verify no horizontal overflow at 1440px
     const overflow = await page.evaluate(
@@ -42,17 +42,17 @@ test.describe("TITRIT SURF CLUB — End-to-End, Responsive, RTL & Accessibility 
 
     // Capture full-page, hero, 3D surfboard, Explore Map, and Sunset CTA desktop screenshots
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "01-desktop-homepage-hero.png") });
-    const surfboardHeading = page.getByText("Shaped for Atlantic lines.");
+    const surfboardHeading = page.getByText(/crafted for atlantic lines\./i);
     await surfboardHeading.scrollIntoViewIfNeeded();
     await page.waitForTimeout(1000);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "11-homepage-3d-surfboard.png") });
 
-    const exploreHeading = page.getByText("The Atlantic is calling.");
+    const exploreHeading = page.getByText(/the atlantic is calling\./i);
     await exploreHeading.scrollIntoViewIfNeeded();
     await page.waitForTimeout(600);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "12-homepage-explore-map.png") });
 
-    const ctaHeading = page.getByText("Your next adventure starts here.");
+    const ctaHeading = page.getByText(/your next adventure starts here\./i);
     await ctaHeading.scrollIntoViewIfNeeded();
     await page.waitForTimeout(500);
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "13-homepage-final-cta.png") });
@@ -161,7 +161,7 @@ test.describe("TITRIT SURF CLUB — End-to-End, Responsive, RTL & Accessibility 
 
     await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto("/", { waitUntil: "networkidle" });
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Follow your star.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/follow your star\./i);
 
     await page.screenshot({ path: path.join(SCREENSHOT_DIR, "02-mobile-homepage.png") });
 

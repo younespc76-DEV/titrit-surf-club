@@ -1,125 +1,146 @@
+"use client";
+
+import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowUpRight, BedDouble, Users } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ACCOMMODATIONS } from "@/content/accommodations";
-import { tLoc } from "@/lib/utils";
-import { Reveal } from "@/components/animations/Reveal";
-import { ConceptBadge, SectionHeader } from "@/components/ui/BrandMarks";
+import { cn, tLoc } from "@/lib/utils";
+import { ConceptBadge } from "@/components/ui/BrandMarks";
+import type { Locale } from "@/types/domain";
 
+/**
+ * Concept A — Section 02 / STAY & ARCHITECTURE (Off White #FAF8F3)
+ * Interactive asymmetric editorial spread: large left architectural concept + right numbered hairline index.
+ */
 export function StayShowcaseSection() {
   const t = useTranslations("staySection");
   const tCommon = useTranslations("common");
-  const locale = useLocale();
+  const locale = useLocale() as Locale;
+  const [activeIdx, setActiveIdx] = useState(1); // Default to Private Double Ocean Room concept
+
+  const activeRoom = ACCOMMODATIONS[activeIdx] || ACCOMMODATIONS[0]!;
 
   return (
     <section
+      id="stay"
       aria-labelledby="stay-showcase-heading"
-      className="bg-[#FAF8F3] py-24 sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#FAF8F3] py-24 text-[#17252B] sm:py-32"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-[#17252B]/12 pb-12 lg:flex-row lg:items-end">
-          <SectionHeader
-            eyebrow={t("eyebrow")}
-            title={<span id="stay-showcase-heading">{t("headline")}</span>}
-            subtitle={t("subtitle")}
-          />
-          <Link
-            href="/stay"
-            className="inline-flex shrink-0 items-center gap-2 border border-[#123F49] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase transition-colors hover:bg-[#123F49] hover:text-[#FAF8F3]"
-          >
-            <span>{t("viewAll")}</span>
-            <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
+        {/* Concept A Header Split */}
+        <div className="mb-14 grid items-end gap-8 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <span className="eyebrow mb-4 block text-[#974722]">02 / {t("eyebrow")}</span>
+            <h2
+              id="stay-showcase-heading"
+              className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-6xl lg:text-[4.5rem]"
+            >
+              {locale === "ar" ? (
+                t("headline")
+              ) : (
+                <>
+                  WAKE UP BY THE{" "}
+                  <span className="font-headline font-medium lowercase italic text-[#974722]">
+                    atlantic.
+                  </span>
+                </>
+              )}
+            </h2>
+          </div>
+
+          <div className="flex flex-col items-start gap-3 lg:col-span-5 lg:items-end">
+            <p className="max-w-md text-sm leading-relaxed text-[#49473F] lg:text-end">
+              {t("subtitle")}
+            </p>
+            <Link
+              href="/stay"
+              className="inline-flex items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase transition-colors hover:border-[#974722] hover:text-[#974722]"
+            >
+              <span>{t("viewAll")}</span>
+              <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
-        {/* Concept transparency strip */}
-        <p className="mt-6 text-xs font-medium tracking-wide text-[#A44F2C]">
-          ✦ {t("conceptDisclaimer")}
-        </p>
+        {/* Concept A 7-Col Hero Photo + 5-Col Numbered Hairline Room List */}
+        <div className="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-7">
+            <Link
+              href={`/stay/${activeRoom.slug}`}
+              className="editorial-image-wrap group relative block h-[340px] w-full sm:h-[520px]"
+            >
+              <img
+                src={activeRoom.heroImage}
+                alt={tLoc(activeRoom.gallery[0]?.alt || activeRoom.name, locale)}
+                width={1200}
+                height={864}
+                className="h-full w-full object-cover"
+                loading="lazy"
+              />
+              <div className="absolute top-4 start-4">
+                <ConceptBadge label={tCommon("conceptImageLabel")} />
+              </div>
+            </Link>
 
-        {/* Alternating Asymmetric Editorial Spreads */}
-        <div className="mt-14 space-y-20 sm:space-y-28">
-          {ACCOMMODATIONS.map((room, idx) => {
-            const reversed = idx % 2 === 1;
-            return (
-              <Reveal key={room.slug}>
-                <article className="grid items-center gap-8 lg:grid-cols-12 lg:gap-14">
-                  {/* Large Editorial Image */}
-                  <div
-                    className={
-                      reversed ? "lg:order-2 lg:col-span-7" : "lg:order-1 lg:col-span-7"
-                    }
-                  >
-                    <Link
-                      href={`/stay/${room.slug}`}
-                      className="editorial-image-wrap group block aspect-[4/3] w-full border border-[#17252B]/10 sm:aspect-[16/10]"
-                    >
-                      <img
-                        src={room.heroImage}
-                        alt={tLoc(room.gallery[0]?.alt || room.name, locale)}
-                        className="h-full w-full object-cover"
-                        loading="lazy"
-                      />
-                      <div className="absolute top-4 start-4">
-                        <ConceptBadge label={tCommon("conceptImageLabel")} />
-                      </div>
-                      <span className="absolute bottom-4 end-4 bg-[#FAF8F3]/92 px-3 py-1 font-mono text-xs font-semibold text-[#17252B]">
-                        0{idx + 1} / 0{ACCOMMODATIONS.length}
-                      </span>
-                    </Link>
-                  </div>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
+              <span className="eyebrow text-[#49473F]">
+                WHITEWASHED LIME · CEDAR WOOD · HANDMADE CERAMICS
+              </span>
+              <span className="eyebrow text-[#974722]">
+                {tLoc(activeRoom.guestCapacityLabel, locale)} · {tCommon("pricingTba")}
+              </span>
+            </div>
+            <p className="mt-2 text-xs text-[#49473F]">✦ {t("conceptDisclaimer")}</p>
+          </div>
 
-                  {/* Editorial Details */}
-                  <div
-                    className={
-                      reversed
-                        ? "space-y-5 lg:order-1 lg:col-span-5"
-                        : "space-y-5 lg:order-2 lg:col-span-5"
-                    }
-                  >
-                    <p className="eyebrow text-[#A44F2C]">{tLoc(room.guestCapacityLabel, locale)}</p>
-                    <h3 className="font-editorial text-3xl font-medium text-[#17252B] sm:text-4xl">
-                      <Link
-                        href={`/stay/${room.slug}`}
-                        className="transition-colors hover:text-[#123F49]"
+          {/* Right 5-Col Interactive Editorial Index */}
+          <div className="flex flex-col lg:col-span-5">
+            {ACCOMMODATIONS.map((room, idx) => {
+              const selected = idx === activeIdx;
+              return (
+                <div
+                  key={room.slug}
+                  onMouseEnter={() => setActiveIdx(idx)}
+                  className={cn(
+                    "group border-t border-[#CBC6BC] py-5 transition-colors last:border-b",
+                    selected ? "bg-[#F5EFE4]/65 px-4 -mx-4" : ""
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div className="space-y-1.5">
+                      <button
+                        type="button"
+                        onClick={() => setActiveIdx(idx)}
+                        className="text-start font-display text-xl font-semibold tracking-tight text-[#17252B] uppercase transition-colors group-hover:text-[#123F49] sm:text-2xl"
                       >
                         {tLoc(room.name, locale)}
-                      </Link>
-                    </h3>
-                    <p className="text-base leading-relaxed text-[#46575E]">
-                      {tLoc(room.description, locale)}
-                    </p>
-
-                    <div className="flex flex-wrap gap-x-6 gap-y-2 border-y border-[#17252B]/10 py-4 text-xs text-[#17252B]/80">
-                      <span className="inline-flex items-center gap-2">
-                        <BedDouble className="h-4 w-4 text-[#C66B43]" aria-hidden="true" />
-                        <span>{tLoc(room.bedConfig, locale)}</span>
-                      </span>
-                      {room.maxGuests > 0 && (
-                        <span className="inline-flex items-center gap-2">
-                          <Users className="h-4 w-4 text-[#123F49]" aria-hidden="true" />
-                          <span>Max {room.maxGuests}</span>
-                        </span>
-                      )}
-                    </div>
-
-                    <div className="flex flex-wrap items-center justify-between gap-4 pt-1">
-                      <span className="text-xs font-semibold tracking-wider text-[#123F49] uppercase">
-                        {tCommon("pricingTba")}
-                      </span>
+                      </button>
+                      <p className="text-[14px] leading-relaxed text-[#49473F]">
+                        {tLoc(room.tagline, locale)}
+                      </p>
                       <Link
                         href={`/stay/${room.slug}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase underline-offset-4 hover:text-[#A44F2C] hover:underline"
+                        className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold tracking-[0.16em] text-[#123F49] uppercase hover:text-[#974722]"
                       >
                         <span>{tCommon("viewDetails")}</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                        <ArrowRight className="h-3 w-3 rtl:rotate-180" aria-hidden="true" />
                       </Link>
                     </div>
+
+                    <span
+                      className={cn(
+                        "shrink-0 font-headline text-3xl italic transition-colors rtl:not-italic",
+                        selected ? "text-[#123F49]" : "text-[#974722]"
+                      )}
+                    >
+                      0{idx + 1}
+                    </span>
                   </div>
-                </article>
-              </Reveal>
-            );
-          })}
+                </div>
+              );
+            })}
+          </div>
         </div>
       </div>
     </section>

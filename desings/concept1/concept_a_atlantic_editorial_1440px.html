@@ -1,0 +1,648 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TITRIT SURF CLUB — Concept A: Atlantic Editorial</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'atlantic-blue': '#123F49',
+        'on-atlantic-blue': '#FAF8F3',
+        'warm-sand': '#F5EFE4',
+        'on-warm-sand': '#17252B',
+        'terracotta': '#C66B43',
+        'on-terracotta': '#131E23',
+        'terracotta-deep': '#974722',
+        'on-terracotta-deep': '#FAF8F3',
+        'starlight-gold': '#E9B65C',
+        'on-starlight-gold': '#17252B',
+        'midnight-blue': '#17252B',
+        'on-midnight-blue': '#FAF8F3',
+        'off-white': '#FAF8F3',
+        'on-off-white': '#17252B',
+        'sand-muted': '#E8E2D7',
+        'on-sand-muted': '#333029',
+        'sand-border': '#CBC6BC',
+        'ocean-mist': '#224C57',
+        'on-ocean-mist': '#FAF8F3',
+        'midnight-elevated': '#243239',
+        'on-midnight-elevated': '#FAF8F3',
+        'midnight-muted': '#9FAEB5',
+        'earth-ink': '#49473F',
+        'light-primary': '#123F49',
+        'light-on-primary': '#FAF8F3',
+        'light-secondary': '#974722',
+        'light-on-secondary': '#FAF8F3',
+        'light-surface': '#F5EFE4',
+        'light-on-surface': '#17252B',
+        'light-surface-variant': '#FAF8F3',
+        'light-on-surface-variant': '#49473F',
+        'light-outline': '#CBC6BC',
+        'dark-primary': '#E9B65C',
+        'dark-on-primary': '#17252B',
+        'dark-secondary': '#F69166',
+        'dark-on-secondary': '#17252B',
+        'dark-surface': '#17252B',
+        'dark-on-surface': '#FAF8F3',
+        'dark-surface-variant': '#243239',
+        'dark-on-surface-variant': '#BAC9D1',
+        'dark-outline': '#3B494F',
+      },
+      borderRadius: {
+        'none': '0px',
+        'xs': '2px',
+        'sm': '4px',
+        'md': '8px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        '4xl': '96px',
+        'section': '120px',
+      },
+      fontFamily: {
+        'display': ['"Space Grotesk"', 'sans-serif'],
+        'headline': ['"Cormorant Garamond"', 'sans-serif'],
+        'title': ['"Space Grotesk"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['112px', { lineHeight: '0.94', letterSpacing: '-0.03em', fontWeight: '700' }],
+        'display-xl-mobile': ['32px', { lineHeight: '1.02', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-lg': ['72px', { lineHeight: '0.98', letterSpacing: '-0.025em', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '1.05', letterSpacing: '-0.02em', fontWeight: '700' }],
+        'display-serif': ['80px', { lineHeight: '1.0', letterSpacing: '-0.015em', fontWeight: '500' }],
+        'display-serif-mobile': ['32px', { lineHeight: '1.08', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-lg': ['48px', { lineHeight: '1.08', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '1.12', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'headline-md': ['36px', { lineHeight: '1.15', letterSpacing: '-0.01em', fontWeight: '500' }],
+        'headline-md-mobile': ['24px', { lineHeight: '1.2', letterSpacing: '-0.005em', fontWeight: '500' }],
+        'title-lg': ['24px', { lineHeight: '1.25', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '1.3', letterSpacing: '0em', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '1.65', letterSpacing: '0em', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '1.6', letterSpacing: '0.005em', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '1.2', letterSpacing: '0.14em', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '1.3', letterSpacing: '0.18em', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '180ms',
+        'editorial-reveal': '700ms',
+        'surface-shift': '450ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'editorial-reveal': '0ms',
+        'surface-shift': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'editorial-reveal': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'surface-shift': 'cubic-bezier(0.25, 0.8, 0.25, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&amp;family=Manrope:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+  </style>
+</head>
+<body class="bg-warm-sand text-on-warm-sand font-body antialiased selection:bg-starlight-gold selection:text-on-starlight-gold">
+  <div class="min-h-[1024px] w-full overflow-x-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- SECTION 01: CINEMATIC HERO -->
+    <header class="relative min-h-[1024px] w-full bg-midnight-blue text-on-midnight-blue flex flex-col justify-between overflow-hidden" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDql9k5B_SGd9z_4E6ruEzA6UlM3j7U68FtM_SJ9LVqSNO1QSI_soeHeyhvpSfMrfYdgUfcsk2dsY8JPHZ1361lpZmPY37kceY7nGZhjivhknQdKfv37GmLZ7AF-XnUdmkET5VKN5125Md8TjFeX9jNha3AB32b8IxU7Ff1IevusO7-DRths41NIAZvAeIY6MtVpJtmk7POCVOQk6s6o4-VKVyMga72jnvZFOF6yPTmjiQ63ZTMRdP1OgWdJit5" alt="Surfer walking toward dawn Atlantic waves in Taghazout, Morocco" class="absolute inset-0 w-full h-full object-cover object-center opacity-85">
+      <div class="absolute inset-0 bg-gradient-to-b from-midnight-blue/85 via-midnight-blue/45 to-midnight-blue/95"></div>
+
+      <!-- Large Subtle Four-Point Star Watermark -->
+      <svg aria-hidden="true" viewBox="0 0 200 200" class="pointer-events-none absolute right-12 top-24 w-64 h-64 text-starlight-gold opacity-20">
+        <path fill="currentColor" d="M100 0 C104 68 132 96 200 100 C132 104 104 132 100 200 C96 132 68 104 0 100 C68 96 96 68 100 0 Z"></path>
+      </svg>
+
+      <!-- Top Navigation Over Image -->
+      <nav aria-label="Primary" class="relative z-20 max-w-[1440px] w-full mx-auto px-3xl pt-xl pb-lg flex items-center justify-between gap-lg">
+        <!-- Custom TITRIT Logo: 4-point star + wave + Amazigh geometry -->
+        <a href="#top" class="flex items-center gap-md group">
+          <svg viewBox="0 0 48 48" class="w-10 h-10 text-starlight-gold transition-transform duration-state-change group-hover:rotate-45" fill="none">
+            <path d="M24 3 C25.5 18 30 22.5 45 24 C30 25.5 25.5 30 24 45 C22.5 30 18 25.5 3 24 C18 22.5 22.5 18 24 3 Z" fill="currentColor"></path>
+            <path d="M8 38 C14 34 18 40 24 37 C30 34 34 40 40 37" stroke="#FAF8F3" stroke-width="1.5" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col">
+            <span data-design-text-token="title-lg" class="font-display text-title-lg tracking-widest uppercase text-off-white leading-none">TITRIT</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-off-white mt-xs">SURF CLUB · ⵜⵉⵜⵔⵉⵜ</span>
+          </div>
+        </a>
+
+        <div class="flex items-center gap-2xl">
+          <ul class="flex items-center gap-xl font-label text-label-lg uppercase text-off-white">
+            <li><a href="#stay" class="hover:text-starlight-gold transition-colors duration-state-change">Stay</a></li>
+            <li><a href="#surf" class="hover:text-starlight-gold transition-colors duration-state-change">Surf</a></li>
+            <li><a href="#packages" class="hover:text-starlight-gold transition-colors duration-state-change">Experiences</a></li>
+            <li><a href="#explore" class="hover:text-starlight-gold transition-colors duration-state-change">Explore</a></li>
+            <li><a href="#spirit" class="hover:text-starlight-gold transition-colors duration-state-change">About</a></li>
+          </ul>
+          <div class="flex items-center gap-sm font-label text-label-sm uppercase text-off-white border-l border-off-white/25 pl-lg">
+            <button type="button" class="text-starlight-gold font-bold">EN</button>
+            <span>/</span>
+            <button type="button" class="hover:text-starlight-gold transition-colors">FR</button>
+            <span>/</span>
+            <button type="button" class="hover:text-starlight-gold transition-colors">AR</button>
+          </div>
+          <a href="#early-access" data-design-text-token="label-lg" class="bg-starlight-gold text-on-starlight-gold font-display text-label-lg uppercase px-lg py-md rounded-full hover:bg-off-white transition-colors duration-state-change">
+            Book Your Stay
+          </a>
+        </div>
+      </nav>
+
+      <!-- Hero Editorial Centerpiece (No Glass Card) -->
+      <div class="relative z-10 max-w-[1440px] w-full mx-auto px-3xl pt-3xl pb-2xl flex flex-col justify-end flex-1">
+        <div class="flex items-center justify-between mb-xl">
+          <div class="flex items-center gap-sm">
+            <span class="w-2 h-2 rounded-full bg-starlight-gold inline-block"></span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-off-white">30.5453° N · TAGHAZOUT, MOROCCO · COMING SOON</span>
+          </div>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-off-white">DAWN PATROL · ATLANTIC SWELL 06:42</span>
+        </div>
+
+        <h1 class="font-display text-display-xl uppercase text-off-white max-w-6xl text-balance">
+          FOLLOW YOUR <span class="font-headline italic font-medium lowercase text-starlight-gold text-display-xl">star.</span><br>
+          RIDE YOUR <span class="font-headline italic font-medium lowercase text-off-white text-display-xl">wave.</span>
+        </h1>
+
+        <div class="mt-2xl grid grid-cols-12 items-end gap-xl pt-xl border-t border-off-white/20">
+          <div class="col-span-5">
+            <p data-design-text-token="headline-md" class="font-headline italic text-headline-md text-off-white text-pretty">
+              An Atlantic escape with an Amazigh soul.
+            </p>
+          </div>
+          <div class="col-span-4 flex items-center gap-md">
+            <a href="#spirit" data-design-text-token="label-lg" class="bg-terracotta-deep text-on-terracotta-deep font-display text-label-lg uppercase px-xl py-md rounded-full hover:bg-starlight-gold hover:text-on-starlight-gold transition-colors duration-state-change">
+              Discover Titrit
+            </a>
+            <a href="#packages" data-design-text-token="label-lg" class="border border-off-white text-off-white font-display text-label-lg uppercase px-xl py-md rounded-full hover:bg-off-white hover:text-on-off-white transition-colors duration-state-change">
+              Explore Surf Packages
+            </a>
+          </div>
+          <div class="col-span-3 flex items-center justify-end gap-lg">
+            <button type="button" class="flex items-center gap-xs font-label text-label-sm uppercase text-off-white hover:text-starlight-gold transition-colors">
+              <span class="material-symbols-outlined text-title-md">pause_circle</span>
+              <span>Ambient Reel</span>
+            </button>
+            <a href="#spirit" class="flex items-center gap-xs font-label text-label-sm uppercase text-starlight-gold">
+              <span>Scroll</span>
+              <span class="material-symbols-outlined text-title-md">south</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- SECTION 02: EDITORIAL BRAND INTRODUCTION (Warm Sand) -->
+      <section id="spirit" class="bg-warm-sand text-on-warm-sand py-section">
+        <div class="max-w-[1440px] mx-auto px-3xl">
+          <div class="grid grid-cols-12 gap-xl items-start">
+            <div class="col-span-5 flex flex-col gap-xl pt-lg">
+              <div class="flex items-center gap-sm">
+                <svg viewBox="0 0 24 24" class="w-4 h-4 text-terracotta-deep" fill="currentColor">
+                  <path d="M12 0 C12.8 8 16 11.2 24 12 C16 12.8 12.8 16 12 24 C11.2 16 8 12.8 0 12 C8 11.2 11.2 8 12 0 Z"></path>
+                </svg>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep">01 / THE TITRIT SPIRIT</span>
+              </div>
+
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-warm-sand text-balance">
+                Come for the waves.<br>
+                <span class="font-headline italic font-medium lowercase text-atlantic-blue">Stay for the people.</span>
+              </h2>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-earth-ink max-w-prose text-pretty">
+                Titrit means star in Tamazight. Inspired by our Amazigh roots and the wild beauty of Morocco&#39;s Atlantic coast, we are creating a place to find your rhythm, discover new horizons and connect with people who share your love for the ocean.
+              </p>
+
+              <div class="pt-md flex items-center gap-xl border-t border-sand-border">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink block">AMAZIGH WORD</span>
+                  <span data-design-text-token="title-lg" class="font-display text-title-lg text-atlantic-blue">ⵜⵉⵜⵔⵉⵜ · TITRIT</span>
+                </div>
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink block">MEANING</span>
+                  <span data-design-text-token="headline-md" class="font-headline italic text-headline-md text-on-warm-sand">Guiding Star</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Asymmetric Overlapping Editorial Photography -->
+            <div class="col-span-7 relative pb-3xl">
+              <div class="w-4/5 ml-auto">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDJZVP1WJIl3qyybc29d_oC2H8rRJy2EVdhGu26JjMU8DZEuuXYORdTbW_HOraBP679VllaV3IkYe7wEtGtL0Tm7Ah2mKChDKmHkJq-yxxT9EFd97Iv-SGBEUgzusxigMdw9v35Sf0O8itjO5hqQ2fdYCRtRS_27Q3T6ccVanM-qR-Stchqo7l6C96H2t7ugOVzRBpbYqnf0-5IM_fsJhGwKXELZ6-vdktlO3cKi6lqnV8zA4-xZEaP3buEqsaSBWDuU1Q" alt="Moroccan surfer carrying surfboard in golden Taghazout light" class="w-full h-[620px] object-cover">
+                <p data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink mt-sm text-right">FIG 01 — GOLDEN HOUR WALK TO PANORAMA POINT</p>
+              </div>
+              <div class="w-3/5 absolute left-0 bottom-0 border-8 border-warm-sand">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRaRqjQ1MiST8HUzRZGjFtK4IHaletfrYpwBh4zG3r7ix-5uDSxdpRZIZVZp86W_SMjGrHirdwcGREIBozHLh18_764iyHhc-Lc1dU5AAsdY6muuS4Eb6-L12M7XC-HnlPfPWrT-jUcf4p9jxMxMBa89vC1lr8QXI23sMD53WJWXvBKdyhzZVLNPe82-Z7Sas1wFM-kfXH9-2LyeO8zD5CvdiUdOSQPLsBJVA9a3WlU96hri8mFpuzLhFYkyMM1w" alt="Moroccan mint tea shared on rooftop overlooking the ocean" class="w-full h-64 object-cover">
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 03: STAY (Off White) -->
+      <section id="stay" class="bg-off-white text-on-off-white py-section border-t border-sand-border">
+        <div class="max-w-[1440px] mx-auto px-3xl">
+          <div class="grid grid-cols-12 gap-xl items-end mb-3xl">
+            <div class="col-span-7">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block mb-md">02 / STAY &amp; ARCHITECTURE</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-off-white text-balance">
+                Sleep to the <span class="font-headline italic font-medium lowercase text-terracotta-deep">sound</span> of the ocean.
+              </h2>
+            </div>
+            <div class="col-span-5 flex justify-end">
+              <a href="#early-access" data-design-text-token="label-lg" class="inline-flex items-center gap-sm font-display text-label-lg uppercase text-atlantic-blue border-b-2 border-atlantic-blue pb-xs hover:text-terracotta-deep hover:border-terracotta-deep transition-colors">
+                <span>Explore Our Stay</span>
+                <span class="material-symbols-outlined text-title-md">east</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-2xl items-start">
+            <div class="col-span-7">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1dhAAkMzQJrb9i3oHsRbVWzG4jfAEeEfWjAeD3oEcHsVXRo2xb9vF7pf_zAToCORSDBkeao5o0yHN3M1U5uJ0EbdN7XQLHl9fuSkT9yB_4g2Hg2eG_2S9a_jQqw5TPvRg2e-xoN-I7ISXsPlcH7ZQNIVduPPh-rkl2RLwXUSzJANMkBYGShsdMkc0YKd5V_ubGiDeMNK99iS74m32KfCOSGbtuVWzrBWmyPuQUMGGA3oNeRUuyUDGasC57YJX_tg" alt="Minimalist Moroccan coastal bedroom with linen bedding and ocean view" class="w-full h-[520px] object-cover">
+              <div class="flex items-center justify-between mt-md">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink">WHITEWASHED LIME · CEDAR WOOD · HANDMADE CERAMICS</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep">OCEAN-FACING SUITES</span>
+              </div>
+            </div>
+
+            <div class="col-span-5 flex flex-col">
+              <div class="py-lg border-t border-sand-border flex items-center justify-between gap-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Shared Dormitories</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Custom cedar bunks, linen privacy curtains, and personal surf lockers.</p>
+                </div>
+                <span class="font-headline italic text-headline-md text-terracotta-deep">01</span>
+              </div>
+              <div class="py-lg border-t border-sand-border flex items-center justify-between gap-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Private Ocean Rooms</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Woven Amazigh rugs, terracotta vessels, and private balconies over the swell.</p>
+                </div>
+                <span class="font-headline italic text-headline-md text-terracotta-deep">02</span>
+              </div>
+              <div class="py-lg border-t border-sand-border flex items-center justify-between gap-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Rooftop Terrace</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Sunrise yoga deck, sunset mint tea, and stargazing above Taghazout Bay.</p>
+                </div>
+                <span class="font-headline italic text-headline-md text-terracotta-deep">03</span>
+              </div>
+              <div class="py-lg border-y border-sand-border flex items-center justify-between gap-md">
+                <div>
+                  <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Communal Living Spaces</h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Sunlit coworking table, vinyl corner, and long-table Moroccan dinners.</p>
+                </div>
+                <span class="font-headline italic text-headline-md text-terracotta-deep">04</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 04: SURF (Atlantic Blue) -->
+      <section id="surf" class="bg-atlantic-blue text-on-atlantic-blue py-section relative overflow-hidden">
+        <!-- Subtle Wave SVG -->
+        <svg aria-hidden="true" viewBox="0 0 1440 160" class="absolute bottom-0 left-0 w-full text-ocean-mist opacity-40 pointer-events-none" fill="none">
+          <path d="M0 80 C240 10 480 150 720 80 C960 10 1200 150 1440 80" stroke="currentColor" stroke-width="2"></path>
+          <path d="M0 110 C240 40 480 180 720 110 C960 40 1200 180 1440 110" stroke="currentColor" stroke-width="1"></path>
+        </svg>
+
+        <div class="max-w-[1440px] mx-auto px-3xl relative z-10">
+          <div class="grid grid-cols-12 gap-xl items-center">
+            <div class="col-span-6 relative z-20">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-starlight-gold block mb-md">03 / THE SURF CLUB</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-off-white text-balance">
+                THE OCEAN IS YOUR <span class="font-headline italic font-medium lowercase text-starlight-gold">playground.</span>
+              </h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-midnight-muted mt-lg max-w-prose text-pretty">
+                From your first whitewater pop-up at Panorama Beach to dawn reef sessions at Anchor Point, our local Amazigh coaches read every tide and swell window.
+              </p>
+
+              <div class="grid grid-cols-2 gap-lg mt-2xl pt-xl border-t border-off-white/20">
+                <div>
+                  <span class="font-label text-label-sm uppercase text-starlight-gold block">01</span>
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase text-off-white">Learn to surf</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm uppercase text-starlight-gold block">02</span>
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase text-off-white">Improve your skills</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm uppercase text-starlight-gold block">03</span>
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase text-off-white">Explore surf spots</span>
+                </div>
+                <div>
+                  <span class="font-label text-label-sm uppercase text-starlight-gold block">04</span>
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase text-off-white">Rent your equipment</span>
+                </div>
+              </div>
+
+              <div class="mt-2xl">
+                <a href="#packages" data-design-text-token="label-lg" class="inline-flex items-center gap-sm bg-starlight-gold text-on-starlight-gold font-display text-label-lg uppercase px-xl py-md rounded-full hover:bg-off-white transition-colors">
+                  <span>Find Your Wave</span>
+                  <span class="material-symbols-outlined text-title-md">east</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="col-span-6 relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo_-izC542Vl1YmIPhSfd3tlww8inpEusqjSoCgEAGhRllJvdDZIDzmFyRsT-G6mQIMOVQLDp9kGGn6oKUeZs6FPv7nFU_ph_H8SHKkrDva6C-ZfpF-Ue-vs_JA68hdkvvacKZvxXCZt1O6spfKQQboGpRvjJyUTQk4nNl5uENu5cbsjhV6YHfKN-PIDI7s7VQ9OsvyVY1SBqZKXJkJ2h6chA_2De7Ybgz5JPZb8tEzy1xxp_o5qHtFg" alt="Surfer carving an Atlantic Ocean wave in Taghazout" class="w-full h-[560px] object-cover">
+              <svg aria-hidden="true" viewBox="0 0 100 100" class="w-24 h-24 text-starlight-gold absolute -top-8 -right-8">
+                <path fill="currentColor" d="M50 0 C53 35 65 47 100 50 C65 53 53 65 50 100 C47 65 35 53 0 50 C35 47 47 35 50 0 Z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 05: SIGNATURE INTERACTIVE SURFBOARD (Warm Sand) -->
+      <section class="bg-warm-sand text-on-warm-sand py-section">
+        <div class="max-w-[1440px] mx-auto px-3xl">
+          <div class="flex items-end justify-between mb-3xl">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block mb-sm">04 / SIGNATURE OBJECT · 3D READY</span>
+              <h2 data-design-text-token="headline-lg" class="font-display text-headline-lg uppercase text-on-warm-sand">
+                Crafted for <span class="font-headline italic font-medium lowercase text-atlantic-blue">Atlantic</span> lines.
+              </h2>
+            </div>
+            <div class="flex items-center gap-sm" role="group" aria-label="Surfboard rotation preview">
+              <button type="button" onclick="rotateBoard(-12)" class="px-md py-sm border border-sand-border font-label text-label-sm uppercase hover:bg-atlantic-blue hover:text-off-white transition-colors">Tilt Left</button>
+              <button type="button" onclick="rotateBoard(0)" class="px-md py-sm bg-atlantic-blue text-off-white font-label text-label-sm uppercase">Center</button>
+              <button type="button" onclick="rotateBoard(12)" class="px-md py-sm border border-sand-border font-label text-label-sm uppercase hover:bg-atlantic-blue hover:text-off-white transition-colors">Tilt Right</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-xl items-center">
+            <div class="col-span-4 flex flex-col gap-2xl">
+              <div class="border-l-2 border-atlantic-blue pl-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-atlantic-blue block">01 · SHAPE</span>
+                <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-warm-sand mt-xs">Inspired by the Atlantic</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Mid-length twin-fin outline built for long point-break walls from Anchor Point to Imsouane.</p>
+              </div>
+              <div class="border-l-2 border-terracotta-deep pl-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block">02 · FEEL</span>
+                <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-warm-sand mt-xs">Designed for freedom</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Cream resin tint with terracotta deck stripes and effortless paddle glide.</p>
+              </div>
+            </div>
+
+            <!-- Custom SVG Surfboard Object -->
+            <div class="col-span-4 flex justify-center py-lg">
+              <div id="titrit-surfboard" class="transition-transform duration-editorial-reveal" style="transform: rotate(-6deg);">
+                <svg viewBox="0 0 180 520" class="w-48 h-[460px] drop-shadow-xl" fill="none">
+                  <!-- Cream Surfboard Body -->
+                  <path d="M90 12 C132 70 154 185 150 320 C147 415 130 475 114 504 L90 494 L66 504 C50 475 33 415 30 320 C26 185 48 70 90 12 Z" fill="#FAF8F3" stroke="#17252B" stroke-width="2"></path>
+                  <!-- Atlantic Blue Nose Dip -->
+                  <path d="M90 12 C112 42 128 82 137 125 L43 125 C52 82 68 42 90 12 Z" fill="#123F49"></path>
+                  <!-- Terracotta Twin Stripes -->
+                  <rect x="81" y="125" width="6" height="369" fill="#C66B43"></rect>
+                  <rect x="93" y="125" width="6" height="369" fill="#C66B43"></rect>
+                  <!-- Amazigh Geometric Diamond Band -->
+                  <path d="M33 250 L147 250 L147 274 L33 274 Z" fill="#17252B"></path>
+                  <path d="M55 262 L65 253 L75 262 L65 271 Z M105 262 L115 253 L125 262 L115 271 Z" fill="#E9B65C"></path>
+                  <!-- Golden 4-Point Star -->
+                  <path d="M90 170 C92 190 96 194 116 196 C96 198 92 202 90 222 C88 202 84 198 64 196 C84 194 88 190 90 170 Z" fill="#E9B65C"></path>
+                  <!-- TITRIT Wordmark -->
+                  <text x="90" y="345" text-anchor="middle" fill="#123F49" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="18" letter-spacing="4">TITRIT</text>
+                </svg>
+              </div>
+            </div>
+
+            <div class="col-span-4 flex flex-col gap-2xl">
+              <div class="border-l-2 border-starlight-gold pl-lg">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink block">03 · HERITAGE</span>
+                <h3 data-design-text-token="title-lg" class="font-display text-title-lg text-on-warm-sand mt-xs">Rooted in Amazigh culture</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs">Hand-painted geometric bands and our signature four-point golden star.</p>
+              </div>
+              <div class="bg-off-white p-lg border border-sand-border">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block">CUSTOM QUIVER</span>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-off-white mt-xs">Available to ride exclusively for Titrit guests during your stay.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 06: SURF PACKAGES HORIZONTAL EDITORIAL GALLERY (Off White) -->
+      <section id="packages" class="bg-off-white text-on-off-white py-section border-t border-sand-border">
+        <div class="max-w-[1440px] mx-auto px-3xl">
+          <div class="flex items-end justify-between mb-3xl">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block mb-sm">05 / SURF PACKAGES</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-off-white">
+                Choose your <span class="font-headline italic font-medium lowercase text-atlantic-blue">escape.</span>
+              </h2>
+            </div>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink max-w-sm">
+              Pre-opening reservations are open for interest registration. No deposit required.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-4 gap-lg">
+            <!-- Package 01 -->
+            <article class="flex flex-col border-t-2 border-on-off-white pt-lg">
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-display text-headline-lg text-terracotta-deep">01</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink">7 NIGHTS</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDql9k5B_SGd9z_4E6ruEzA6UlM3j7U68FtM_SJ9LVqSNO1QSI_soeHeyhvpSfMrfYdgUfcsk2dsY8JPHZ1361lpZmPY37kceY7nGZhjivhknQdKfv37GmLZ7AF-XnUdmkET5VKN5125Md8TjFeX9jNha3AB32b8IxU7Ff1IevusO7-DRths41NIAZvAeIY6MtVpJtmk7POCVOQk6s6o4-VKVyMga72jnvZFOF6yPTmjiQ63ZTMRdP1OgWdJit5" alt="Surf and Stay package" class="w-full h-72 object-cover mb-lg">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Surf &amp; Stay</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs mb-lg flex-1">Daily surf guiding, board &amp; wetsuit access, rooftop breakfast, and coastal transport.</p>
+              <a href="#early-access" data-design-text-token="label-lg" class="inline-flex items-center justify-between border-t border-sand-border pt-md font-display text-label-lg uppercase text-atlantic-blue hover:text-terracotta-deep">
+                <span>Discover Package</span>
+                <span class="material-symbols-outlined text-title-md">east</span>
+              </a>
+            </article>
+
+            <!-- Package 02 -->
+            <article class="flex flex-col border-t-2 border-on-off-white pt-lg">
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-display text-headline-lg text-terracotta-deep">02</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink">7 NIGHTS</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDo_-izC542Vl1YmIPhSfd3tlww8inpEusqjSoCgEAGhRllJvdDZIDzmFyRsT-G6mQIMOVQLDp9kGGn6oKUeZs6FPv7nFU_ph_H8SHKkrDva6C-ZfpF-Ue-vs_JA68hdkvvacKZvxXCZt1O6spfKQQboGpRvjJyUTQk4nNl5uENu5cbsjhV6YHfKN-PIDI7s7VQ9OsvyVY1SBqZKXJkJ2h6chA_2De7Ybgz5JPZb8tEzy1xxp_o5qHtFg" alt="Beginner Surf Week" class="w-full h-72 object-cover mb-lg">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Beginner Surf Week</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs mb-lg flex-1">Small-group coaching, ocean safety theory, video feedback, and gentle sandy breaks.</p>
+              <a href="#early-access" data-design-text-token="label-lg" class="inline-flex items-center justify-between border-t border-sand-border pt-md font-display text-label-lg uppercase text-atlantic-blue hover:text-terracotta-deep">
+                <span>Discover Package</span>
+                <span class="material-symbols-outlined text-title-md">east</span>
+              </a>
+            </article>
+
+            <!-- Package 03 -->
+            <article class="flex flex-col border-t-2 border-on-off-white pt-lg">
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-display text-headline-lg text-terracotta-deep">03</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink">5–7 NIGHTS</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCRaRqjQ1MiST8HUzRZGjFtK4IHaletfrYpwBh4zG3r7ix-5uDSxdpRZIZVZp86W_SMjGrHirdwcGREIBozHLh18_764iyHhc-Lc1dU5AAsdY6muuS4Eb6-L12M7XC-HnlPfPWrT-jUcf4p9jxMxMBa89vC1lr8QXI23sMD53WJWXvBKdyhzZVLNPe82-Z7Sas1wFM-kfXH9-2LyeO8zD5CvdiUdOSQPLsBJVA9a3WlU96hri8mFpuzLhFYkyMM1w" alt="Surf and Yoga Retreat" class="w-full h-72 object-cover mb-lg">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Surf &amp; Yoga Retreat</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs mb-lg flex-1">Morning surf sessions balanced with sunset rooftop vinyasa and Moroccan nourishment.</p>
+              <a href="#early-access" data-design-text-token="label-lg" class="inline-flex items-center justify-between border-t border-sand-border pt-md font-display text-label-lg uppercase text-atlantic-blue hover:text-terracotta-deep">
+                <span>Register Interest</span>
+                <span class="material-symbols-outlined text-title-md">east</span>
+              </a>
+            </article>
+
+            <!-- Package 04 -->
+            <article class="flex flex-col border-t-2 border-on-off-white pt-lg">
+              <div class="flex items-center justify-between mb-md">
+                <span class="font-display text-headline-lg text-terracotta-deep">04</span>
+                <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-earth-ink">14+ NIGHTS</span>
+              </div>
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrC1dhAAkMzQJrb9i3oHsRbVWzG4jfAEeEfWjAeD3oEcHsVXRo2xb9vF7pf_zAToCORSDBkeao5o0yHN3M1U5uJ0EbdN7XQLHl9fuSkT9yB_4g2Hg2eG_2S9a_jQqw5TPvRg2e-xoN-I7ISXsPlcH7ZQNIVduPPh-rkl2RLwXUSzJANMkBYGShsdMkc0YKd5V_ubGiDeMNK99iS74m32KfCOSGbtuVWzrBWmyPuQUMGGA3oNeRUuyUDGasC57YJX_tg" alt="Digital Nomad Stay" class="w-full h-72 object-cover mb-lg">
+              <h3 data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white">Digital Nomad Stay</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs mb-lg flex-1">High-speed fiber workspace, dawn surf sessions, private quiet rooms, and community dinners.</p>
+              <a href="#early-access" data-design-text-token="label-lg" class="inline-flex items-center justify-between border-t border-sand-border pt-md font-display text-label-lg uppercase text-atlantic-blue hover:text-terracotta-deep">
+                <span>Register Interest</span>
+                <span class="material-symbols-outlined text-title-md">east</span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 07 & 08: EXPLORE TAGHAZOUT INTERACTIVE COASTLINE (Warm Sand) -->
+      <section id="explore" class="bg-warm-sand text-on-warm-sand py-section border-t border-sand-border">
+        <div class="max-w-[1440px] mx-auto px-3xl">
+          <div class="grid grid-cols-12 gap-2xl items-center">
+            <div class="col-span-5">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block mb-md">06 / EXPLORE TAGHAZOUT</span>
+              <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-on-warm-sand text-balance">
+                A little village.<br>
+                <span class="font-headline italic font-medium lowercase text-atlantic-blue">An endless ocean.</span>
+              </h2>
+
+              <div class="mt-2xl flex flex-col border-t border-sand-border">
+                <button type="button" onclick="selectSpot(&#39;Taghazout&#39;, &#39;Whitewashed fishing village turned soulful surf capital, where wooden boats rest beside oceanfront cafés.&#39;)" class="py-md border-b border-sand-border flex items-center justify-between text-left hover:text-terracotta-deep">
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase">01 · Taghazout</span>
+                  <span class="material-symbols-outlined text-title-md text-starlight-gold">star</span>
+                </button>
+                <button type="button" onclick="selectSpot(&#39;Anchor Point&#39;, &#39;World-renowned right-hand point break delivering long, clean Atlantic walls during winter swells.&#39;)" class="py-md border-b border-sand-border flex items-center justify-between text-left hover:text-terracotta-deep">
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase">02 · Anchor Point</span>
+                  <span class="material-symbols-outlined text-title-md text-terracotta-deep">east</span>
+                </button>
+                <button type="button" onclick="selectSpot(&#39;Panorama Beach&#39;, &#39;Gentle sandy-bottom bay ideal for sunrise longboarding, beginner lessons, and golden evening walks.&#39;)" class="py-md border-b border-sand-border flex items-center justify-between text-left hover:text-terracotta-deep">
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase">03 · Panorama Beach</span>
+                  <span class="material-symbols-outlined text-title-md text-terracotta-deep">east</span>
+                </button>
+                <button type="button" onclick="selectSpot(&#39;Imsouane&#39;, &#39;A scenic coastal drive north to one of Africa’s longest, most forgiving right-hand bay waves.&#39;)" class="py-md border-b border-sand-border flex items-center justify-between text-left hover:text-terracotta-deep">
+                  <span data-design-text-token="title-md" class="font-display text-title-md uppercase">04 · Imsouane &amp; Paradise Valley</span>
+                  <span class="material-symbols-outlined text-title-md text-terracotta-deep">east</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="col-span-7 relative">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAKH1sfrcTuWzkxgDmP504mGeGH6y-nW_zOtWtO-fwceoh5LfqOmFGiWIrRNHCXCdQEpwUckJ7B2da_dYT9D-HmPdt53YZqULTFAXzoW_ekkwDYvSyEaGXaUCiKQ6IthjX1e4aYKUeOSAkoPJMFDjyA7irlicEjQPDKD3SSh8UKkVNl2L7pUijIcr3AH0inpjX8x2Slw3to53zFtUoShabftFePYnbb2XuOT5ZMxiHzaPYMydzFMJxmIj3qvA" alt="Taghazout coastline in Morocco" class="w-full h-[480px] object-cover">
+              <div class="bg-off-white p-xl border border-sand-border mt-lg flex items-start justify-between gap-lg">
+                <div>
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-terracotta-deep block">SELECTED DESTINATION</span>
+                  <h3 id="spot-title" data-design-text-token="title-lg" class="font-display text-title-lg uppercase text-on-off-white mt-xs">Taghazout</h3>
+                  <p id="spot-desc" data-design-text-token="body-md" class="font-body text-body-md text-earth-ink mt-xs max-w-prose">Whitewashed fishing village turned soulful surf capital, where wooden boats rest beside oceanfront cafés.</p>
+                </div>
+                <svg viewBox="0 0 36 36" class="w-8 h-8 text-starlight-gold shrink-0" fill="currentColor">
+                  <path d="M18 0 C19.5 12 24 16.5 36 18 C24 19.5 19.5 24 18 36 C16.5 24 12 19.5 0 18 C12 16.5 16.5 12 18 0 Z"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 10 & 11: SUNSET TO MIDNIGHT & EARLY ACCESS CTA -->
+      <section id="early-access" class="bg-midnight-blue text-on-midnight-blue py-section relative overflow-hidden">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDOzwPA-9qx96ieAaK2-NeXuZ7XhgbxgZZQdLNFC37HussNcHY5kFyFkcqgnFQbrSjRKAWtypoPZPixrS-WW_mB3nLoTKGBl__OTB1mCtbVji886ZfVcn3wEZIvLEPAVPyCaVNuMw98s_ASqycqevpaEFlZAB_XWNUgZ464PRnL1VaLn-5pjFGlmM1Y11fJzogRFOzki1E94mjfXLHJ1y13BwheTbltB_2hyyC_G42PBTE72NI7FQheZWAvWXA" alt="Star-filled Atlantic midnight sky" class="absolute inset-0 w-full h-full object-cover opacity-35">
+        <div class="absolute inset-0 bg-gradient-to-b from-atlantic-blue/40 via-midnight-blue/80 to-midnight-blue"></div>
+
+        <div class="max-w-[1440px] mx-auto px-3xl relative z-10 text-center flex flex-col items-center">
+          <svg viewBox="0 0 120 120" class="w-20 h-20 text-starlight-gold mb-xl" fill="currentColor">
+            <path d="M60 0 C64 42 78 56 120 60 C78 64 64 78 60 120 C56 78 42 64 0 60 C42 56 56 42 60 0 Z"></path>
+          </svg>
+
+          <p data-design-text-token="headline-md" class="font-headline italic text-headline-md text-starlight-gold mb-md">
+            Some places stay with you forever.
+          </p>
+          <h2 data-design-text-token="display-lg" class="font-display text-display-lg uppercase text-off-white max-w-4xl text-balance">
+            YOUR NEXT ADVENTURE STARTS HERE.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-midnight-muted mt-md">
+            Be part of the Titrit story — Coming soon to Taghazout, Morocco.
+          </p>
+
+          <form onsubmit="event.preventDefault(); document.getElementById(&#39;join-msg&#39;).classList.remove(&#39;hidden&#39;);" class="mt-2xl w-full max-w-2xl grid grid-cols-12 gap-md">
+            <input type="text" required placeholder="First name" class="col-span-4 bg-midnight-elevated border border-off-white/25 text-off-white placeholder:text-midnight-muted px-lg py-md font-body text-body-md focus:border-starlight-gold focus:ring-0">
+            <input type="email" required placeholder="Email address" class="col-span-5 bg-midnight-elevated border border-off-white/25 text-off-white placeholder:text-midnight-muted px-lg py-md font-body text-body-md focus:border-starlight-gold focus:ring-0">
+            <button type="submit" data-design-text-token="label-lg" class="col-span-3 bg-starlight-gold text-on-starlight-gold font-display text-label-lg uppercase px-lg py-md hover:bg-off-white transition-colors">
+              Join Community
+            </button>
+          </form>
+          <p id="join-msg" class="hidden mt-md font-label text-label-sm uppercase text-starlight-gold">
+            Thank you — you are on the Titrit early-access list.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- SECTION 12: EDITORIAL FOOTER -->
+    <footer class="bg-midnight-blue text-on-midnight-blue border-t border-off-white/15 pt-3xl pb-2xl">
+      <div class="max-w-[1440px] mx-auto px-3xl">
+        <div class="flex items-end justify-between border-b border-off-white/15 pb-2xl">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm uppercase text-starlight-gold block mb-sm">TAGHAZOUT · MOROCCO · ⵜⵉⵜⵔⵉⵜ</span>
+            <p class="font-display text-display-xl uppercase text-off-white leading-none">TITRIT</p>
+          </div>
+          <div class="flex gap-3xl font-label text-label-lg uppercase text-off-white">
+            <a href="#stay" class="hover:text-starlight-gold">Stay</a>
+            <a href="#surf" class="hover:text-starlight-gold">Surf</a>
+            <a href="#packages" class="hover:text-starlight-gold">Packages</a>
+            <a href="#explore" class="hover:text-starlight-gold">Taghazout</a>
+          </div>
+        </div>
+        <div class="pt-lg flex items-center justify-between font-label text-label-sm uppercase text-midnight-muted">
+          <span>Made for the ocean. Rooted in Morocco.</span>
+          <span>TITRIT SURF CLUB — COMING SOON</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function rotateBoard(deg) {
+      var el = document.getElementById('titrit-surfboard');
+      if (el) el.style.transform = 'rotate(' + deg + 'deg)';
+    }
+    function selectSpot(title, desc) {
+      document.getElementById('spot-title').textContent = title;
+      document.getElementById('spot-desc').textContent = desc;
+    }
+  </script>
+
+
+</body></html>

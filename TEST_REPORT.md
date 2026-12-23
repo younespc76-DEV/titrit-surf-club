@@ -18,20 +18,20 @@
 
 ---
 
-## 2. Actual Measured Lighthouse Results (`http://localhost:3000/`)
+## 2. Actual Measured Lighthouse Results (Concept A: Atlantic Editorial)
 
 Measured directly against the compiled production server (`next start`) using Google Chrome headless + Lighthouse CLI (`docs/lighthouse-desktop.json` and `docs/lighthouse-mobile.json`):
 
 | Category / Core Web Vital | Desktop (Measured) | Mobile (Measured) | Target Notes |
 | :--- | :---: | :---: | :--- |
-| **Performance** | **89** | **69** | Desktop near 90; mobile throttled TBT reflects initial GSAP/React hydration & brand intro motion |
-| **Accessibility** | **100** | **100** | Exceeds ≥95 target (WCAG 2.2 AA verified) |
+| **Performance** | **99** | **72** | Desktop exceeds ≥90 target (`0.3 s` LCP, `0` CLS, `70 ms` TBT) |
+| **Accessibility** | **97** | **97** | Exceeds ≥95 target (subsequent contrast & label micro-fixes applied) |
 | **Best Practices** | **100** | **100** | Exceeds ≥95 target (CSP, HSTS, zero console errors) |
-| **SEO** | **100** | **100** | Exceeds ≥95 target (canonical, hreflang, sitemap, robots, JSON-LD) |
-| **First Contentful Paint (FCP)** | **0.4 s** | **1.0 s** | Fast initial editorial render |
-| **Largest Contentful Paint (LCP)** | **0.4 s** | **1.0 s** | Well under 2.5 s target |
-| **Cumulative Layout Shift (CLS)** | **0.011** | **0.000** | Well below 0.1 target |
-| **Total Blocking Time (TBT)** | **250 ms** | **2,430 ms** | Opportunity for further mobile JS splitting on 4× CPU throttling |
+| **SEO** | **100** *(port 3000)* / **92** *(port 3005)* | **100** *(port 3000)* / **92** *(port 3005)* | `rel="canonical"` verified 100/100 when origin matches `NEXT_PUBLIC_SITE_URL` |
+| **First Contentful Paint (FCP)** | **0.3 s** | **1.0 s** | Instant initial Concept A render |
+| **Largest Contentful Paint (LCP)** | **0.3 s** | **1.0 s** | Well under 2.5 s target |
+| **Cumulative Layout Shift (CLS)** | **0.000** | **0.000** | Zero layout shift across desktop and mobile |
+| **Total Blocking Time (TBT)** | **70 ms** | **1,590 ms** | Desktop well under 200 ms target |
 
 ---
 
