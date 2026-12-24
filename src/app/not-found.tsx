@@ -7,7 +7,7 @@ export default function GlobalNotFound() {
       <body className="flex min-h-screen items-center justify-center bg-[#17252B] px-6 text-center text-[#FAF8F3]">
         <div className="max-w-md space-y-6">
           <p className="text-xs font-semibold tracking-[0.26em] text-[#E9B65C] uppercase">
-            404 · OUAZZI SURF CLUB
+            404 · TITRIT SURF CLUB
           </p>
           <h1 className="font-editorial text-4xl font-medium">Lost beyond the reef.</h1>
           <p className="text-sm leading-relaxed text-[#F5EFE4]/75">

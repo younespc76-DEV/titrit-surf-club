@@ -6,7 +6,7 @@ import { Menu, X } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { isPrelaunch, siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { OuazziStar } from "@/components/ui/BrandMarks";
+import { TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 const LOCALES: { code: Locale; label: string }[] = [
@@ -18,7 +18,7 @@ const LOCALES: { code: Locale; label: string }[] = [
 /**
  * Concept 2 (Midnight Atlantic) — Centered 3-Column Celestial Navigation
  * Left: primary editorial links
- * Center: stacked Starlight Gold 4-point star + OUAZZI + ⵡⴰⵣⵣⵉ · TAGHAZOUT
+ * Center: stacked Starlight Gold 4-point star + TITRIT + ⵜⵉⵜⵔⵉⵜ · TAGHAZOUT
  * Right: inline EN / FR / AR + Starlight Gold outline pill CTA
  */
 export function SiteHeader() {
@@ -58,7 +58,7 @@ export function SiteHeader() {
     setMenuOpen(false);
     if (typeof window !== "undefined") {
       try {
-        localStorage.setItem("ouazzi_locale", nextLocale);
+        localStorage.setItem("titrit_locale", nextLocale);
       } catch {
         // ignore storage errors
       }
@@ -114,21 +114,21 @@ export function SiteHeader() {
             })}
           </nav>
 
-          {/* Center Column (Left on Mobile): Centered Celestial Star + OUAZZI Stack */}
+          {/* Center Column (Left on Mobile): Centered Celestial Star + TITRIT Stack */}
           <Link
             href="/"
             className="group flex items-center gap-3 lg:flex-col lg:items-center lg:justify-center lg:gap-0"
           >
-            <OuazziStar
+            <TitritStar
               className="h-8 w-8 shrink-0 transition-transform duration-300 group-hover:rotate-45 lg:mb-1 lg:h-8 lg:w-8"
               color="#E9B65C"
             />
             <div className="flex flex-col leading-none lg:items-center">
               <span className="font-display text-xl font-bold tracking-[0.2em] text-[#FAF8F3] uppercase sm:text-2xl">
-                OUAZZI
+                TITRIT
               </span>
               <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-[#FAF8F3]/85 uppercase">
-                <span className="font-tifinagh tracking-normal">ⵡⴰⵣⵣⵉ</span> · TAGHAZOUT
+                <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span> · TAGHAZOUT
               </span>
             </div>
           </Link>
@@ -215,9 +215,9 @@ export function SiteHeader() {
         >
           <div className="space-y-8">
             <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.18em] text-[#E9B65C] uppercase">
-              <OuazziStar className="h-3.5 w-3.5" color="#E9B65C" />
+              <TitritStar className="h-3.5 w-3.5" color="#E9B65C" />
               <span>
-                {siteConfig.brand.location} · <span className="font-tifinagh">ⵡⴰⵣⵣⵉ</span>
+                {siteConfig.brand.location} · <span className="font-tifinagh">ⵜⵉⵜⵔⵉⵜ</span>
               </span>
             </div>
 
@@ -269,7 +269,7 @@ export function SiteHeader() {
           <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
               <p className="truncate font-display text-sm font-bold tracking-wider text-[#FAF8F3] uppercase">
-                OUAZZI SURF CLUB
+                TITRIT SURF CLUB
               </p>
               <p className="truncate text-[11px] text-[#9FAEB5]">{siteConfig.brand.location}</p>
             </div>

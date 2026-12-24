@@ -58,7 +58,7 @@ export interface WebhookVerificationResult {
 /**
  * Provider-agnostic payment gateway contract designed for future Moroccan
  * (e.g., CMI / licensed local PSP), international eligible PSPs, or pay-on-arrival.
- * Raw card data is NEVER collected or stored on OUAZZI servers.
+ * Raw card data is NEVER collected or stored on TITRIT servers.
  */
 export interface PaymentProviderAdapter {
   readonly id: PaymentProviderId;
@@ -96,7 +96,7 @@ class PrelaunchDisabledProvider implements PaymentProviderAdapter {
       status: "cancelled",
       redirectUrl: null,
       message:
-        "Online payments are disabled while OUAZZI SURF CLUB is in pre-launch mode or until approved payment credentials are configured.",
+        "Online payments are disabled while TITRIT SURF CLUB is in pre-launch mode or until approved payment credentials are configured.",
     };
   }
 

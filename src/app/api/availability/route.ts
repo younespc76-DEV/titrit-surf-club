@@ -53,7 +53,7 @@ export async function GET(request: Request) {
       currency: "MAD",
       estimatedTotalMad: null,
       message:
-        "Live room availability and confirmed MAD rates will be activated once OUAZZI SURF CLUB opens.",
+        "Live room availability and confirmed MAD rates will be activated once TITRIT SURF CLUB opens.",
     });
   }
 

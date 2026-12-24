@@ -1,4 +1,4 @@
-# OUAZZI SURF CLUB — Master Task Tracker
+# TITRIT SURF CLUB — Master Task Tracker
 
 Status Legend: `[x]` Completed · `[!]` Pending External Credentials / Owner Approval
 
@@ -12,12 +12,12 @@ Status Legend: `[x]` Completed · `[!]` Pending External Credentials / Owner App
 - [x] Create `TASKS.md`
 
 ## Phase 2 — Branding & Visual Assets
-- [x] Design original OUAZZI SURF CLUB SVG logo suite (primary, horizontal, vertical, icon, icon-light, monochrome dark/light, light, dark, favicon)
+- [x] Design original TITRIT SURF CLUB SVG logo suite (primary, horizontal, vertical, icon, icon-light, monochrome dark/light, light, dark, favicon)
 - [x] Export transparent PNG logo variants, `favicon.ico`, `apple-touch-icon.png`, `social-avatar.png`, and `og-image.png`
 - [x] Create `BRAND_GUIDELINES.md`
 - [x] Generate original editorial & concept photography + fetch verified CC BY-SA 4.0 Wikimedia Commons Morocco photos and optimize all to WebP
 - [x] Create optimized muted Atlantic hero video reel (`hero-atlantic.mp4` + `hero-atlantic.webm`) via FFmpeg
-- [x] Build custom optimized 3D OUAZZI surfboard (`public/models/ouazzi-surfboard.glb`, 111 KB) with bespoke PBR texture + static rendered fallback (`surfboard-static.webp`)
+- [x] Build custom optimized 3D TITRIT surfboard (`public/models/titrit-surfboard.glb`, 111 KB) with bespoke PBR texture + static rendered fallback (`surfboard-static.webp`)
 - [x] Create `ASSETS.md` documenting every asset, origin, license, attribution, and concept labeling
 
 ## Phase 3 — Frontend Foundation
@@ -33,10 +33,10 @@ Status Legend: `[x]` Completed · `[!]` Pending External Credentials / Owner App
 - [x] Section 1: Signature opening animation (~1.45s, session-once, reduced-motion skip)
 - [x] Section 2: Transparent-to-solid header navigation
 - [x] Section 3: Cinematic full-screen hero (WebP poster + deferred desktop video + accessible pause control + static fallback)
-- [x] Section 4: Brand introduction (*"Come for the waves. Stay for the people."*) & Amazigh heritage (`ⵡⴰⵣⵣⵉ`)
+- [x] Section 4: Brand introduction (*"Come for the waves. Stay for the people."*) & Amazigh heritage (`ⵜⵉⵜⵔⵉⵜ`)
 - [x] Section 5: Stay showcase (*"Wake up by the Atlantic."*, illustrative concepts)
 - [x] Section 6: Surf experience (*"Every wave is a new beginning."*)
-- [x] Section 7: Interactive 3D OUAZZI surfboard showcase
+- [x] Section 7: Interactive 3D TITRIT surfboard showcase
 - [x] Section 8: Surf packages (*"Find your perfect escape."*)
 - [x] Section 9: Lifestyle & community horizontal storytelling (vertical on mobile)
 - [x] Section 10: Explore Taghazout (*"The Atlantic is calling."*) + interactive SVG coastline destination map

@@ -18,9 +18,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/about",
-    title: "Our Story & Amazigh Roots — OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ)",
+    title: "Our Story & Amazigh Roots — TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ)",
     description:
-      "Learn the story, Moroccan and Amazigh heritage, values, and pre-launch vision behind OUAZZI SURF CLUB in Taghazout, Morocco.",
+      "Titrit means star in Tamazight. Learn the story, Moroccan and Amazigh heritage, values, and pre-launch vision behind TITRIT SURF CLUB in Taghazout, Morocco.",
   });
 }
 
@@ -37,9 +37,9 @@ export default async function AboutPage({
   return (
     <>
       <PageHero
-        eyebrow="About OUAZZI · ⵡⴰⵣⵣⵉ"
+        eyebrow="About TITRIT · ⵜⵉⵜⵔⵉⵜ"
         title="Follow your star. Ride your wave."
-        subtitle="An Atlantic escape conceived in Taghazout with authentic Moroccan and Amazigh soul — guided by the ocean and coastal starlight."
+        subtitle="Titrit means star in Tamazight — an Atlantic escape conceived in Taghazout with authentic Moroccan and Amazigh soul."
         image="/images/hero-coastline-sunset.webp"
         imageAlt="Taghazout coastal cliffs and fishing boats at sunset in Morocco"
         badge={tCommon("prelaunchBadge")}
@@ -51,9 +51,9 @@ export default async function AboutPage({
         <div className="mx-auto grid max-w-7xl items-start gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-7">
             <div className="inline-flex items-center gap-3 border-s-2 border-[#E9B65C] bg-[#243239] px-5 py-3">
-              <span className="font-tifinagh text-2xl text-[#E9B65C]">ⵡⴰⵣⵣⵉ</span>
+              <span className="font-tifinagh text-2xl text-[#E9B65C]">ⵜⵉⵜⵔⵉⵜ</span>
               <span className="text-xs font-semibold tracking-[0.18em] text-[#FAF8F3] uppercase">
-                Ouazzi · Taghazout, Morocco
+                Titrit · Star in Tamazight
               </span>
             </div>
 
@@ -66,9 +66,9 @@ export default async function AboutPage({
 
             <div className="space-y-5 text-base leading-[1.82] text-[#BAC9D1] sm:text-lg">
               <p className="font-medium text-[#FAF8F3]">
-                Inspired by our Moroccan and Amazigh roots and the wild beauty of Morocco&apos;s
-                Atlantic coast, OUAZZI SURF CLUB is a place to find your rhythm, discover new
-                horizons and connect with people who share your love for the ocean.
+                Titrit means star in Tamazight. Inspired by our Amazigh roots and the wild beauty of
+                Morocco&apos;s Atlantic coast, TITRIT SURF CLUB is a place to find your rhythm,
+                discover new horizons and connect with people who share your love for the ocean.
               </p>
               <p>
                 Whether you&apos;re catching your first wave, chasing the perfect swell or simply
@@ -79,7 +79,7 @@ export default async function AboutPage({
                 experienced surfers, and remote creatives gather around one table.
               </p>
               <p>
-                Because OUAZZI SURF CLUB is currently in development in Taghazout, we share our
+                Because TITRIT SURF CLUB is currently in development in Taghazout, we share our
                 vision openly and honestly. Every interior visual on this website is clearly marked
                 as an illustrative architectural concept, and confirmed opening dates, property
                 details, team rosters, and nightly MAD tariffs will be published as soon as each

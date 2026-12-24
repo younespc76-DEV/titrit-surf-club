@@ -10,7 +10,7 @@ import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept B — Section 06 / LIFE AT OUAZZI (Midnight Elevated #243239)
+ * Concept B — Section 06 / LIFE AT TITRIT (Midnight Elevated #243239)
  */
 export function LifestyleStorySection() {
   const t = useTranslations("lifestyleSection");

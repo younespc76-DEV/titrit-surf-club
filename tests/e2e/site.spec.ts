@@ -4,7 +4,7 @@ import path from "path";
 
 const SCREENSHOT_DIR = path.resolve(process.cwd(), "docs", "screenshots");
 
-test.describe("OUAZZI SURF CLUB — End-to-End, Responsive, RTL & Accessibility QA", () => {
+test.describe("TITRIT SURF CLUB — End-to-End, Responsive, RTL & Accessibility QA", () => {
   test("Desktop homepage renders all sections, 0 broken images, 0 overflow, captures screenshot", async ({
     page,
   }, testInfo) => {

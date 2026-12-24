@@ -90,7 +90,7 @@ with Image.open(coast_src) as base:
         bright = rng.randint(135, 245)
         star_col = (248, 232, 194, bright) if rng.random() > 0.35 else (233, 182, 92, bright)
         odraw.ellipse((sx - r, sy - r, sx + r, sy + r), fill=star_col)
-    # One brighter four-point Ouazzi guiding star high right-of-center
+    # One brighter four-point Titrit guiding star high right-of-center
     tx, ty = int(w * 0.72), int(h * 0.22)
     odraw.polygon(
         [(tx, ty - 14), (tx + 3, ty - 3), (tx + 14, ty), (tx + 3, ty + 3),
@@ -111,7 +111,7 @@ WIKI_TARGETS = [
     ("File:Taghazout_beach_sunset.jpg", "explore-taghazout-sunset.webp"),
 ]
 
-HEADERS = {"User-Agent": "OuazziSurfClubWebProject/1.0 (https://ouazzi.local; asset-audit)"}
+HEADERS = {"User-Agent": "TitritSurfClubWebProject/1.0 (https://titrit.local; asset-audit)"}
 wiki_manifest = []
 
 print("=== Fetching verified Wikimedia Commons photographs ===")

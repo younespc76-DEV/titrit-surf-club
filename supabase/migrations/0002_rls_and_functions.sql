@@ -1,5 +1,5 @@
 -- =============================================================================
--- OUAZZI SURF CLUB — Row Level Security Policies & Transactional Functions
+-- TITRIT SURF CLUB — Row Level Security Policies & Transactional Functions
 -- Migration: 0002_rls_and_functions.sql
 -- =============================================================================
 

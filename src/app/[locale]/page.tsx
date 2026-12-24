@@ -38,7 +38,7 @@ export default async function HomePage({
       {/* Section 6: Surf Experience & Club Services */}
       <SurfExperienceSection />
 
-      {/* Section 7: Interactive 3D OUAZZI Surfboard (Lazy-loaded + Static Fallback) */}
+      {/* Section 7: Interactive 3D TITRIT Surfboard (Lazy-loaded + Static Fallback) */}
       <SurfboardSection />
 
       {/* Section 8: Configurable Surf Packages */}

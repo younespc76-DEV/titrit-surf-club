@@ -1,4 +1,4 @@
-# OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) — Taghazout, Morocco
+# TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ) — Taghazout, Morocco
 
 **Follow your star. Ride your wave.**  
 An Atlantic escape with an Amazigh soul — complete Next.js App Router, GSAP, Three.js/React Three Fiber, `next-intl` (EN / FR / AR RTL), and Supabase full-stack web platform.

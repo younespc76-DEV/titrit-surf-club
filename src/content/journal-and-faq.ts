@@ -178,9 +178,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
       ar: "اكتشاف الثقافة الأمازيغية حول تاغازوت",
     },
     excerpt: {
-      en: "From the Amazigh soul of OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) to argan groves, hospitality rituals, and the living heritage of Souss-Massa.",
-      fr: "De l'âme amazighe de OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) aux arganeraies et à l'hospitalité vivante du Souss-Massa.",
-      ar: "من الروح الأمازيغية في OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) إلى غابات الأركان وطقوس الضيافة الحيّة في سوس ماسة.",
+      en: "From the meaning of Titrit (ⵜⵉⵜⵔⵉⵜ) in Tamazight to argan groves, hospitality rituals, and the living heritage of Souss-Massa.",
+      fr: "Du sens de Titrit (ⵜⵉⵜⵔⵉⵜ) en tamazight aux arganeraies et à l'hospitalité vivante du Souss-Massa.",
+      ar: "من معنى تيتريت (ⵜⵉⵜⵔⵉⵜ) بالأمازيغية إلى غابات الأركان وطقوس الضيافة الحيّة في سوس ماسة.",
     },
     coverImage: "/images/brand-amazigh-coast.webp",
     coverAlt: {
@@ -191,22 +191,22 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     sections: [
       {
         heading: {
-          en: "Ouazzi (ⵡⴰⵣⵣⵉ): Amazigh heritage along the Atlantic",
-          fr: "Ouazzi (ⵡⴰⵣⵣⵉ) : Héritage amazigh sur l'Atlantique",
-          ar: "أوازي (ⵡⴰⵣⵣⵉ): تراث أمازيغي على ساحل الأطلسي",
+          en: "Titrit (ⵜⵉⵜⵔⵉⵜ): A star guiding coastal journeys",
+          fr: "Titrit (ⵜⵉⵜⵔⵉⵜ) : L'étoile qui guide les voyages",
+          ar: "تيتريت (ⵜⵉⵜⵔⵉⵜ): النجمة التي تهدي المسافرين",
         },
         paragraphs: {
           en: [
             "The Souss-Massa region surrounding Taghazout and Agadir is a proud heartland of Tashelhit Amazigh heritage—one of the indigenous languages and cultural lineages of North Africa, written in the ancient geometric Tifinagh alphabet.",
-            "Across centuries of maritime navigation and mountain travel, the night stars offered orientation, calm perspective, and shared wonder—inspiring the coastal star emblem and community spirit of OUAZZI SURF CLUB.",
+            "In Tamazight, Titrit (ⵜⵉⵜⵔⵉⵜ) means star. Across centuries of maritime navigation and mountain travel, stars offered orientation, calm perspective, and shared wonder—the very spirit behind TITRIT SURF CLUB.",
           ],
           fr: [
             "La région du Souss-Massa autour de Taghazout et d'Agadir est un foyer vivant de la culture amazighe tachelhit, écrite en alphabet géométrique tifinagh.",
-            "Depuis des siècles, les étoiles servent de repère aux voyageurs entre océan et montagnes — inspirant l'étoile emblématique et l'esprit d'accueil de OUAZZI SURF CLUB.",
+            "En tamazight, Titrit (ⵜⵉⵜⵔⵉⵜ) signifie étoile : un repère intemporel pour les voyageurs de la mer comme des montagnes, et l'âme de TITRIT SURF CLUB.",
           ],
           ar: [
             "تُعدّ جهة سوس ماسة المحيطة بتاغازوت وأكادير معقلاً أصيلاً للثقافة الأمازيغية التاشلحيت وخطها الهندسي العريق تيفيناغ.",
-            "وعبر القرون كانت النجوم علامة هادية للمسافرين بين البحر والجبل، ومنها استلهمنا شعار النجمة وروح الضيافة في OUAZZI SURF CLUB.",
+            "وتعني كلمة «تيتريت» (ⵜⵉⵜⵔⵉⵜ) النجمة؛ تلك العلامة الهادية للمسافرين بين البحر والجبل، والتي استلهمنا منها روح TITRIT SURF CLUB.",
           ],
         },
       },
@@ -267,9 +267,9 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
     },
     coverImage: "/images/surfboard-static.webp",
     coverAlt: {
-      en: "Custom OUAZZI mid-length cream and Atlantic blue concept surfboard",
-      fr: "Concept de planche mid-length OUAZZI crème et bleu Atlantique",
-      ar: "تصوّر لوح أوازي متوسط الطول",
+      en: "Custom TITRIT mid-length cream and Atlantic blue concept surfboard",
+      fr: "Concept de planche mid-length TITRIT crème et bleu Atlantique",
+      ar: "تصوّر لوح تيتريت متوسط الطول",
     },
     sections: [
       {
@@ -301,7 +301,7 @@ export const JOURNAL_ARTICLES: JournalArticle[] = [
         },
         paragraphs: {
           en: [
-            "Once you consistently paddle into unbroken green waves and trim diagonally down the face, a classic 7'2\" to 7'6\" mid-length egg (like our OUAZZI concept shape) offers the best of both worlds: smooth paddling glide for Morocco's long right-hand shoulders paired with crisp responsiveness through turns.",
+            "Once you consistently paddle into unbroken green waves and trim diagonally down the face, a classic 7'2\" to 7'6\" mid-length egg (like our TITRIT concept shape) offers the best of both worlds: smooth paddling glide for Morocco's long right-hand shoulders paired with crisp responsiveness through turns.",
           ],
           fr: [
             "Une fois à l'aise sur les vagues vertes et les trajectoires en diagonale, un mid-length 7'2\" à 7'6\" combine glisse fluide sur les longues épaules marocaines et vraie maniabilité en virage.",
@@ -501,14 +501,14 @@ export const FAQ_ENTRIES: FaqEntry[] = [
     id: "opening-status",
     topic: "opening",
     question: {
-      en: "Is OUAZZI SURF CLUB open for live stays right now?",
-      fr: "OUAZZI SURF CLUB est-il déjà ouvert aux séjours ?",
-      ar: "هل OUAZZI SURF CLUB مفتوح حالياً لاستقبال الحجوزات الفعلية؟",
+      en: "Is TITRIT SURF CLUB open for live stays right now?",
+      fr: "TITRIT SURF CLUB est-il déjà ouvert aux séjours ?",
+      ar: "هل TITRIT SURF CLUB مفتوح حالياً لاستقبال الحجوزات الفعلية؟",
     },
     answer: {
-      en: "Not yet — OUAZZI SURF CLUB is currently an upcoming project in pre-launch mode in Taghazout, Morocco. An official opening date, confirmed street address, room inventory, and nightly MAD prices will be announced prior to launch. You can join our waitlist or submit a non-binding reservation interest today.",
-      fr: "Pas encore — OUAZZI SURF CLUB est un projet en cours de préparation à Taghazout. La date d'ouverture officielle, l'adresse exacte, l'inventaire et les tarifs en MAD seront annoncés avant le lancement. Vous pouvez dès aujourd'hui vous inscrire sur la liste d'attente.",
-      ar: "ليس بعد — OUAZZI SURF CLUB مشروع مستقبلي في مرحلة ما قبل الافتتاح في تاغازوت. سيُعلن موعد الافتتاح والعنوان الدقيق والأسعار بالدرهم قبل الافتتاح الرسمي، ويمكنك تسجيل اهتمامك اليوم لأولوية الوصول.",
+      en: "Not yet — TITRIT SURF CLUB is currently an upcoming project in pre-launch mode in Taghazout, Morocco. An official opening date, confirmed street address, room inventory, and nightly MAD prices will be announced prior to launch. You can join our waitlist or submit a non-binding reservation interest today.",
+      fr: "Pas encore — TITRIT SURF CLUB est un projet en cours de préparation à Taghazout. La date d'ouverture officielle, l'adresse exacte, l'inventaire et les tarifs en MAD seront annoncés avant le lancement. Vous pouvez dès aujourd'hui vous inscrire sur la liste d'attente.",
+      ar: "ليس بعد — TITRIT SURF CLUB مشروع مستقبلي في مرحلة ما قبل الافتتاح في تاغازوت. سيُعلن موعد الافتتاح والعنوان الدقيق والأسعار بالدرهم قبل الافتتاح الرسمي، ويمكنك تسجيل اهتمامك اليوم لأولوية الوصول.",
     },
   },
   {
@@ -548,7 +548,7 @@ export const FAQ_ENTRIES: FaqEntry[] = [
       ar: "هل صور الغرف المعروضة على الموقع هي صور حقيقية لبيت الشباب؟",
     },
     answer: {
-      en: "No, and we label them transparently. Because OUAZZI SURF CLUB is in pre-launch, all room and rooftop interior visuals are illustrative architectural concepts showing our design direction. Authentic photography of our finished rooms will replace concepts before live bookings open.",
+      en: "No, and we label them transparently. Because TITRIT SURF CLUB is in pre-launch, all room and rooftop interior visuals are illustrative architectural concepts showing our design direction. Authentic photography of our finished rooms will replace concepts before live bookings open.",
       fr: "Non, et nous l'indiquons en toute transparence. En phase de pré-lancement, les visuels intérieurs sont des concepts architecturaux illustratifs. De vraies photographies les remplaceront avant l'ouverture des réservations.",
       ar: "لا، ونوضّح ذلك بشفافية تامة. بما أن المشروع في مرحلة ما قبل الافتتاح، فإن صور الغرف والسطح هي تصوّرات معمارية توضيحية سيتم استبدالها بصور حقيقية قبل فتح الحجز المباشر.",
     },

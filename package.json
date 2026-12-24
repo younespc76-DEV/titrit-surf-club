@@ -1,8 +1,8 @@
 {
-  "name": "ouazzi-surf-club",
+  "name": "titrit-surf-club",
   "version": "1.0.0",
   "private": true,
-  "description": "OUAZZI SURF CLUB (ⵡⴰⵣⵣⵉ) — Taghazout, Morocco surf hostel, surf club, and coastal lifestyle platform.",
+  "description": "TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ) — Taghazout, Morocco surf hostel, surf club, and coastal lifestyle platform.",
   "scripts": {
     "dev": "next dev --turbopack",
     "build": "next build",

@@ -20,9 +20,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/surf",
-    title: "Surf Club & School — OUAZZI SURF CLUB | Taghazout, Morocco",
+    title: "Surf Club & School — TITRIT SURF CLUB | Taghazout, Morocco",
     description:
-      "Future surf lessons, intermediate coaching, advanced Taghazout surf guiding, and surfboard/wetsuit rentals at OUAZZI SURF CLUB.",
+      "Future surf lessons, intermediate coaching, advanced Taghazout surf guiding, and surfboard/wetsuit rentals at TITRIT SURF CLUB.",
   });
 }
 

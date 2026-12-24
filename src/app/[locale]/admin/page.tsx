@@ -15,8 +15,8 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/admin",
-    title: "Admin Dashboard — OUAZZI SURF CLUB",
-    description: "Secure role-based operations portal for OUAZZI SURF CLUB staff.",
+    title: "Admin Dashboard — TITRIT SURF CLUB",
+    description: "Secure role-based operations portal for TITRIT SURF CLUB staff.",
     noIndex: true,
   });
 }
@@ -34,7 +34,7 @@ export default async function AdminPage({
     <>
       <PageHero
         eyebrow="Administration · Protected Workspace"
-        title="OUAZZI Operations Portal"
+        title="TITRIT Operations Portal"
         subtitle="Role-based administration backed by Supabase Authentication, server-side authorization, and PostgreSQL Row Level Security."
         image="/images/cta-night-atlantic.webp"
         imageAlt="Starry night sky over Taghazout"

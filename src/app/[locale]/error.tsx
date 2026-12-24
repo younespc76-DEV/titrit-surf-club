@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
-import { OuazziStar } from "@/components/ui/BrandMarks";
+import { TitritStar } from "@/components/ui/BrandMarks";
 
 export default function LocaleError({
   error,
@@ -16,14 +16,14 @@ export default function LocaleError({
   const tCommon = useTranslations("common");
 
   useEffect(() => {
-    console.error("OUAZZI route error boundary:", error);
+    console.error("TITRIT route error boundary:", error);
   }, [error]);
 
   return (
     <section className="flex min-h-[82vh] items-center justify-center bg-[#17252B] px-6 py-32 text-center text-[#FAF8F3]">
       <div className="max-w-lg space-y-6">
         <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#E9B65C]/40">
-          <OuazziStar className="h-7 w-7" color="#E9B65C" />
+          <TitritStar className="h-7 w-7" color="#E9B65C" />
         </div>
         <h1 className="font-display text-3xl font-bold uppercase sm:text-4xl">
           {t("serverErrorTitle")}

@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-export function OuazziStar({
+export function TitritStar({
   className = "h-5 w-5",
   color = "currentColor",
 }: {
@@ -17,7 +17,7 @@ export function OuazziStar({
   );
 }
 
-export function OuazziEmblemMark({
+export function TitritEmblemMark({
   className = "h-10 w-10",
   waveColor = "#FAF8F3",
 }: {
@@ -105,7 +105,7 @@ export function ConceptBadge({
         className
       )}
     >
-      <OuazziStar
+      <TitritStar
         className="h-2.5 w-2.5 shrink-0"
         color={tone === "terracotta" ? "#FAF8F3" : "#E9B65C"}
       />
@@ -143,7 +143,7 @@ export function SectionHeader({
           theme === "dark" ? "text-[#E9B65C]" : "text-[#974722]"
         )}
       >
-        <OuazziStar className="h-3.5 w-3.5" color={theme === "dark" ? "#E9B65C" : "#974722"} />
+        <TitritStar className="h-3.5 w-3.5" color={theme === "dark" ? "#E9B65C" : "#974722"} />
         <span>{eyebrow}</span>
       </div>
       <h2

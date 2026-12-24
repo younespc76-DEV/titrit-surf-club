@@ -6,13 +6,13 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_SERVICES } from "@/content/surf-and-packages";
 import { cn, tLoc } from "@/lib/utils";
-import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
  * Concept B — Section 03 / THE OCEAN IS YOUR PLAYGROUND (Atlantic Blue #123F49)
  * Widescreen Cinema Band: 7-col left Atlantic surf cinema image + 5-col right copy,
- * discipline switcher, signature OUAZZI custom resin board preview row, and gold pill CTA.
+ * discipline switcher, signature TITRIT custom resin board preview row, and gold pill CTA.
  */
 export function SurfExperienceSection() {
   const t = useTranslations("surfSection");
@@ -123,10 +123,10 @@ export function SurfExperienceSection() {
               <div>
                 <span className="eyebrow block text-[#E9B65C]">SIGNATURE MID-LENGTH</span>
                 <span className="mt-0.5 block font-display text-lg font-semibold text-[#FAF8F3]">
-                  OUAZZI Custom Resin Board
+                  TITRIT Custom Resin Board
                 </span>
               </div>
-              <OuazziStar className="h-8 w-8 shrink-0" color="#E9B65C" />
+              <TitritStar className="h-8 w-8 shrink-0" color="#E9B65C" />
             </div>
 
             <div className="flex flex-wrap items-center gap-4 pt-1">

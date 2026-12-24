@@ -388,8 +388,8 @@ export const ACCOMMODATIONS: AccommodationConcept[] = [
       {
         src: "/images/stay-communal-lounge-concept.webp",
         alt: {
-          en: "Illustrative concept of OUAZZI communal lounge with cedar table and surfboards",
-          fr: "Concept illustratif du salon commun OUAZZI avec table en cèdre et planches",
+          en: "Illustrative concept of TITRIT communal lounge with cedar table and surfboards",
+          fr: "Concept illustratif du salon commun TITRIT avec table en cèdre et planches",
           ar: "تصوّر توضيحي للصالة المشتركة وطاولة الأرز وألواح السورف",
         },
         isConcept: true,
@@ -417,9 +417,9 @@ export const ACCOMMODATIONS: AccommodationConcept[] = [
       ar: "تصوّرنا المميّز للسطح: جلسات مبنية بالجير ووسائد طينية وعريشة من سعف النخيل، مُصمّمة لليوغا الصباحية والعشاء الجماعي ومراقبة النجوم.",
     },
     editorialStory: {
-      en: "In Taghazout, the day begins with checking the ocean lines from above and ends watching the Atlantic slip from amber into midnight blue beneath the coastal stars.",
+      en: "In Taghazout, the day begins with checking the ocean lines from above and ends watching the Atlantic slip from amber into midnight blue beneath the stars—our namesake Titrit.",
       fr: "À Taghazout, la journée commence en observant les lignes de houle depuis les hauteurs et s'achève quand l'Atlantique passe de l'ambre au bleu nuit sous les étoiles.",
-      ar: "في تاغازوت، يبدأ اليوم بمراقبة خطوط الأمواج من الأعلى وينتهي حين يتحوّل الأطلسي من العنبر إلى الأزرق الليلي تحت نجوم الساحل.",
+      ar: "في تاغازوت، يبدأ اليوم بمراقبة خطوط الأمواج من الأعلى وينتهي حين يتحوّل الأطلسي من العنبر إلى الأزرق الليلي تحت نجمة تيتريت.",
     },
     guestCapacityLabel: {
       en: "Shared open-air terrace (concept)",

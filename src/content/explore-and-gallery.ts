@@ -450,7 +450,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     width: 1344,
     height: 756,
     title: { en: "Communal Table Concept", fr: "Concept Salon Commun", ar: "تصوّر الصالة المشتركة" },
-    caption: { en: "Illustrative concept of OUAZZI's co-working table and surf club lounge.", fr: "Concept illustratif de la table coworking et du salon OUAZZI.", ar: "تصوّر توضيحي لصالة النادي وطاولة العمل المشترك." },
+    caption: { en: "Illustrative concept of TITRIT's co-working table and surf club lounge.", fr: "Concept illustratif de la table coworking et du salon TITRIT.", ar: "تصوّر توضيحي لصالة النادي وطاولة العمل المشترك." },
     alt: { en: "Illustrative architectural concept of a sunlit Moroccan surf lounge with solid cedar table", fr: "Concept illustratif d'un salon de surf marocain avec table en cèdre massif", ar: "تصوّر توضيحي لصالة سورف مغربية مشمسة بطاولة من خشب الأرز" },
     imageKind: "concept",
   },

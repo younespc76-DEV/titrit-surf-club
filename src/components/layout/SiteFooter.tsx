@@ -4,7 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { Camera, MessageCircle } from "lucide-react";
 import { Link, usePathname, useRouter } from "@/i18n/navigation";
 import { getWhatsAppUrl, siteConfig } from "@/config/site";
-import { OuazziStar } from "@/components/ui/BrandMarks";
+import { TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
@@ -24,13 +24,13 @@ export function SiteFooter() {
         {/* Clean Minimal Nocturnal Links Strip */}
         <div className="flex flex-col justify-between gap-10 border-b border-[#FAF8F3]/10 pb-10 lg:flex-row lg:items-center">
           <Link href="/" className="inline-flex items-center gap-3">
-            <OuazziStar className="h-7 w-7 shrink-0" color="#E9B65C" />
+            <TitritStar className="h-7 w-7 shrink-0" color="#E9B65C" />
             <div>
               <p className="font-display text-lg font-bold tracking-[0.2em] uppercase">
-                OUAZZI SURF CLUB
+                TITRIT SURF CLUB
               </p>
               <p className="text-[11px] font-semibold tracking-[0.18em] text-[#9FAEB5] uppercase">
-                <span className="font-tifinagh tracking-normal">ⵡⴰⵣⵣⵉ</span> · TAGHAZOUT, MOROCCO
+                <span className="font-tifinagh tracking-normal">ⵜⵉⵜⵔⵉⵜ</span> · TAGHAZOUT, MOROCCO
               </p>
             </div>
           </Link>
@@ -58,7 +58,7 @@ export function SiteFooter() {
         {/* Concept 2 Bottom Signature Bar */}
         <div className="flex flex-col items-start justify-between gap-4 pt-8 text-xs font-semibold tracking-[0.18em] text-[#9FAEB5] uppercase sm:flex-row sm:items-center">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
-            <span>OUAZZI SURF CLUB · ⵡⴰⵣⵣⵉ</span>
+            <span>TITRIT SURF CLUB · ⵜⵉⵜⵔⵉⵜ</span>
             {siteConfig.social.instagram && (
               <a
                 href={siteConfig.social.instagram}

@@ -64,10 +64,10 @@ const siteMode: SiteMode = rawMode === "live" ? "live" : "prelaunch";
 
 export const siteConfig: SiteConfig = {
   brand: {
-    name: "OUAZZI SURF CLUB",
-    shortName: "OUAZZI",
-    amazighName: "ⵡⴰⵣⵣⵉ",
-    meaning: "Taghazout Atlantic Heritage",
+    name: "TITRIT SURF CLUB",
+    shortName: "TITRIT",
+    amazighName: "ⵜⵉⵜⵔⵉⵜ",
+    meaning: "Star in Tamazight",
     location: "Taghazout, Morocco",
     region: "Souss-Massa",
     country: "Morocco",

@@ -17,9 +17,9 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/booking",
-    title: "Reservation Interest & Waitlist — OUAZZI SURF CLUB Taghazout",
+    title: "Reservation Interest & Waitlist — TITRIT SURF CLUB Taghazout",
     description:
-      "Register non-binding pre-launch reservation interest for OUAZZI SURF CLUB in Taghazout, Morocco. Choose preferred dates, room concept, and surf goals.",
+      "Register non-binding pre-launch reservation interest for TITRIT SURF CLUB in Taghazout, Morocco. Choose preferred dates, room concept, and surf goals.",
   });
 }
 
@@ -42,7 +42,7 @@ export default async function BookingPage({
         subtitle={
           prelaunch
             ? "Share your preferred Taghazout dates, room concept, and surf ambitions so we can notify you first when confirmed bookings open."
-            : "Configure your Atlantic stay, surf coaching, and equipment directly with OUAZZI SURF CLUB."
+            : "Configure your Atlantic stay, surf coaching, and equipment directly with TITRIT SURF CLUB."
         }
         image="/images/stay-rooftop-terrace-concept.webp"
         imageAlt="Rooftop terrace overlooking the Atlantic Ocean in Taghazout"

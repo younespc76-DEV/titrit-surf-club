@@ -74,7 +74,7 @@ export function HeroSection() {
   return (
     <section
       ref={heroRef}
-      aria-label="OUAZZI SURF CLUB Hero"
+      aria-label="TITRIT SURF CLUB Hero"
       className="relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-[#17252B] text-[#FAF8F3]"
     >
       {/* Background Starry Atlantic Media Layer */}

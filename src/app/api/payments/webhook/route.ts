@@ -4,7 +4,7 @@ import { createServiceRoleSupabaseClient } from "@/lib/supabase/server";
 
 export async function POST(request: Request) {
   const rawBody = await request.text();
-  const signature = request.headers.get("x-ouazzi-signature") || request.headers.get("x-signature");
+  const signature = request.headers.get("x-titrit-signature") || request.headers.get("x-signature");
 
   const provider = getActivePaymentProvider();
   const verification = provider.verifyWebhookSignature(rawBody, signature);

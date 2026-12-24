@@ -1,5 +1,5 @@
 -- =============================================================================
--- OUAZZI SURF CLUB — Initial Relational PostgreSQL Schema (Supabase)
+-- TITRIT SURF CLUB — Initial Relational PostgreSQL Schema (Supabase)
 -- Migration: 0001_initial_schema.sql
 -- =============================================================================
 

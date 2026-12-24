@@ -19,7 +19,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: "/surf/guiding",
-    title: "Advanced Surf Guiding — OUAZZI SURF CLUB Taghazout",
+    title: "Advanced Surf Guiding — TITRIT SURF CLUB Taghazout",
     description:
       "Tide-timed coastal surf guiding for experienced independent surfers along Taghazout's point breaks from Anchor Point to Imsouane.",
   });

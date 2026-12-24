@@ -26,7 +26,7 @@ export async function generateMetadata({
   return buildLocalizedMetadata({
     locale: loc,
     pathname: `/packages/${pkg.slug}`,
-    title: `${tLoc(pkg.name, loc)} — OUAZZI SURF CLUB Taghazout`,
+    title: `${tLoc(pkg.name, loc)} — TITRIT SURF CLUB Taghazout`,
     description: tLoc(pkg.description, loc),
     ogImage: pkg.heroImage,
   });

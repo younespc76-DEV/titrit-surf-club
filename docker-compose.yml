@@ -1,9 +1,9 @@
 services:
-  ouazzi-web:
+  titrit-web:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: ouazzi-surf-club-web
+    container_name: titrit-surf-club-web
     restart: unless-stopped
     ports:
       - "127.0.0.1:3000:3000"

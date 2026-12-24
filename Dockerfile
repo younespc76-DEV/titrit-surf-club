@@ -1,4 +1,4 @@
-# Multi-stage production Dockerfile for OUAZZI SURF CLUB (Next.js App Router)
+# Multi-stage production Dockerfile for TITRIT SURF CLUB (Next.js App Router)
 FROM node:22-alpine AS base
 WORKDIR /app
 

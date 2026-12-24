@@ -6,7 +6,7 @@ import { AlertTriangle, ArrowRight, Compass, Map as MapIcon, Image as ImageIcon,
 import { Link } from "@/i18n/navigation";
 import { TAGHAZOUT_DESTINATIONS } from "@/content/explore-and-gallery";
 import { cn, tLoc } from "@/lib/utils";
-import { ConceptBadge, OuazziStar } from "@/components/ui/BrandMarks";
+import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
@@ -292,7 +292,7 @@ export function ExploreTaghazoutSection({
                     {tLoc(selected.description, locale)}
                   </p>
                 </div>
-                <OuazziStar className="h-8 w-8 shrink-0" color="#E9B65C" />
+                <TitritStar className="h-8 w-8 shrink-0" color="#E9B65C" />
               </div>
 
               <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[#FAF8F3]/15 pt-5 text-xs sm:grid-cols-3">

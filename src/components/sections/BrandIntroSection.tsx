@@ -51,7 +51,7 @@ const TIMELINE_CHAPTERS = [
       ar: "أجنحة هادئة بالتادلاكت وغرف بخشب الأرز على إيقاع المد والجزر.",
     },
     image: "/images/stay-private-double-concept.webp",
-    alt: "Illustrative concept of a calm lime-plaster coastal suite for OUAZZI SURF CLUB",
+    alt: "Illustrative concept of a calm lime-plaster coastal suite for TITRIT SURF CLUB",
     isConcept: true,
   },
 ];
@@ -98,7 +98,8 @@ export function BrandIntroSection() {
             <p className="text-base leading-[1.7] text-[#9FAEB5] sm:text-lg">{t("lead")}</p>
             <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF8F3]/15 pt-4">
               <span className="font-display text-sm font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase">
-                <span className="font-tifinagh font-normal text-[#E9B65C]">ⵡⴰⵣⵣⵉ</span> · OUAZZI
+                <span className="font-tifinagh font-normal text-[#E9B65C]">ⵜⵉⵜⵔⵉⵜ</span> ·{" "}
+                {t("meaningBadge")}
               </span>
               <Link
                 href="/about"

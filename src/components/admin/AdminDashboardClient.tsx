@@ -23,7 +23,7 @@ import {
 import { createBrowserSupabaseClient, isSupabasePublicConfigured } from "@/lib/supabase/client";
 import { siteConfig } from "@/config/site";
 import { cn } from "@/lib/utils";
-import { OuazziStar } from "@/components/ui/BrandMarks";
+import { TitritStar } from "@/components/ui/BrandMarks";
 import type { AdminRole } from "@/types/domain";
 
 interface OverviewPayload {
@@ -374,7 +374,7 @@ export function AdminDashboardClient() {
       {/* Authenticated Staff Header */}
       <div className="flex flex-wrap items-center justify-between gap-4 border border-[#FAF8F3]/15 bg-[#123F49] p-6 text-[#FAF8F3]">
         <div className="flex items-center gap-3">
-          <OuazziStar className="h-6 w-6" color="#E9B65C" />
+          <TitritStar className="h-6 w-6" color="#E9B65C" />
           <div>
             <p className="text-xs tracking-widest text-[#E9B65C] uppercase">
               {data.session.role.replace("_", " ")} · SITE_MODE:{" "}
