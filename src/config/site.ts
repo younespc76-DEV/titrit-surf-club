@@ -82,7 +82,11 @@ export const siteConfig: SiteConfig = {
     areaCoordinates: { lat: 30.5463, lng: -9.7078 },
   },
   mode: siteMode,
-  url: cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) || "http://localhost:3000",
+  url:
+    cleanEnv(process.env.NEXT_PUBLIC_SITE_URL) ||
+    cleanEnv(process.env.URL) ||
+    cleanEnv(process.env.DEPLOY_PRIME_URL) ||
+    "http://localhost:3000",
   defaultLocale: "en",
   locales: ["en", "fr", "ar"] as const,
   currency: {

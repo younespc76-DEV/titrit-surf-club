@@ -1,0 +1,52 @@
+# =============================================================================
+# TITRIT SURF CLUB — Netlify Production Configuration (Next.js 16 App Router)
+# Uses Netlify's native zero-config Next.js Runtime (OpenNext adapter v5+)
+# automatically applied for Next.js 13.5+ — preserves SSR, App Router,
+# next-intl proxy.ts locale routing, API Route Handlers, and Netlify Image CDN.
+# Do NOT add catch-all SPA redirects (/* -> /index.html) or output: "export".
+# =============================================================================
+
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"
+  # Safe pre-launch defaults (override in app.netlify.com Environment Variables when launching)
+  NEXT_PUBLIC_SITE_MODE = "prelaunch"
+  SITE_MODE = "prelaunch"
+  PAYMENT_LIVE_ENABLED = "false"
+
+# Long-lived immutable caching for static media, 3D GLB models, textures, and brand assets
+[[headers]]
+  for = "/images/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/videos/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/models/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+    Content-Type = "model/gltf-binary"
+
+[[headers]]
+  for = "/textures/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/branding/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Prevent caching of API responses
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store, max-age=0"
