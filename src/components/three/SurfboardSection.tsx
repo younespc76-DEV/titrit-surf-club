@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
 import { cn } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { Link } from "@/i18n/navigation";
 import type { Locale } from "@/types/domain";
 
@@ -14,7 +15,7 @@ const LazySurfboardCanvas = dynamic(() => import("./SurfboardCanvas"), {
   loading: () => (
     <div className="flex h-full w-full items-center justify-center">
       <img
-        src="/images/surfboard-static.webp"
+        src={assetUrl("/images/surfboard-static.webp")}
         alt="TITRIT SURF CLUB custom 7'2 surfboard studio preview"
         width={760}
         height={1080}
@@ -98,7 +99,7 @@ export function SurfboardSection() {
         style={{ transform: `rotate(${tiltDeg}deg)` }}
       >
         <img
-          src="/images/surfboard-static.webp"
+          src={assetUrl("/images/surfboard-static.webp")}
           alt="TITRIT SURF CLUB custom 7'2 cream, Atlantic blue, and terracotta concept surfboard"
           width={760}
           height={1080}

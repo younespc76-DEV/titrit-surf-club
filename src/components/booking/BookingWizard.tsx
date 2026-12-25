@@ -18,7 +18,8 @@ import {
 import { ACCOMMODATIONS } from "@/content/accommodations";
 import { SURF_PACKAGES } from "@/content/surf-and-packages";
 import { isPrelaunch } from "@/config/site";
-import { calculateNights, cn, tLoc } from "@/lib/utils";
+import { assetUrl, isStaticExport } from "@/lib/assets";
+import { calculateNights, cn, generateReferenceCode, tLoc } from "@/lib/utils";
 import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -75,7 +76,11 @@ export function BookingWizard() {
 
   const [errorMsg, setErrorMsg] = useState("");
   const [submitting, setSubmitting] = useState(false);
-  const [availabilityNote, setAvailabilityNote] = useState<string | null>(null);
+  const [availabilityNote, setAvailabilityNote] = useState<string | null>(() =>
+    isStaticExport()
+      ? "Live room availability and confirmed MAD rates will be activated once TITRIT SURF CLUB opens."
+      : null
+  );
   const [result, setResult] = useState<{
     referenceCode: string;
     persisted: boolean;
@@ -98,7 +103,7 @@ export function BookingWizard() {
 
   // Query server availability route when reaching review step 7
   useEffect(() => {
-    if (step !== 7 || nights <= 0) return;
+    if (step !== 7 || nights <= 0 || isStaticExport()) return;
     const ctrl = new AbortController();
     fetch(
       `/api/availability?checkIn=${encodeURIComponent(checkIn)}&checkOut=${encodeURIComponent(checkOut)}&accommodationSlug=${encodeURIComponent(accommodationSlug)}&guestCount=${guestCount}`,
@@ -171,6 +176,24 @@ export function BookingWizard() {
     setErrorMsg("");
     setSubmitting(true);
     try {
+      if (isStaticExport()) {
+        if (honeypot.trim().length > 0) {
+          setErrorMsg("Submission blocked.");
+          setSubmitting(false);
+          return;
+        }
+        const referenceCode = generateReferenceCode("INT");
+        setResult({
+          referenceCode,
+          persisted: false,
+          backendConfigured: false,
+          message:
+            "Reservation interest validated in static GitHub Pages preview mode. No database record or confirmed booking was created.",
+        });
+        setStep(8);
+        return;
+      }
+
       const endpoint = prelaunch ? "/api/interest" : "/api/booking";
       const res = await fetch(endpoint, {
         method: "POST",
@@ -357,7 +380,7 @@ export function BookingWizard() {
                   >
                     <div className="relative aspect-[16/10] w-full">
                       <img
-                        src={room.heroImage}
+                        src={assetUrl(room.heroImage)}
                         alt={tLoc(room.name, locale)}
                         className="h-full w-full object-cover"
                       />

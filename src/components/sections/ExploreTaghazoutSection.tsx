@@ -6,6 +6,7 @@ import { AlertTriangle, ArrowRight, Compass, Map as MapIcon, Image as ImageIcon,
 import { Link } from "@/i18n/navigation";
 import { TAGHAZOUT_DESTINATIONS } from "@/content/explore-and-gallery";
 import { cn, tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -263,7 +264,7 @@ export function ExploreTaghazoutSection({
             ) : (
               <div className="editorial-image-wrap relative h-[360px] w-full sm:h-[440px]">
                 <img
-                  src={selected.image}
+                  src={assetUrl(selected.image)}
                   alt={tLoc(selected.localizedName, locale)}
                   width={1400}
                   height={933}

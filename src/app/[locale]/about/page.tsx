@@ -3,6 +3,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { ArrowUpRight, Compass, Heart, Sparkles } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -88,7 +89,7 @@ export default async function AboutPage({
           <div className="space-y-6 lg:col-span-5">
             <div className="editorial-image-wrap relative aspect-[3/4] border border-[#17252B]/12">
               <img
-                src="/images/brand-amazigh-coast.webp"
+                src={assetUrl("/images/brand-amazigh-coast.webp")}
                 alt="Handwoven Amazigh rug beside a cream surfboard against sunlit Moroccan plaster"
                 className="h-full w-full object-cover"
               />

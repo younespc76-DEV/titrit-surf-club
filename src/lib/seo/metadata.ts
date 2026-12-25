@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { isStaticExport } from "@/lib/assets";
 import type { Locale } from "@/types/domain";
 
 export function buildLocalizedMetadata(params: {
@@ -12,8 +13,10 @@ export function buildLocalizedMetadata(params: {
 }): Metadata {
   const baseUrl = siteConfig.url.replace(/\/$/, "");
   const cleanPath = params.pathname === "/" ? "" : params.pathname.startsWith("/") ? params.pathname : `/${params.pathname}`;
+  const staticMode = isStaticExport();
 
-  const urlFor = (loc: Locale) => (loc === "en" ? `${baseUrl}${cleanPath || "/"}` : `${baseUrl}/${loc}${cleanPath}`);
+  const urlFor = (loc: Locale) =>
+    loc === "en" && !staticMode ? `${baseUrl}${cleanPath || "/"}` : `${baseUrl}/${loc}${cleanPath || "/"}`;
 
   const canonical = urlFor(params.locale);
   const ogImg = params.ogImage

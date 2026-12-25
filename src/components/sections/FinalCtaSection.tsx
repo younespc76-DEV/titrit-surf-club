@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
+import { assetUrl, isStaticExport } from "@/lib/assets";
 import { TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -36,6 +37,20 @@ export function FinalCtaSection() {
     setStatus("loading");
     setFeedback("");
     try {
+      if (isStaticExport()) {
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+          setStatus("error");
+          setFeedback("Please enter a valid email address.");
+          return;
+        }
+        setStatus("success");
+        setFeedback(`${tNews("success")} (Static preview — backend persistence connects at launch.)`);
+        setFirstName("");
+        setEmail("");
+        setConsent(false);
+        return;
+      }
+
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -74,7 +89,7 @@ export function FinalCtaSection() {
       {/* Sunset-to-Midnight Atlantic backdrop */}
       <div className="absolute inset-0">
         <img
-          src="/images/cta-night-atlantic.webp"
+          src={assetUrl("/images/cta-night-atlantic.webp")}
           alt="Star-filled Atlantic midnight sky over Taghazout"
           width={1344}
           height={756}

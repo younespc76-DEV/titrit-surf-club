@@ -6,6 +6,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ACCOMMODATIONS } from "@/content/accommodations";
 import { cn, tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -71,7 +72,7 @@ export function StayShowcaseSection() {
               className="editorial-image-wrap group relative block h-[340px] w-full sm:h-[520px]"
             >
               <img
-                src={activeRoom.heroImage}
+                src={assetUrl(activeRoom.heroImage)}
                 alt={tLoc(activeRoom.gallery[0]?.alt || activeRoom.name, locale)}
                 width={1200}
                 height={864}

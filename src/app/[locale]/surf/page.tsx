@@ -4,6 +4,7 @@ import { ArrowUpRight, Compass, ShieldAlert, Sun, Waves } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_SERVICES } from "@/content/surf-and-packages";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
@@ -60,7 +61,7 @@ export default async function SurfHubPage({
               >
                 <div className="editorial-image-wrap relative aspect-[16/10]">
                   <img
-                    src={svc.image}
+                    src={assetUrl(svc.image)}
                     alt={tLoc(svc.title, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"

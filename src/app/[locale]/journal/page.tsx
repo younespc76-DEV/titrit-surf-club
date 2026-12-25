@@ -4,6 +4,7 @@ import { ArrowUpRight, Clock } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { JOURNAL_ARTICLES } from "@/content/journal-and-faq";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { formatLocalizedDate, tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -58,7 +59,7 @@ export default async function JournalPage({
                   className="editorial-image-wrap block aspect-[16/10]"
                 >
                   <img
-                    src={article.coverImage}
+                    src={assetUrl(article.coverImage)}
                     alt={tLoc(article.coverAlt, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"

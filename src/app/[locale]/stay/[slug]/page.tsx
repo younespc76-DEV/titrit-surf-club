@@ -5,6 +5,7 @@ import { ArrowUpRight, BedDouble, Calendar, Check, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ACCOMMODATIONS, getAccommodationBySlug } from "@/content/accommodations";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
@@ -86,7 +87,7 @@ export default async function StayDetailPage({
                 >
                   <div className="aspect-[4/3]">
                     <img
-                      src={img.src}
+                      src={assetUrl(img.src)}
                       alt={tLoc(img.alt, loc)}
                       className="h-full w-full object-cover"
                     />
@@ -179,7 +180,7 @@ export default async function StayDetailPage({
               >
                 <div className="editorial-image-wrap aspect-[4/3]">
                   <img
-                    src={item.heroImage}
+                    src={assetUrl(item.heroImage)}
                     alt={tLoc(item.name, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"

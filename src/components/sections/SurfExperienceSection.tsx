@@ -6,6 +6,7 @@ import { ArrowRight, ShieldAlert } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_SERVICES } from "@/content/surf-and-packages";
 import { cn, tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -121,7 +122,7 @@ export function SurfExperienceSection() {
             <div className="relative">
               <div className="editorial-image-wrap relative h-[420px] w-full sm:h-[560px]">
                 <img
-                  src={active.image}
+                  src={assetUrl(active.image)}
                   alt={tLoc(active.title, locale)}
                   width={1200}
                   height={900}

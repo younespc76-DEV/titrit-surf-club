@@ -4,6 +4,7 @@ import { ArrowUpRight, BedDouble, Check, Users } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { ACCOMMODATIONS } from "@/content/accommodations";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
@@ -75,7 +76,7 @@ export default async function StayPage({
                   className="editorial-image-wrap relative block aspect-[4/3]"
                 >
                   <img
-                    src={room.heroImage}
+                    src={assetUrl(room.heroImage)}
                     alt={tLoc(room.gallery[0]?.alt || room.name, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"
@@ -159,7 +160,7 @@ export default async function StayPage({
                     className="editorial-image-wrap relative block aspect-[16/9]"
                   >
                     <img
-                      src={space.heroImage}
+                      src={assetUrl(space.heroImage)}
                       alt={tLoc(space.name, loc)}
                       className="h-full w-full object-cover"
                       loading="lazy"

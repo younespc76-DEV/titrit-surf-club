@@ -4,6 +4,9 @@ import { Suspense, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { ContactShadows, OrbitControls, useGLTF } from "@react-three/drei";
 import type * as THREE from "three";
+import { assetUrl } from "@/lib/assets";
+
+const SURFBOARD_MODEL_URL = assetUrl("/models/titrit-surfboard.glb");
 
 interface SurfboardModelProps {
   scrollProgress: number;
@@ -12,7 +15,7 @@ interface SurfboardModelProps {
 
 function SurfboardModel({ scrollProgress, tiltDeg }: SurfboardModelProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const gltf = useGLTF("/models/titrit-surfboard.glb");
+  const gltf = useGLTF(SURFBOARD_MODEL_URL);
 
   useFrame((state, delta) => {
     if (!groupRef.current) return;
@@ -37,7 +40,7 @@ function SurfboardModel({ scrollProgress, tiltDeg }: SurfboardModelProps) {
   );
 }
 
-useGLTF.preload("/models/titrit-surfboard.glb");
+useGLTF.preload(SURFBOARD_MODEL_URL);
 
 export default function SurfboardCanvas({
   scrollProgress,

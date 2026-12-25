@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_PACKAGES } from "@/content/surf-and-packages";
 import { tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { Reveal } from "@/components/animations/Reveal";
 import type { Locale } from "@/types/domain";
 
@@ -73,7 +74,7 @@ export function PackagesShowcaseSection() {
                   className="editorial-image-wrap mb-6 block h-64 w-full"
                 >
                   <img
-                    src={pkg.heroImage}
+                    src={assetUrl(pkg.heroImage)}
                     alt={tLoc(pkg.name, locale)}
                     width={1200}
                     height={900}

@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { LIFESTYLE_EXPERIENCES } from "@/content/explore-and-gallery";
 import { tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
@@ -97,7 +98,7 @@ export function LifestyleStorySection() {
           >
             <div className="editorial-image-wrap relative aspect-[4/3]">
               <img
-                src={exp.image}
+                src={assetUrl(exp.image)}
                 alt={tLoc(exp.title, locale)}
                 width={1200}
                 height={900}

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { CheckCircle2, Send } from "lucide-react";
+import { isStaticExport } from "@/lib/assets";
 import type { Locale } from "@/types/domain";
 
 export function ContactForm() {
@@ -24,6 +25,22 @@ export function ContactForm() {
     setStatus("loading");
     setFeedback("");
     try {
+      if (isStaticExport()) {
+        if (honeypot.trim().length > 0) {
+          setStatus("error");
+          setFeedback("Submission blocked.");
+          return;
+        }
+        setStatus("success");
+        setFeedback(`${t("successBody")} (${tBooking("backendUnconfiguredNotice")})`);
+        setFullName("");
+        setEmail("");
+        setPhone("");
+        setSubject("");
+        setMessage("");
+        return;
+      }
+
       const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },

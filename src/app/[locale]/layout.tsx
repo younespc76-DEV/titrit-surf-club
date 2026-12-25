@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SmoothScrollProvider } from "@/components/animations/SmoothScrollProvider";
 import { buildLocalizedMetadata, buildOrganizationJsonLd } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import type { Locale } from "@/types/domain";
 
 export function generateStaticParams() {
@@ -39,10 +40,10 @@ export async function generateMetadata({
     }),
     icons: {
       icon: [
-        { url: "/branding/favicon.svg", type: "image/svg+xml" },
-        { url: "/branding/favicon.ico", sizes: "any" },
+        { url: assetUrl("/branding/favicon.svg"), type: "image/svg+xml" },
+        { url: assetUrl("/branding/favicon.ico"), sizes: "any" },
       ],
-      apple: "/branding/apple-touch-icon.png",
+      apple: assetUrl("/branding/apple-touch-icon.png"),
     },
   };
 }

@@ -1,11 +1,15 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/config/site";
+import { isStaticExport } from "@/lib/assets";
 import { ACCOMMODATIONS } from "@/content/accommodations";
 import { SURF_PACKAGES } from "@/content/surf-and-packages";
 import { JOURNAL_ARTICLES } from "@/content/journal-and-faq";
 
+export const dynamic = "force-static";
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const base = siteConfig.url.replace(/\/$/, "");
+  const staticMode = isStaticExport();
   const staticPaths = [
     "",
     "/stay",
@@ -36,7 +40,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
 
   for (const path of allPaths) {
-    const enUrl = `${base}${path || "/"}`;
+    const enUrl = staticMode ? `${base}/en${path || "/"}` : `${base}${path || "/"}`;
     const frUrl = `${base}/fr${path}`;
     const arUrl = `${base}/ar${path}`;
     entries.push({

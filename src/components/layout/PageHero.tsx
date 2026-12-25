@@ -1,4 +1,5 @@
 import { Link } from "@/i18n/navigation";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 
 interface PageHeroProps {
@@ -24,7 +25,7 @@ export function PageHero({
     <section className="relative flex min-h-[54vh] items-end overflow-hidden bg-[#17252B] pt-32 pb-16 text-[#FAF8F3] sm:min-h-[60vh] sm:pb-20">
       <div className="absolute inset-0">
         <img
-          src={image}
+          src={assetUrl(image)}
           alt={imageAlt}
           className="h-full w-full object-cover object-center opacity-75"
           fetchPriority="high"

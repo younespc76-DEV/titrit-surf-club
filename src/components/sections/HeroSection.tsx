@@ -6,6 +6,7 @@ import gsap from "gsap";
 import { ArrowDown, PauseCircle, PlayCircle } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { isPrelaunch } from "@/config/site";
+import { assetUrl } from "@/lib/assets";
 import { useMotionPreferences } from "@/hooks/useMotionPreferences";
 import { TitritStar } from "@/components/ui/BrandMarks";
 import { MagneticWrap } from "@/components/animations/Reveal";
@@ -75,7 +76,7 @@ export function HeroSection() {
       {/* Background Media Layer */}
       <div className="absolute inset-0">
         <img
-          src="/images/hero-atlantic-surf.webp"
+          src={assetUrl("/images/hero-atlantic-surf.webp")}
           alt="Golden-hour Atlantic Ocean waves peeling along Taghazout coastline in Morocco"
           width={1344}
           height={756}
@@ -90,12 +91,12 @@ export function HeroSection() {
             loop
             playsInline
             preload="metadata"
-            poster="/images/hero-atlantic-surf.webp"
+            poster={assetUrl("/images/hero-atlantic-surf.webp")}
             aria-label="Ambient Atlantic Ocean and Taghazout coastline footage"
             className="absolute inset-0 h-full w-full object-cover object-center opacity-85"
           >
-            <source src="/videos/hero-atlantic.webm" type="video/webm" />
-            <source src="/videos/hero-atlantic.mp4" type="video/mp4" />
+            <source src={assetUrl("/videos/hero-atlantic.webm")} type="video/webm" />
+            <source src={assetUrl("/videos/hero-atlantic.mp4")} type="video/mp4" />
           </video>
         )}
 

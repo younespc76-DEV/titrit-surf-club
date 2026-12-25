@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { LIFESTYLE_EXPERIENCES } from "@/content/explore-and-gallery";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
@@ -56,7 +57,7 @@ export default async function ExperiencesPage({
               >
                 <div className="editorial-image-wrap relative min-h-[220px] sm:col-span-5">
                   <img
-                    src={exp.image}
+                    src={assetUrl(exp.image)}
                     alt={tLoc(exp.title, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"

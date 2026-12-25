@@ -4,6 +4,7 @@ import { ArrowUpRight, Check, Clock, ShieldCheck } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { SURF_SERVICES } from "@/content/surf-and-packages";
 import { buildLocalizedMetadata } from "@/lib/seo/metadata";
+import { assetUrl } from "@/lib/assets";
 import { tLoc } from "@/lib/utils";
 import { PageHero } from "@/components/layout/PageHero";
 import { FinalCtaSection } from "@/components/sections/FinalCtaSection";
@@ -65,7 +66,7 @@ export default async function SurfLessonsPage({
               <div className={idx === 1 ? "lg:order-2 lg:col-span-5" : "lg:col-span-5"}>
                 <div className="editorial-image-wrap aspect-[3/4] border border-[#17252B]/10">
                   <img
-                    src={track.image}
+                    src={assetUrl(track.image)}
                     alt={tLoc(track.title, loc)}
                     className="h-full w-full object-cover"
                     loading="lazy"

@@ -3,6 +3,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
+import { assetUrl } from "@/lib/assets";
 import { Reveal } from "@/components/animations/Reveal";
 import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
@@ -90,7 +91,7 @@ export function BrandIntroSection() {
               <div className="ms-auto w-full sm:w-4/5">
                 <div className="editorial-image-wrap relative aspect-[4/5] w-full sm:h-[600px] sm:aspect-auto">
                   <img
-                    src="/images/brand-amazigh-coast.webp"
+                    src={assetUrl("/images/brand-amazigh-coast.webp")}
                     alt="Handwoven Amazigh wool rug beside a cream surfboard against sunlit Moroccan tadelakt plaster"
                     width={864}
                     height={1152}
@@ -109,7 +110,7 @@ export function BrandIntroSection() {
               <div className="mt-6 w-3/4 border-8 border-[#F5EFE4] sm:absolute sm:bottom-0 sm:start-0 sm:mt-0 sm:w-3/5">
                 <div className="editorial-image-wrap relative h-56 w-full sm:h-64">
                   <img
-                    src="/images/lifestyle-tea-culture.webp"
+                    src={assetUrl("/images/lifestyle-tea-culture.webp")}
                     alt="Traditional Moroccan mint tea poured in warm coastal light"
                     width={1400}
                     height={931}

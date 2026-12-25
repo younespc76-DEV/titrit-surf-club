@@ -6,6 +6,7 @@ import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { GALLERY_ITEMS } from "@/content/explore-and-gallery";
 import { cn, tLoc } from "@/lib/utils";
+import { assetUrl } from "@/lib/assets";
 import { ConceptBadge } from "@/components/ui/BrandMarks";
 import type { GalleryCategory, Locale } from "@/types/domain";
 
@@ -150,7 +151,7 @@ export function GalleryMasonrySection({
                 className="editorial-image-wrap relative block w-full text-start"
               >
                 <img
-                  src={item.src}
+                  src={assetUrl(item.src)}
                   alt={tLoc(item.alt, locale)}
                   width={item.width}
                   height={item.height}
@@ -230,7 +231,7 @@ export function GalleryMasonrySection({
             </button>
 
             <img
-              src={activeItem.src}
+              src={assetUrl(activeItem.src)}
               alt={tLoc(activeItem.alt, locale)}
               className="max-h-[70vh] w-auto max-w-full object-contain"
             />
