@@ -1,10 +1,10 @@
 # TITRIT SURF CLUB — Production Deployment Guide (Netlify)
 
-This guide covers deploying the **TITRIT SURF CLUB (`ⵜⵉⵜⵔⵉⵜ`)** Next.js 16 App Router application from a **private GitHub repository** (`titrit-surf-club`) to **Netlify**, while preserving full server-side rendering (SSR), `next-intl` multilingual routing (`en`, `fr`, `ar` RTL via `src/proxy.ts`), all 9 API Route Handlers, Supabase integration, GSAP animations, Three.js 3D surfboard, media assets, and **Pre-Launch Mode (`SITE_MODE=prelaunch`)**.
+This guide covers deploying the **TITRIT SURF CLUB (`ⵜⵉⵜⵔⵉⵜ`)** Next.js 16 App Router application directly to **Netlify via Netlify CLI** (without GitHub) — or optionally via a private Git repository — while preserving full server-side rendering (SSR), `next-intl` multilingual routing (`en`, `fr`, `ar` RTL via Edge-runtime `src/middleware.ts`), all 9 API Route Handlers, Supabase integration, GSAP animations, Three.js 3D surfboard, media assets, and **Pre-Launch Mode (`SITE_MODE=prelaunch`)**.
 
 > [!IMPORTANT]
 > **Do NOT enable `output: "export"` or add a catch-all `/* -> /index.html` SPA redirect.**
-> This application uses Next.js 16 App Router with `src/proxy.ts` locale routing and 9 dynamic API Route Handlers (`/api/*`). Netlify automatically injects its modern OpenNext-based Next.js Runtime (`v5+`) at build time — zero static export conversion is needed or desired.
+> This application uses Next.js 16 App Router with Edge-runtime `src/middleware.ts` locale routing and 9 dynamic API Route Handlers (`/api/*`). Netlify automatically injects its modern OpenNext-based Next.js Runtime (`v5+`) at build time — zero static export conversion is needed or desired.
 
 ---
 
@@ -12,18 +12,64 @@ This guide covers deploying the **TITRIT SURF CLUB (`ⵜⵉⵜⵔⵉⵜ`)** Next
 
 | Layer | Detected Implementation | Netlify Runtime Support |
 | --- | --- | --- |
-| **Framework** | Next.js `16.5.3` (App Router, Turbopack) + React `19.3.1` + TypeScript `5.9.3` | Native OpenNext-based Next.js Runtime (auto-managed by Netlify) |
-| **Node.js Runtime** | Pinned to **Node.js 22 LTS** via `netlify.toml` (`NODE_VERSION = "22"`) and `.nvmrc` | Fully supported (`next@16` requires Node `>=20.9.0`) |
-| **Multilingual Routing** | `next-intl` `4.17.5` (`en`, `fr`, `ar` RTL) via `src/proxy.ts` (excludes `api`, `_next`, `.netlify`, `_netlify`) | Compiled natively to Netlify Edge / Routing layer |
-| **API Route Handlers** | 9 dynamic endpoints under `src/app/api/**` (`/health`, `/interest`, `/booking`, `/availability`, `/contact`, `/newsletter`, `/admin/overview`, `/admin/settings`, `/payments/webhook`) | Executed as Netlify Functions |
+| **Framework** | Next.js `16.5.3` (App Router, Turbopack) + React `19.3.1` + TypeScript `5.9.3` | Native OpenNext-based Next.js Runtime (`@netlify/plugin-nextjs` v5.16.13, auto-managed by Netlify) |
+| **Node.js Runtime** | Pinned to **Node.js 24 LTS** via `netlify.toml` (`NODE_VERSION = "24"`), `.nvmrc`, and Netlify env vars | Fully supported (`next@16` requires Node `>=20.9.0`; Node 24 LTS recommended on Netlify) |
+| **Multilingual Routing** | `next-intl` `4.17.5` (`en`, `fr`, `ar` RTL) via Edge-runtime `src/middleware.ts` (excludes `api`, `_next`, `.netlify`, `_netlify`, honors `x-nf-next-middleware: skip`) | Compiled cleanly to Netlify Edge Function (`___netlify-edge-handler-middleware`) on Windows & Linux |
+| **Compression** | `compress: false` in `next.config.ts` | Netlify Edge CDN handles Brotli/gzip automatically, preventing Edge Middleware `content-encoding` decode mismatches |
+| **API Route Handlers** | 9 dynamic endpoints under `src/app/api/**` (`/health`, `/interest`, `/booking`, `/availability`, `/contact`, `/newsletter`, `/admin/overview`, `/admin/settings`, `/payments/webhook`) | Executed as Netlify Serverless Function (`___netlify-server-handler`) |
 | **Backend & Auth** | Supabase (`@supabase/supabase-js` + `@supabase/ssr`) + PostgreSQL RLS + `create_booking_transactional` RPC | Fully compatible over HTTPS from Netlify Functions & browser |
 | **Animations & 3D** | GSAP `3.15.1` + Lenis `1.3.32` + Motion `15.0.3` + Three.js `0.188.0` / R3F `9.8.2` + `public/models/titrit-surfboard.glb` (103 KB) | Client-side hydrated with `prefers-reduced-motion` & WebGL static fallback |
 | **Media & Assets** | 20 optimized WebP images (29–357 KB), WebM/MP4 hero video (1.06 / 1.15 MB), SVG/PNG brand suite | Served from Netlify Edge CDN with `immutable` 1-year cache headers |
-| **Pre-Launch Safety** | `SITE_MODE=prelaunch` & `NEXT_PUBLIC_SITE_MODE=prelaunch` & `PAYMENT_LIVE_ENABLED=false` | Enforced in code defaults, `netlify.toml`, and API guards (`/api/booking` returns HTTP `409`) |
+| **Pre-Launch Safety** | `SITE_MODE=prelaunch` & `NEXT_PUBLIC_SITE_MODE=prelaunch` & `PAYMENT_LIVE_ENABLED=false` | Enforced in code defaults, Netlify production env vars, and API guards (`/api/booking` returns HTTP `409`) |
 
 ---
 
-## 2. Step 1 — Push Project to a Private GitHub Repository (`titrit-surf-club`)
+## 2. Direct Deployment via Netlify CLI (No GitHub Required)
+
+### Why `src/middleware.ts` (Edge Runtime) Instead of `src/proxy.ts`
+In Next.js `16.5.3`, `src/proxy.ts` compiles to the **Node.js middleware runtime** (`functions-config-manifest.json` → `"/_middleware"`). On Windows, `@netlify/plugin-nextjs` `v5.16.13` packages Node.js middleware via a Deno CJS virtual loader (`edge-runtime/lib/cjs.ts`) that passes a Windows `C:/...` path into `pathToFileURL(filepath, { windows: false })`, duplicating the workspace path and causing `Cannot find module './chunks/[turbopack]_runtime.js'` / `'./webpack-runtime.js'`.
+
+Next.js 16 explicitly retains `src/middleware.ts` for Edge-runtime middleware, which `@netlify/plugin-nextjs` bundles natively on Windows and Linux without touching `cjs.ts`.
+
+### Secure Build & Deploy Wrapper (Prevents `.env.local` Packaging)
+`@netlify/plugin-nextjs` globs `.env*` files from the working directory during local `netlify build`. To ensure `.env.local` is **never** bundled into `.netlify/functions/___netlify-server-handler.zip` and that Netlify's configured environment variables are used instead, run builds and deploys with `.env.local` temporarily isolated:
+
+```powershell
+# PowerShell (Windows) — Draft Preview Deploy (safe, non-production)
+$moved = $false
+try {
+  if (Test-Path ".env.local") { Move-Item ".env.local" ".env.local.bak-deploy" -Force; $moved = $true }
+  npx.cmd netlify build --context production
+  if ($LASTEXITCODE -eq 0) {
+    npx.cmd netlify deploy --no-build --message "TITRIT SURF CLUB preview"
+  }
+} finally {
+  if ($moved -and (Test-Path ".env.local.bak-deploy")) { Move-Item ".env.local.bak-deploy" ".env.local" -Force }
+}
+```
+
+```powershell
+# PowerShell (Windows) — Production Deploy (after owner approval)
+$moved = $false
+try {
+  if (Test-Path ".env.local") { Move-Item ".env.local" ".env.local.bak-deploy" -Force; $moved = $true }
+  npx.cmd netlify build --context production
+  if ($LASTEXITCODE -eq 0) {
+    npx.cmd netlify deploy --no-build --prod --message "TITRIT SURF CLUB pre-launch production"
+  }
+} finally {
+  if ($moved -and (Test-Path ".env.local.bak-deploy")) { Move-Item ".env.local.bak-deploy" ".env.local" -Force }
+}
+```
+
+> [!WARNING]
+> **Git Continuous Deployment Conflict & Project Visibility:**
+> - If a GitHub repository is still connected to the Netlify project (`titritsurfclub`), pushing to its production branch will silently overwrite a manual `netlify deploy --prod`. Disconnect the repo in **Project configuration → Build & deploy → Continuous deployment** or **Lock** auto-publishing under **Deploys** if deploying exclusively via CLI.
+> - New projects on Netlify's Credit-based Free plan default to **Private** visibility (requiring Netlify team sign-in to view preview/production URLs). To make the site publicly accessible once ready, publish a production deploy and update **Project configuration → General → Project visibility** in `app.netlify.com`.
+
+---
+
+## 3. Optional — GitHub Repository Setup (If Adopting Git CD Later)
 
 ### A. Create the Empty Private Repository on GitHub
 1. Go to [https://github.com/new](https://github.com/new).
@@ -82,7 +128,7 @@ git push origin concept1 concept2
 | **Build command** | `npm run build` |
 | **Publish directory** | `.next` |
 | **Functions directory** | *(leave blank — managed automatically by Netlify Next.js Runtime)* |
-| **Node.js version** | `22` (auto-applied from `netlify.toml` and `.nvmrc`) |
+| **Node.js version** | `24` (auto-applied from `netlify.toml`, `.nvmrc`, and Netlify env vars) |
 
 5. **Before clicking Deploy**, expand **Environment variables** (or configure them immediately afterward in **Project configuration → Environment variables**) using Section 4 below.
 6. Click **Deploy titrit-surf-club**.
@@ -163,7 +209,7 @@ After the first Netlify deployment completes, verify every endpoint on your live
 2. **Pre-Launch Booking Guard Check:**
    - `POST /api/booking` must return `409` (`PRELAUNCH_MODE_ACTIVE`).
    - `/booking` must show the pre-launch banner and submit to `/api/interest` returning an `INT-*` reference code.
-3. **Multilingual & RTL Routing (`src/proxy.ts`):**
+3. **Multilingual & RTL Routing (`src/middleware.ts`):**
    - `/` (English), `/fr` (French), `/ar` (Arabic RTL with `dir="rtl"`).
    - Switch languages in the header and confirm smooth navigation across `/stay`, `/surf`, `/packages`, `/explore`, `/gallery`, `/journal`, `/contact`.
 4. **Animations, 3D Surfboard & Media Assets:**

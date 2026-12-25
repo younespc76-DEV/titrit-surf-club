@@ -1,9 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
 # =============================================================================
 # TITRIT SURF CLUB — Netlify Production Configuration (Next.js 16 App Router)
 # Uses Netlify's native zero-config Next.js Runtime (OpenNext adapter v5+)
 # automatically applied for Next.js 13.5+ — preserves SSR, App Router,
-# next-intl proxy.ts locale routing, API Route Handlers, and Netlify Image CDN.
-# Do NOT add catch-all SPA redirects (/* -> /index.html) or output: "export".
+# next-intl Edge middleware locale routing, API Route Handlers, and Image CDN.
+# Runtime & pre-launch env vars (SITE_MODE, NEXT_PUBLIC_SITE_URL, etc.) are
+# configured in Netlify's Environment Variables (netlify env:set / UI) so both
+# Builds and Serverless/Edge Functions read them cleanly.
 # =============================================================================
 
 [build]
@@ -11,12 +15,8 @@
   publish = ".next"
 
 [build.environment]
-  NODE_VERSION = "22"
+  NODE_VERSION = "24"
   NEXT_TELEMETRY_DISABLED = "1"
-  # Safe pre-launch defaults (override in app.netlify.com Environment Variables when launching)
-  NEXT_PUBLIC_SITE_MODE = "prelaunch"
-  SITE_MODE = "prelaunch"
-  PAYMENT_LIVE_ENABLED = "false"
 
 # Long-lived immutable caching for static media, 3D GLB models, textures, and brand assets
 [[headers]]

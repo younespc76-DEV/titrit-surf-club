@@ -35,3 +35,7 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 public/images/raw/
+
+# Local Editor & Agent Tooling
+.agents/
+.vscode/

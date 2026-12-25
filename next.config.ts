@@ -20,6 +20,10 @@ const cspDirectives = [
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
+  // Netlify CDN / Nginx reverse proxy handles Brotli/gzip compression at the edge.
+  // Disabling Next.js Node-level gzip prevents content-encoding mismatch when
+  // Netlify Edge Middleware wraps decompressed origin responses.
+  compress: false,
   images: {
     formats: ["image/avif", "image/webp"],
     deviceSizes: [360, 640, 768, 1024, 1280, 1536, 1920],
