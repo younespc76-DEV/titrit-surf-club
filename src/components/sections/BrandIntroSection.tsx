@@ -1,64 +1,14 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { ArrowRight, Coffee, MoonStar, Sunrise } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { Link } from "@/i18n/navigation";
 import { Reveal } from "@/components/animations/Reveal";
-import { ConceptBadge } from "@/components/ui/BrandMarks";
+import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
-const TIMELINE_CHAPTERS = [
-  {
-    id: "dawn",
-    icon: Sunrise,
-    time: { en: "06:30 · FIRST LIGHT", fr: "06:30 · PREMIÈRE LUEUR", ar: "06:30 · أول الفجر" },
-    title: {
-      en: "Atlantic Dawn Patrol",
-      fr: "Session de l'Aube Atlantique",
-      ar: "جلسة فجر الأطلسي",
-    },
-    desc: {
-      en: "Glassy morning lines before the village wakes, guided by local Amazigh ocean rhythm.",
-      fr: "Des vagues matinales lisses avant le réveil du village, au rythme de l'océan amazigh.",
-      ar: "خطوط أمواج صباحية صافية قبل استيقاظ القرية على إيقاع الساحل الأمازيغي.",
-    },
-    image: "/images/hero-atlantic-surf.webp",
-    alt: "Golden dawn Atlantic surf lines along Taghazout coastline",
-    isConcept: false,
-  },
-  {
-    id: "dusk",
-    icon: Coffee,
-    time: { en: "18:45 · ROOFTOP DUSK", fr: "18:45 · CRÉPUSCULE SUR LE TOIT", ar: "18:45 · غروب السطح" },
-    title: { en: "Terracotta Sunset", fr: "Coucher de Soleil Terre Cuite", ar: "غروب الطين الدافئ" },
-    desc: {
-      en: "Fresh Moroccan mint tea, salt-tired shoulders, and golden horizons shared with new friends.",
-      fr: "Thé à la menthe fraîche, épaules salées et horizons dorés partagés entre voyageurs.",
-      ar: "شاي مغربي بالنعناع الطازج وهدوء ما بعد البحر وأفق ذهبي مع مسافرين من كل مكان.",
-    },
-    image: "/images/lifestyle-tea-culture.webp",
-    alt: "Moroccan mint tea poured on a warm coastal terrace at dusk",
-    isConcept: false,
-  },
-  {
-    id: "starlight",
-    icon: MoonStar,
-    time: { en: "23:00 · STARLIGHT", fr: "23:00 · SOUS LES ÉTOILES", ar: "23:00 · تحت النجوم" },
-    title: { en: "Sleep by the Swell", fr: "Dormir au Rythme de la Houle", ar: "هدوء الليل بجوار الموج" },
-    desc: {
-      en: "Minimalist lime-plaster suites and cedar dorms tuned to the quiet rhythm of the tide.",
-      fr: "Suites minimalistes en tadelakt et dortoirs en cèdre accordés au calme de la marée.",
-      ar: "أجنحة هادئة بالتادلاكت وغرف بخشب الأرز على إيقاع المد والجزر.",
-    },
-    image: "/images/stay-private-double-concept.webp",
-    alt: "Illustrative concept of a calm lime-plaster coastal suite for TITRIT SURF CLUB",
-    isConcept: true,
-  },
-];
-
 /**
- * Concept B — Section 01 / FROM DAWN TO MIDNIGHT (Midnight Blue #17252B)
- * Constellation Storytelling Timeline with 3-column 06:30 / 18:45 / 23:00 rhythm.
+ * Concept A — Section 01 / THE TITRIT SPIRIT (Warm Sand #F5EFE4)
  */
 export function BrandIntroSection() {
   const t = useTranslations("intro");
@@ -69,87 +19,107 @@ export function BrandIntroSection() {
     <section
       id="brand-story"
       aria-labelledby="brand-intro-heading"
-      className="border-t border-[#FAF8F3]/10 bg-[#17252B] py-24 text-[#FAF8F3] sm:py-32"
+      className="bg-[#F5EFE4] py-24 text-[#17252B] sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
-        {/* Concept B Header Split */}
-        <div className="mb-16 flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-          <div>
-            <span className="eyebrow mb-3 block text-[#E9B65C]">
-              01 /{" "}
-              {locale === "fr"
-                ? "DE L'AUBE À MINUIT"
-                : locale === "ar"
-                  ? "من الفجر إلى منتصف الليل"
-                  : "FROM DAWN TO MIDNIGHT"}
-            </span>
-            <h2
-              id="brand-intro-heading"
-              className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#FAF8F3] uppercase sm:text-6xl lg:text-[4.5rem]"
-            >
-              <span className="block">{t("headlineLine1")}</span>
-              <span className="mt-1 block font-headline font-medium lowercase italic text-[#E9B65C] rtl:not-italic">
-                {t("headlineLine2")}
-              </span>
-            </h2>
-          </div>
+        <div className="grid items-start gap-12 lg:grid-cols-12 lg:gap-10">
+          {/* Left 5-Column Editorial Stack */}
+          <div className="flex flex-col gap-7 pt-2 lg:col-span-5">
+            <Reveal>
+              <div className="flex items-center gap-2.5">
+                <TitritStar className="h-4 w-4" color="#974722" />
+                <span className="eyebrow text-[#974722]">01 / {t("eyebrow")}</span>
+              </div>
+            </Reveal>
 
-          <div className="max-w-md space-y-5">
-            <p className="text-base leading-[1.7] text-[#9FAEB5] sm:text-lg">{t("lead")}</p>
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF8F3]/15 pt-4">
-              <span className="font-display text-sm font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase">
-                <span className="font-tifinagh font-normal text-[#E9B65C]">ⵜⵉⵜⵔⵉⵜ</span> ·{" "}
-                {t("meaningBadge")}
-              </span>
+            <Reveal delay={0.06}>
+              <h2
+                id="brand-intro-heading"
+                className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-5xl lg:text-[4.25rem]"
+              >
+                <span className="block">{t("headlineLine1")}</span>
+                <span className="mt-1 block font-headline font-medium lowercase italic text-[#123F49] rtl:not-italic">
+                  {t("headlineLine2")}
+                </span>
+              </h2>
+            </Reveal>
+
+            <Reveal delay={0.12}>
+              <div className="max-w-prose space-y-4 text-base leading-[1.7] text-[#49473F] sm:text-lg">
+                <p>{t("lead")}</p>
+                <p className="text-[15px]">{t("body")}</p>
+              </div>
+            </Reveal>
+
+            {/* Concept A Amazigh Lexicon Strip */}
+            <Reveal delay={0.18}>
+              <div className="flex flex-wrap items-center gap-x-10 gap-y-4 border-t border-[#CBC6BC] pt-6">
+                <div>
+                  <span className="eyebrow block text-[#49473F]">AMAZIGH WORD</span>
+                  <span className="mt-1 block font-display text-2xl font-semibold text-[#123F49]">
+                    <span className="font-tifinagh font-normal">ⵜⵉⵜⵔⵉⵜ</span> · TITRIT
+                  </span>
+                </div>
+                <div>
+                  <span className="eyebrow block text-[#49473F]">MEANING</span>
+                  <span className="mt-1 block font-headline text-3xl italic text-[#17252B] rtl:not-italic">
+                    {locale === "fr"
+                      ? "Étoile Guide"
+                      : locale === "ar"
+                        ? "النجمة الهادية"
+                        : "Guiding Star"}
+                  </span>
+                </div>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.22}>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 border-b border-[#E9B65C] pb-0.5 font-display text-xs font-semibold tracking-[0.16em] text-[#E9B65C] uppercase transition-colors hover:border-[#FAF8F3] hover:text-[#FAF8F3]"
+                className="inline-flex w-fit items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase transition-colors hover:border-[#974722] hover:text-[#974722]"
               >
                 <span>{t("cta")}</span>
-                <ArrowRight className="h-3.5 w-3.5 rtl:rotate-180" aria-hidden="true" />
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
               </Link>
-            </div>
+            </Reveal>
           </div>
-        </div>
 
-        {/* Concept B 3-Column Dawn-to-Midnight Timeline */}
-        <div className="grid gap-10 border-t border-[#FAF8F3]/15 pt-12 md:grid-cols-3 lg:gap-12">
-          {TIMELINE_CHAPTERS.map((chapter, idx) => {
-            const Icon = chapter.icon;
-            return (
-              <Reveal key={chapter.id} delay={idx * 0.08}>
-                <article className="group flex flex-col">
-                  <div className="mb-4 flex items-center gap-2.5 text-[#E9B65C]">
-                    <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                    <span className="eyebrow text-[#E9B65C]">{chapter.time[locale]}</span>
+          {/* Right 7-Column Asymmetric Overlapping Photography */}
+          <div className="relative pb-20 sm:pb-24 lg:col-span-7">
+            <Reveal delay={0.1}>
+              <div className="ms-auto w-full sm:w-4/5">
+                <div className="editorial-image-wrap relative aspect-[4/5] w-full sm:h-[600px] sm:aspect-auto">
+                  <img
+                    src="/images/brand-amazigh-coast.webp"
+                    alt="Handwoven Amazigh wool rug beside a cream surfboard against sunlit Moroccan tadelakt plaster"
+                    width={864}
+                    height={1152}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                  <div className="absolute top-3 start-3">
+                    <ConceptBadge label={tCommon("conceptImageLabel")} />
                   </div>
+                </div>
+                <p className="eyebrow mt-2.5 text-end text-[#49473F]">
+                  FIG 01 — AMAZIGH CRAFT &amp; ATLANTIC SURF CULTURE
+                </p>
+              </div>
 
-                  <div className="editorial-image-wrap relative mb-6 h-72 w-full border border-[#FAF8F3]/10">
-                    <img
-                      src={chapter.image}
-                      alt={chapter.alt}
-                      width={1200}
-                      height={800}
-                      className="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                    {chapter.isConcept && (
-                      <div className="absolute top-3 start-3">
-                        <ConceptBadge label={tCommon("conceptImageLabel")} />
-                      </div>
-                    )}
-                  </div>
-
-                  <h3 className="font-display text-2xl font-semibold tracking-tight text-[#FAF8F3] uppercase">
-                    {chapter.title[locale]}
-                  </h3>
-                  <p className="mt-2 text-[15px] leading-relaxed text-[#9FAEB5]">
-                    {chapter.desc[locale]}
-                  </p>
-                </article>
-              </Reveal>
-            );
-          })}
+              <div className="mt-6 w-3/4 border-8 border-[#F5EFE4] sm:absolute sm:bottom-0 sm:start-0 sm:mt-0 sm:w-3/5">
+                <div className="editorial-image-wrap relative h-56 w-full sm:h-64">
+                  <img
+                    src="/images/lifestyle-tea-culture.webp"
+                    alt="Traditional Moroccan mint tea poured in warm coastal light"
+                    width={1400}
+                    height={931}
+                    className="h-full w-full object-cover"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            </Reveal>
+          </div>
         </div>
       </div>
     </section>

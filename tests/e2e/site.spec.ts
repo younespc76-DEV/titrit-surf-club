@@ -21,8 +21,8 @@ test.describe("TITRIT SURF CLUB — End-to-End, Responsive, RTL & Accessibility 
 
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/follow your star\./i);
     await expect(page.getByText(/wake up by the atlantic\./i)).toBeVisible();
-    await expect(page.getByText(/guided by tide, shaped by heritage\./i)).toBeVisible();
-    await expect(page.getByText(/choose your escape\./i)).toBeVisible();
+    await expect(page.getByText(/every wave is a new beginning\./i)).toBeVisible();
+    await expect(page.getByText(/find your perfect escape\./i)).toBeVisible();
     await expect(page.getByText(/the atlantic is calling\./i)).toBeVisible();
     await expect(page.getByText(/your next adventure starts here\./i)).toBeVisible();
 

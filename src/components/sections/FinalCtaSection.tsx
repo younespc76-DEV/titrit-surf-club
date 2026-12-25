@@ -9,8 +9,9 @@ import { TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept B — EARLY ACCESS CTA (Midnight Elevated #243239)
- * Centered Starlight Gold star, YOUR NEXT ADVENTURE STARTS HERE., inline Midnight Blue inputs + Gold JOIN CTA.
+ * Concept A — Section 10 & 11: SUNSET TO MIDNIGHT & EARLY ACCESS CTA (Midnight Blue #17252B)
+ * Features centered 4-point golden star, Cormorant Garamond italic prelude, bold Space Grotesk headline,
+ * inline First Name + Email + Gold Join Community form wired to /api/newsletter, and link to /booking.
  */
 export function FinalCtaSection() {
   const t = useTranslations("finalCta");
@@ -68,41 +69,49 @@ export function FinalCtaSection() {
     <section
       id="early-access"
       aria-labelledby="final-cta-heading"
-      className="relative overflow-hidden border-t border-[#FAF8F3]/10 bg-[#243239] py-28 text-center text-[#FAF8F3] sm:py-36"
+      className="relative overflow-hidden bg-[#17252B] py-28 text-[#FAF8F3] sm:py-36"
     >
-      {/* Subtle Starlight Backdrop */}
-      <div className="pointer-events-none absolute inset-0">
+      {/* Sunset-to-Midnight Atlantic backdrop */}
+      <div className="absolute inset-0">
         <img
           src="/images/cta-night-atlantic.webp"
           alt="Star-filled Atlantic midnight sky over Taghazout"
           width={1344}
           height={756}
-          className="h-full w-full object-cover opacity-20"
+          className="h-full w-full object-cover opacity-40"
           loading="lazy"
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-b from-[#243239]/85 via-[#243239]/75 to-[#243239]"
+          className="absolute inset-0 bg-gradient-to-b from-[#123F49]/40 via-[#17252B]/80 to-[#17252B]"
         />
       </div>
 
-      <div className="relative z-10 mx-auto flex max-w-3xl flex-col items-center px-5 sm:px-8">
-        <TitritStar className="mb-7 h-14 w-14" color="#E9B65C" />
+      <div className="relative z-10 mx-auto flex max-w-[1440px] flex-col items-center px-5 text-center sm:px-8 lg:px-16">
+        <TitritStar className="mb-8 h-16 w-16 sm:h-20 sm:w-20" color="#E9B65C" />
+
+        <p className="mb-4 font-headline text-2xl italic text-[#E9B65C] sm:text-4xl rtl:not-italic">
+          {locale === "fr"
+            ? "Certains lieux restent avec vous pour toujours."
+            : locale === "ar"
+              ? "بعض الأماكن تبقى في الذاكرة إلى الأبد."
+              : "Some places stay with you forever."}
+        </p>
 
         <h2
           id="final-cta-heading"
-          className="font-display text-3xl leading-[1.06] font-bold tracking-[-0.02em] text-[#FAF8F3] uppercase sm:text-5xl"
+          className="max-w-4xl font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#FAF8F3] uppercase sm:text-6xl lg:text-[4.5rem]"
         >
           {t("headline")}
         </h2>
 
-        <p className="mt-4 max-w-xl text-base leading-relaxed text-[#9FAEB5] sm:text-lg">
+        <p className="mt-5 max-w-xl text-base leading-relaxed text-[#9FAEB5] sm:text-lg">
           {prelaunch ? t("subtitlePrelaunch") : t("subtitleLive")}
         </p>
 
-        {/* Concept B Inline Nocturnal Form */}
+        {/* Concept A Inline Early Access Form */}
         {prelaunch ? (
-          <form onSubmit={handleJoin} className="mt-10 w-full space-y-4" noValidate>
+          <form onSubmit={handleJoin} className="mt-12 w-full max-w-2xl space-y-4" noValidate>
             <input
               type="text"
               name="website"
@@ -125,7 +134,7 @@ export function FinalCtaSection() {
                   value={firstName}
                   onChange={(e) => setFirstName(e.target.value)}
                   placeholder={locale === "fr" ? "Prénom" : locale === "ar" ? "الاسم الأول" : "First name"}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-5 py-4 text-sm text-[#FAF8F3] placeholder:text-[#9FAEB5] focus:border-[#E9B65C]"
+                  className="w-full border border-[#FAF8F3]/25 bg-[#243239] px-5 py-4 text-sm text-[#FAF8F3] placeholder:text-[#9FAEB5] focus:border-[#E9B65C]"
                 />
               </div>
               <div className="sm:col-span-5">
@@ -139,7 +148,7 @@ export function FinalCtaSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={tNews("placeholder")}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-5 py-4 text-sm text-[#FAF8F3] placeholder:text-[#9FAEB5] focus:border-[#E9B65C]"
+                  className="w-full border border-[#FAF8F3]/25 bg-[#243239] px-5 py-4 text-sm text-[#FAF8F3] placeholder:text-[#9FAEB5] focus:border-[#E9B65C]"
                 />
               </div>
               <button
@@ -147,7 +156,7 @@ export function FinalCtaSection() {
                 disabled={status === "loading"}
                 className="sm:col-span-3 bg-[#E9B65C] px-5 py-4 font-display text-[13px] font-bold tracking-[0.14em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3] disabled:opacity-60"
               >
-                {locale === "en" ? "Join" : tNews("submit")}
+                {tNews("submit")}
               </button>
             </div>
 

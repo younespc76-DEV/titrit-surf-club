@@ -10,8 +10,9 @@ import { ConceptBadge, TitritStar } from "@/components/ui/BrandMarks";
 import type { Locale } from "@/types/domain";
 
 /**
- * Concept B — Section 07 / EXPLORE TAGHAZOUT (Midnight Blue #17252B)
- * Nocturnal hairline surf spot index + interactive Souss-Massa coastline map & Elevated Selected Destination card.
+ * Concept A — Section 07 / EXPLORE TAGHAZOUT (Off White #FAF8F3)
+ * Left 5 cols: bold headline + hairline numbered spot buttons.
+ * Right 7 cols: coastal photo / interactive Souss-Massa SVG coastline map toggle + Selected Destination card with Starlight Gold star.
  */
 export function ExploreTaghazoutSection({
   compact = false,
@@ -33,25 +34,25 @@ export function ExploreTaghazoutSection({
     <section
       id="explore"
       aria-labelledby="explore-taghazout-heading"
-      className="border-t border-[#FAF8F3]/10 bg-[#17252B] py-24 text-[#FAF8F3] sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#FAF8F3] py-24 text-[#17252B] sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
         <div className="grid items-start gap-12 lg:grid-cols-12">
-          {/* Left 5-Column Nocturnal Spot Index */}
+          {/* Left 5-Column Editorial Spot Index */}
           <div className="lg:col-span-5">
             {!hideHeader && (
               <>
-                <span className="eyebrow mb-4 block text-[#E9B65C]">07 / {t("eyebrow")}</span>
+                <span className="eyebrow mb-4 block text-[#974722]">07 / {t("eyebrow")}</span>
                 <h2
                   id="explore-taghazout-heading"
-                  className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#FAF8F3] uppercase sm:text-5xl lg:text-[4rem]"
+                  className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-5xl lg:text-[4rem]"
                 >
                   {locale === "ar" ? (
                     t("headline")
                   ) : (
                     <>
                       {t("headline")}
-                      <span className="mt-1 block font-headline font-medium lowercase italic text-[#E9B65C]">
+                      <span className="mt-1 block font-headline font-medium lowercase italic text-[#123F49]">
                         an endless ocean.
                       </span>
                     </>
@@ -60,7 +61,7 @@ export function ExploreTaghazoutSection({
               </>
             )}
 
-            <div className="mt-10 flex flex-col border-t border-[#FAF8F3]/15">
+            <div className="mt-10 flex flex-col border-t border-[#CBC6BC]">
               {TAGHAZOUT_DESTINATIONS.map((spot, idx) => {
                 const active = spot.id === selected.id;
                 return (
@@ -70,8 +71,8 @@ export function ExploreTaghazoutSection({
                     onClick={() => setSelectedId(spot.id)}
                     aria-pressed={active}
                     className={cn(
-                      "flex items-center justify-between border-b border-[#FAF8F3]/15 py-4 text-start transition-colors",
-                      active ? "text-[#E9B65C]" : "text-[#FAF8F3] hover:text-[#E9B65C]"
+                      "flex items-center justify-between border-b border-[#CBC6BC] py-4 text-start transition-colors",
+                      active ? "text-[#974722]" : "text-[#17252B] hover:text-[#974722]"
                     )}
                   >
                     <span className="font-display text-base font-semibold tracking-wide uppercase sm:text-lg">
@@ -84,7 +85,7 @@ export function ExploreTaghazoutSection({
                       />
                     ) : (
                       <ArrowRight
-                        className="h-4 w-4 shrink-0 text-[#9FAEB5] rtl:rotate-180"
+                        className="h-4 w-4 shrink-0 text-[#974722] rtl:rotate-180"
                         aria-hidden="true"
                       />
                     )}
@@ -97,7 +98,7 @@ export function ExploreTaghazoutSection({
               <div className="mt-8">
                 <Link
                   href="/explore"
-                  className="inline-flex items-center gap-2 border-b border-[#E9B65C] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#E9B65C] uppercase hover:border-[#FAF8F3] hover:text-[#FAF8F3]"
+                  className="inline-flex items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase hover:border-[#974722] hover:text-[#974722]"
                 >
                   <span>{t("fullGuideCta")}</span>
                   <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -106,18 +107,19 @@ export function ExploreTaghazoutSection({
             )}
           </div>
 
-          {/* Right 7-Column Interactive Map / Photo + Nocturnal Selected Destination Card */}
+          {/* Right 7-Column Interactive Map / Photo + Concept A Selected Destination Card */}
           <div className="space-y-6 lg:col-span-7">
+            {/* View Mode Toggle */}
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <span className="eyebrow inline-flex items-center gap-2 text-[#9FAEB5]">
-                <Compass className="h-3.5 w-3.5 text-[#E9B65C]" aria-hidden="true" />
-                <span dir="ltr">
+              <span className="eyebrow inline-flex items-center gap-2 text-[#49473F]">
+                <Compass className="h-3.5 w-3.5 text-[#974722]" aria-hidden="true" />
+                <span>
                   {selected.coordinates.lat.toFixed(4)}° N ·{" "}
                   {Math.abs(selected.coordinates.lng).toFixed(4)}° W
                 </span>
               </span>
 
-              <div className="inline-flex border border-[#FAF8F3]/20">
+              <div className="inline-flex border border-[#CBC6BC]">
                 <button
                   type="button"
                   onClick={() => setViewMode("map")}
@@ -125,8 +127,8 @@ export function ExploreTaghazoutSection({
                   className={cn(
                     "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-colors",
                     viewMode === "map"
-                      ? "bg-[#E9B65C] text-[#17252B]"
-                      : "bg-[#243239] text-[#FAF8F3] hover:text-[#E9B65C]"
+                      ? "bg-[#123F49] text-[#FAF8F3]"
+                      : "bg-[#FAF8F3] text-[#17252B] hover:bg-[#F5EFE4]"
                   )}
                 >
                   <MapIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -139,8 +141,8 @@ export function ExploreTaghazoutSection({
                   className={cn(
                     "inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-semibold tracking-[0.14em] uppercase transition-colors",
                     viewMode === "photo"
-                      ? "bg-[#E9B65C] text-[#17252B]"
-                      : "bg-[#243239] text-[#FAF8F3] hover:text-[#E9B65C]"
+                      ? "bg-[#123F49] text-[#FAF8F3]"
+                      : "bg-[#FAF8F3] text-[#17252B] hover:bg-[#F5EFE4]"
                   )}
                 >
                   <ImageIcon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -149,8 +151,9 @@ export function ExploreTaghazoutSection({
               </div>
             </div>
 
+            {/* Interactive SVG Souss-Massa Coastline Map OR High-Res Spot Photo */}
             {viewMode === "map" ? (
-              <div className="relative overflow-hidden border border-[#FAF8F3]/15 bg-[#123F49] p-4 sm:p-5">
+              <div className="relative overflow-hidden border border-[#CBC6BC] bg-[#123F49] p-4 sm:p-5">
                 <div className="relative aspect-[16/10] w-full overflow-hidden border border-[#FAF8F3]/15 bg-[#0E313A]">
                   <svg
                     viewBox="0 0 1000 640"
@@ -203,7 +206,7 @@ export function ExploreTaghazoutSection({
                       const isActive = spot.id === selected.id;
                       const fill =
                         spot.skillLevel === "advanced"
-                          ? "#F69166"
+                          ? "#C66B43"
                           : spot.kind === "nature"
                             ? "#5AA897"
                             : "#E9B65C";
@@ -258,7 +261,7 @@ export function ExploreTaghazoutSection({
                 </div>
               </div>
             ) : (
-              <div className="editorial-image-wrap relative h-[360px] w-full border border-[#FAF8F3]/15 sm:h-[440px]">
+              <div className="editorial-image-wrap relative h-[360px] w-full sm:h-[440px]">
                 <img
                   src={selected.image}
                   alt={tLoc(selected.localizedName, locale)}
@@ -280,44 +283,44 @@ export function ExploreTaghazoutSection({
               </div>
             )}
 
-            {/* Nocturnal Selected Destination Card */}
-            <div className="border border-[#FAF8F3]/15 bg-[#243239] p-7">
+            {/* Concept A Selected Destination Box */}
+            <div className="border border-[#CBC6BC] bg-[#F5EFE4] p-7">
               <div className="flex items-start justify-between gap-6">
                 <div className="space-y-2">
-                  <span className="eyebrow block text-[#E9B65C]">SELECTED DESTINATION</span>
-                  <h3 className="font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+                  <span className="eyebrow block text-[#974722]">SELECTED DESTINATION</span>
+                  <h3 className="font-display text-2xl font-semibold text-[#17252B] uppercase">
                     {tLoc(selected.localizedName, locale)}
                   </h3>
-                  <p className="max-w-prose text-[15px] leading-relaxed text-[#9FAEB5]">
+                  <p className="max-w-prose text-[15px] leading-relaxed text-[#49473F]">
                     {tLoc(selected.description, locale)}
                   </p>
                 </div>
                 <TitritStar className="h-8 w-8 shrink-0" color="#E9B65C" />
               </div>
 
-              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[#FAF8F3]/15 pt-5 text-xs sm:grid-cols-3">
+              <dl className="mt-6 grid grid-cols-2 gap-4 border-t border-[#CBC6BC] pt-5 text-xs sm:grid-cols-3">
                 <div>
-                  <dt className="font-semibold tracking-wider text-[#E9B65C] uppercase">
+                  <dt className="font-semibold tracking-wider text-[#123F49] uppercase">
                     {t("distanceLabel")}
                   </dt>
-                  <dd className="mt-1 text-[#FAF8F3]">
+                  <dd className="mt-1 text-[#17252B]">
                     {tLoc(selected.distanceFromTaghazout, locale)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold tracking-wider text-[#E9B65C] uppercase">
+                  <dt className="font-semibold tracking-wider text-[#123F49] uppercase">
                     {t("driveLabel")}
                   </dt>
-                  <dd className="mt-1 text-[#FAF8F3]">{tLoc(selected.driveTime, locale)}</dd>
+                  <dd className="mt-1 text-[#17252B]">{tLoc(selected.driveTime, locale)}</dd>
                 </div>
                 <div className="col-span-2 sm:col-span-1">
-                  <dt className="font-semibold tracking-wider text-[#E9B65C] uppercase">
+                  <dt className="font-semibold tracking-wider text-[#123F49] uppercase">
                     {t("levelLabel")}
                   </dt>
                   <dd
                     className={cn(
                       "mt-1 font-semibold",
-                      selected.skillLevel === "advanced" ? "text-[#F69166]" : "text-[#FAF8F3]"
+                      selected.skillLevel === "advanced" ? "text-[#974722]" : "text-[#17252B]"
                     )}
                   >
                     {tLoc(selected.skillGuidance, locale)}
@@ -325,7 +328,7 @@ export function ExploreTaghazoutSection({
                 </div>
               </dl>
 
-              <p className="mt-4 border-t border-[#FAF8F3]/15 pt-3 text-[11px] text-[#9FAEB5]">
+              <p className="mt-4 border-t border-[#CBC6BC] pt-3 text-[11px] text-[#49473F]">
                 {t("locationDisclaimer")}
               </p>
             </div>
@@ -333,8 +336,8 @@ export function ExploreTaghazoutSection({
         </div>
 
         {/* Ocean Safety Notice */}
-        <div className="mt-10 flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#243239] p-5 text-xs leading-relaxed text-[#FAF8F3] sm:text-sm">
-          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E9B65C]" aria-hidden="true" />
+        <div className="mt-10 flex items-start gap-3 border-s-4 border-[#974722] bg-[#F5EFE4] p-5 text-xs leading-relaxed text-[#17252B] sm:text-sm">
+          <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#974722]" aria-hidden="true" />
           <p>{t("safetyNote")}</p>
         </div>
       </div>

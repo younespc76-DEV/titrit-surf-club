@@ -126,6 +126,7 @@ export function AdminDashboardClient() {
   const [data, setData] = useState<OverviewPayload | null>(null);
   const [loadingSession, setLoadingSession] = useState(supabaseConfigured);
 
+  // Owner Settings Form State
   const [modeInput, setModeInput] = useState<"prelaunch" | "live">("prelaunch");
   const [addressInput, setAddressInput] = useState("");
   const [emailInput, setEmailInput] = useState("");
@@ -232,38 +233,35 @@ export function AdminDashboardClient() {
   // Unauthenticated or Unconfigured Secure Gate
   if (!loadingSession && !data) {
     return (
-      <div dir="ltr" className="mx-auto max-w-6xl space-y-10 text-left text-[#FAF8F3]">
+      <div dir="ltr" className="mx-auto max-w-6xl space-y-10 text-left">
         <div className="grid gap-8 lg:grid-cols-12">
           {/* Authentication Card */}
-          <div className="border border-[#FAF8F3]/15 bg-[#243239] p-8 lg:col-span-5">
+          <div className="border border-[#17252B]/15 bg-[#FAF8F3] p-8 lg:col-span-5">
             <div className="flex items-center gap-3">
               <div className="flex h-11 w-11 items-center justify-center bg-[#17252B] text-[#E9B65C]">
                 <Lock className="h-5 w-5" />
               </div>
               <div>
-                <p className="eyebrow text-[#E9B65C]">RBAC Staff Portal</p>
-                <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase">
-                  Administrator Sign In
-                </h2>
+                <p className="eyebrow text-[#A44F2C]">RBAC Staff Portal</p>
+                <h2 className="font-editorial text-2xl text-[#17252B]">Administrator Sign In</h2>
               </div>
             </div>
 
             {!supabaseConfigured && (
-              <div className="mt-6 flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#17252B] p-4 text-xs leading-relaxed text-[#BAC9D1]">
-                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
+              <div className="mt-6 flex items-start gap-3 border-s-4 border-[#C66B43] bg-[#F5EFE4] p-4 text-xs leading-relaxed text-[#17252B]">
+                <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B43]" />
                 <p>
-                  <strong className="text-[#FAF8F3]">Protected Gate Active:</strong> Supabase Auth
-                  environment variables are not configured in this preview. Live admin APIs strictly
-                  reject unauthenticated requests with HTTP 503/401. Follow{" "}
-                  <code className="text-[#E9B65C]">docs/ADMIN_SETUP.md</code> to provision an
-                  initial Owner account securely without hardcoded passwords.
+                  <strong>Protected Gate Active:</strong> Supabase Auth environment variables are
+                  not configured in this preview. Live admin APIs strictly reject unauthenticated
+                  requests with HTTP 503/401. Follow <code>docs/ADMIN_SETUP.md</code> to provision
+                  an initial Owner account securely without hardcoded passwords.
                 </p>
               </div>
             )}
 
             <form onSubmit={handleLogin} className="mt-6 space-y-4">
               <div className="space-y-1.5">
-                <label htmlFor="admin-email" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="admin-email" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   Staff Email
                 </label>
                 <input
@@ -274,12 +272,12 @@ export function AdminDashboardClient() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="owner@your-domain.ma"
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3] placeholder:text-[#9FAEB5] disabled:opacity-55"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/60 px-4 py-3 text-sm disabled:opacity-55"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="admin-password" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="admin-password" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   Password
                 </label>
                 <input
@@ -289,12 +287,12 @@ export function AdminDashboardClient() {
                   disabled={!supabaseConfigured}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3] disabled:opacity-55"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/60 px-4 py-3 text-sm disabled:opacity-55"
                 />
               </div>
 
               {authError && (
-                <p role="alert" className="text-xs font-medium text-[#F69166]">
+                <p role="alert" className="text-xs font-medium text-[#A44F2C]">
                   {authError}
                 </p>
               )}
@@ -302,7 +300,7 @@ export function AdminDashboardClient() {
               <button
                 type="submit"
                 disabled={!supabaseConfigured || authLoading}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E9B65C] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3] disabled:cursor-not-allowed disabled:opacity-50"
+                className="flex w-full items-center justify-center gap-2 bg-[#123F49] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <KeyRound className="h-4 w-4" />
                 <span>{authLoading ? "Verifying..." : "Authenticate with Supabase"}</span>
@@ -311,35 +309,33 @@ export function AdminDashboardClient() {
           </div>
 
           {/* Transparent RBAC Architecture & Protected Module Matrix */}
-          <div className="space-y-6 border border-[#FAF8F3]/15 bg-[#123F49] p-8 text-[#FAF8F3] lg:col-span-7">
+          <div className="space-y-6 border border-[#17252B]/15 bg-[#17252B] p-8 text-[#FAF8F3] lg:col-span-7">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div>
                 <p className="eyebrow text-[#E9B65C]">Database-Enforced Authorization</p>
-                <h2 className="mt-1 font-display text-2xl font-bold uppercase sm:text-3xl">
-                  Operational Dashboard Modules
-                </h2>
+                <h2 className="mt-1 font-editorial text-3xl">Operational Dashboard Modules</h2>
               </div>
-              <span className="border border-[#E9B65C]/45 bg-[#17252B]/60 px-3 py-1 font-mono text-xs text-[#E9B65C]">
+              <span className="border border-[#E9B65C]/40 px-3 py-1 font-mono text-xs text-[#E9B65C]">
                 SITE_MODE = {siteConfig.mode.toUpperCase()}
               </span>
             </div>
 
-            <p className="text-sm leading-relaxed text-[#BAC9D1]">
+            <p className="text-sm leading-relaxed text-[#F5EFE4]/80">
               Every administrative query and mutation is guarded by Supabase Auth JWT verification,
-              server-side role checks (<code className="text-[#E9B65C]">requireAdminRole</code>),
-              and PostgreSQL Row Level Security policies across 5 operational roles.
+              server-side role checks (<code>requireAdminRole</code>), and PostgreSQL Row Level
+              Security policies across 5 operational roles.
             </p>
 
             <div className="grid gap-3 sm:grid-cols-2">
               {ADMIN_MODULES.map((mod) => (
                 <div
                   key={mod.id}
-                  className="flex items-start gap-3 border border-[#FAF8F3]/15 bg-[#17252B]/65 p-4"
+                  className="flex items-start gap-3 border border-[#FAF8F3]/12 bg-[#123F49]/35 p-4"
                 >
                   <mod.icon className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
                   <div>
                     <p className="text-sm font-semibold text-[#FAF8F3]">{mod.label}</p>
-                    <p className="mt-0.5 text-[11px] text-[#9FAEB5]">
+                    <p className="mt-0.5 text-[11px] text-[#F5EFE4]/65">
                       Roles: {mod.roles.join(", ")}
                     </p>
                   </div>
@@ -347,7 +343,7 @@ export function AdminDashboardClient() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 border-t border-[#FAF8F3]/15 pt-4 text-xs text-[#E9B65C]">
+            <div className="flex items-center gap-2 border-t border-[#FAF8F3]/12 pt-4 text-xs text-[#E9B65C]">
               <ShieldCheck className="h-4 w-4 shrink-0" />
               <span>Zero hardcoded admin passwords · Audit logging enabled for sensitive mutations</span>
             </div>
@@ -359,7 +355,7 @@ export function AdminDashboardClient() {
 
   if (loadingSession || !data) {
     return (
-      <div className="mx-auto max-w-5xl border border-[#FAF8F3]/15 bg-[#243239] p-12 text-center text-sm text-[#9FAEB5]">
+      <div className="mx-auto max-w-5xl border border-[#17252B]/12 bg-[#FAF8F3] p-12 text-center text-sm text-[#46575E]">
         Verifying administrator session...
       </div>
     );
@@ -370,17 +366,17 @@ export function AdminDashboardClient() {
   );
 
   return (
-    <div className="mx-auto max-w-7xl space-y-8 text-[#FAF8F3]">
+    <div className="mx-auto max-w-7xl space-y-8">
       {/* Authenticated Staff Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#FAF8F3]/15 bg-[#123F49] p-6 text-[#FAF8F3]">
+      <div className="flex flex-wrap items-center justify-between gap-4 border border-[#17252B]/15 bg-[#17252B] p-6 text-[#FAF8F3]">
         <div className="flex items-center gap-3">
-          <TitritStar className="h-6 w-6" color="#E9B65C" />
+          <TitritStar className="h-6 w-6" />
           <div>
             <p className="text-xs tracking-widest text-[#E9B65C] uppercase">
               {data.session.role.replace("_", " ")} · SITE_MODE:{" "}
               {data.siteSettings?.site_mode || siteConfig.mode}
             </p>
-            <h2 className="font-display text-xl font-bold uppercase">
+            <h2 className="font-editorial text-2xl">
               {data.session.fullName} ({data.session.email})
             </h2>
           </div>
@@ -389,7 +385,7 @@ export function AdminDashboardClient() {
         <button
           type="button"
           onClick={handleSignOut}
-          className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F3]/25 px-4 py-2 text-xs font-semibold tracking-wider uppercase hover:border-[#E9B65C] hover:text-[#E9B65C]"
+          className="inline-flex items-center gap-2 border border-[#FAF8F3]/25 px-4 py-2 text-xs font-semibold tracking-wider uppercase hover:border-[#E9B65C] hover:text-[#E9B65C]"
         >
           <LogOut className="h-3.5 w-3.5" />
           <span>Sign Out</span>
@@ -406,8 +402,8 @@ export function AdminDashboardClient() {
             className={cn(
               "inline-flex items-center gap-2 border px-4 py-2.5 text-xs font-semibold tracking-wider uppercase",
               activeTab === mod.id
-                ? "border-[#E9B65C] bg-[#E9B65C] text-[#17252B]"
-                : "border-[#FAF8F3]/15 bg-[#243239] text-[#FAF8F3] hover:border-[#E9B65C]"
+                ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
+                : "border-[#17252B]/15 bg-[#FAF8F3] text-[#17252B] hover:border-[#C66B43]"
             )}
           >
             <mod.icon className="h-3.5 w-3.5" />
@@ -425,10 +421,10 @@ export function AdminDashboardClient() {
             { label: "Contact Messages", count: data.contactMessages.length, icon: Mail },
             { label: "Newsletter Subscribers", count: data.newsletterSubscribers.length, icon: Users },
           ].map((stat) => (
-            <div key={stat.label} className="border border-[#FAF8F3]/15 bg-[#243239] p-6">
-              <stat.icon className="h-5 w-5 text-[#E9B65C]" />
-              <p className="mt-3 font-display text-4xl font-bold text-[#FAF8F3]">{stat.count}</p>
-              <p className="mt-1 text-xs font-semibold tracking-wider text-[#9FAEB5] uppercase">
+            <div key={stat.label} className="border border-[#17252B]/14 bg-[#FAF8F3] p-6">
+              <stat.icon className="h-5 w-5 text-[#C66B43]" />
+              <p className="mt-3 font-editorial text-4xl text-[#17252B]">{stat.count}</p>
+              <p className="mt-1 text-xs font-semibold tracking-wider text-[#46575E] uppercase">
                 {stat.label}
               </p>
             </div>
@@ -438,7 +434,7 @@ export function AdminDashboardClient() {
 
       {/* Pre-Launch Interest Table */}
       {activeTab === "interest" && (
-        <div className="overflow-x-auto border border-[#FAF8F3]/15 bg-[#243239]">
+        <div className="overflow-x-auto border border-[#17252B]/14 bg-[#FAF8F3]">
           <table className="w-full min-w-[720px] text-start text-sm">
             <thead>
               <tr className="bg-[#123F49] text-xs tracking-wider text-[#FAF8F3] uppercase">
@@ -449,25 +445,25 @@ export function AdminDashboardClient() {
                 <th className="p-3.5 text-start">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#FAF8F3]/10">
+            <tbody className="divide-y divide-[#17252B]/10">
               {data.openingInterest.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="p-6 text-center text-[#9FAEB5]">
+                  <td colSpan={5} className="p-6 text-center text-[#46575E]">
                     No pre-launch interest registrations recorded yet.
                   </td>
                 </tr>
               ) : (
                 data.openingInterest.map((row) => (
                   <tr key={row.id}>
-                    <td className="p-3.5 font-mono text-xs text-[#E9B65C]">{row.reference_code}</td>
+                    <td className="p-3.5 font-mono text-xs">{row.reference_code}</td>
                     <td className="p-3.5">
-                      {row.full_name} <span className="text-xs text-[#9FAEB5]">({row.email})</span>
+                      {row.full_name} <span className="text-xs text-[#46575E]">({row.email})</span>
                     </td>
                     <td className="p-3.5 text-xs">
                       {row.preferred_check_in} → {row.preferred_check_out}
                     </td>
                     <td className="p-3.5 text-xs">{row.accommodation_slug}</td>
-                    <td className="p-3.5 text-xs font-semibold text-[#E9B65C] uppercase">{row.status}</td>
+                    <td className="p-3.5 text-xs font-semibold uppercase">{row.status}</td>
                   </tr>
                 ))
               )}
@@ -480,21 +476,21 @@ export function AdminDashboardClient() {
       {activeTab === "settings" && data.session.role === "owner" && (
         <form
           onSubmit={handleSaveSettings}
-          className="max-w-2xl space-y-5 border border-[#FAF8F3]/15 bg-[#243239] p-8"
+          className="max-w-2xl space-y-5 border border-[#17252B]/14 bg-[#FAF8F3] p-8"
         >
-          <h3 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+          <h3 className="font-editorial text-2xl text-[#17252B]">
             Operational Mode &amp; Verified Business Details
           </h3>
 
           <div className="space-y-1.5">
-            <label htmlFor="cfg-mode" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+            <label htmlFor="cfg-mode" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
               SITE_MODE
             </label>
             <select
               id="cfg-mode"
               value={modeInput}
               onChange={(e) => setModeInput(e.target.value as "prelaunch" | "live")}
-              className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+              className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/60 px-4 py-3 text-sm"
             >
               <option value="prelaunch">prelaunch (Recommended until opening)</option>
               <option value="live">live (Requires verified address &amp; business email)</option>
@@ -502,7 +498,7 @@ export function AdminDashboardClient() {
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="cfg-address" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+            <label htmlFor="cfg-address" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
               Confirmed Taghazout Property Address
             </label>
             <input
@@ -510,12 +506,12 @@ export function AdminDashboardClient() {
               type="text"
               value={addressInput}
               onChange={(e) => setAddressInput(e.target.value)}
-              className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+              className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/60 px-4 py-3 text-sm"
             />
           </div>
 
           <div className="space-y-1.5">
-            <label htmlFor="cfg-email" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+            <label htmlFor="cfg-email" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
               Official Contact Email
             </label>
             <input
@@ -523,19 +519,19 @@ export function AdminDashboardClient() {
               type="email"
               value={emailInput}
               onChange={(e) => setEmailInput(e.target.value)}
-              className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+              className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/60 px-4 py-3 text-sm"
             />
           </div>
 
           {settingsMsg && (
-            <p role="status" className="text-xs font-medium text-[#E9B65C]">
+            <p role="status" className="text-xs font-medium text-[#123F49]">
               {settingsMsg}
             </p>
           )}
 
           <button
             type="submit"
-            className="rounded-full bg-[#E9B65C] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
+            className="bg-[#123F49] px-6 py-3.5 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
           >
             Save Configuration
           </button>
@@ -544,8 +540,8 @@ export function AdminDashboardClient() {
 
       {/* Other tabs concise real-data views */}
       {activeTab !== "overview" && activeTab !== "interest" && activeTab !== "settings" && (
-        <div className="border border-[#FAF8F3]/15 bg-[#243239] p-8 text-sm text-[#9FAEB5]">
-          <p className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+        <div className="border border-[#17252B]/14 bg-[#FAF8F3] p-8 text-sm text-[#46575E]">
+          <p className="font-editorial text-2xl text-[#17252B]">
             {ADMIN_MODULES.find((m) => m.id === activeTab)?.label}
           </p>
           <p className="mt-2">

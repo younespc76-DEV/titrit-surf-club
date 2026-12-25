@@ -35,13 +35,13 @@
 }
 
 :root {
-  --bg-canvas: #17252B;
-  --bg-surface: #243239;
-  --ink-primary: #FAF8F3;
-  --ink-muted: #9FAEB5;
-  --border-hairline: rgba(250, 248, 243, 0.14);
+  --bg-canvas: #F5EFE4;
+  --bg-surface: #FAF8F3;
+  --ink-primary: #17252B;
+  --ink-muted: #49473F;
+  --border-hairline: #CBC6BC;
   --accent-ocean: #123F49;
-  --accent-earth: #C66B43;
+  --accent-earth: #974722;
   --accent-gold: #E9B65C;
 }
 
@@ -115,7 +115,7 @@ html[dir="rtl"] .eyebrow {
 .editorial-image-wrap {
   overflow: hidden;
   position: relative;
-  background-color: #243239;
+  background-color: #E8E2D7;
 }
 
 .editorial-image-wrap img {

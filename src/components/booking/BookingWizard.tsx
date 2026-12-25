@@ -96,6 +96,7 @@ export function BookingWizard() {
     }
   };
 
+  // Query server availability route when reaching review step 7
   useEffect(() => {
     if (step !== 7 || nights <= 0) return;
     const ctrl = new AbortController();
@@ -221,10 +222,10 @@ export function BookingWizard() {
   const stepNumbers = [1, 2, 3, 4, 5, 6, 7, 8] as const;
 
   return (
-    <div className="mx-auto max-w-5xl text-[#FAF8F3]">
+    <div className="mx-auto max-w-5xl">
       {/* Mandatory Pre-Launch Honesty Banner */}
       {prelaunch && (
-        <div className="mb-8 flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#243239] p-5 text-sm leading-relaxed text-[#FAF8F3]">
+        <div className="mb-8 flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#17252B] p-5 text-sm leading-relaxed text-[#FAF8F3]">
           <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#E9B65C]" aria-hidden="true" />
           <p>{t("bannerPrelaunch")}</p>
         </div>
@@ -245,10 +246,10 @@ export function BookingWizard() {
                   className={cn(
                     "flex h-9 w-9 items-center justify-center border text-xs font-bold transition-colors",
                     isCurrent
-                      ? "border-[#E9B65C] bg-[#E9B65C] text-[#17252B]"
+                      ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
                       : isDone
-                        ? "border-[#123F49] bg-[#123F49] text-[#E9B65C]"
-                        : "border-[#FAF8F3]/20 bg-[#243239] text-[#9FAEB5]"
+                        ? "border-[#C66B43] bg-[#C66B43] text-[#FAF8F3]"
+                        : "border-[#17252B]/20 bg-[#FAF8F3] text-[#46575E]"
                   )}
                 >
                   {isDone ? <Check className="h-4 w-4" /> : num}
@@ -256,7 +257,7 @@ export function BookingWizard() {
                 <span
                   className={cn(
                     "text-[10px] font-semibold tracking-wider uppercase",
-                    isCurrent ? "text-[#E9B65C]" : "text-[#9FAEB5]"
+                    isCurrent ? "text-[#123F49]" : "text-[#46575E]"
                   )}
                 >
                   {t(`steps.${num}`)}
@@ -268,13 +269,13 @@ export function BookingWizard() {
       </nav>
 
       {/* Main Step Card */}
-      <div className="border border-[#FAF8F3]/15 bg-[#243239] p-6 sm:p-10">
+      <div className="border border-[#17252B]/14 bg-[#FAF8F3] p-6 sm:p-10">
         {errorMsg && (
           <div
             role="alert"
-            className="mb-6 flex items-start gap-2.5 border border-[#F69166] bg-[#C66B43]/20 p-4 text-sm text-[#FAF8F3]"
+            className="mb-6 flex items-start gap-2.5 border border-[#C66B43] bg-[#C66B43]/10 p-4 text-sm text-[#8F3D1B]"
           >
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-[#F69166]" />
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -282,12 +283,12 @@ export function BookingWizard() {
         {/* STEP 1: Dates */}
         {step === 1 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               1. {t("steps.1")}
             </h2>
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2">
-                <label htmlFor="booking-checkin" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="booking-checkin" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("checkIn")} *
                 </label>
                 <input
@@ -295,12 +296,12 @@ export function BookingWizard() {
                   type="date"
                   value={checkIn}
                   onChange={(e) => setCheckIn(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3] [color-scheme:dark]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm text-[#17252B]"
                 />
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="booking-checkout" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="booking-checkout" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("checkOut")} *
                 </label>
                 <input
@@ -309,24 +310,24 @@ export function BookingWizard() {
                   value={checkOut}
                   min={checkIn}
                   onChange={(e) => setCheckOut(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3] [color-scheme:dark]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm text-[#17252B]"
                 />
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#FAF8F3]/12 pt-5">
-              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#FAF8F3]">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#17252B]/10 pt-5">
+              <label className="inline-flex cursor-pointer items-center gap-2.5 text-sm text-[#17252B]">
                 <input
                   type="checkbox"
                   checked={flexibleDates}
                   onChange={(e) => setFlexibleDates(e.target.checked)}
-                  className="h-4 w-4 accent-[#E9B65C]"
+                  className="h-4 w-4 accent-[#123F49]"
                 />
                 <span>{t("flexibleDates")}</span>
               </label>
 
-              <span className="inline-flex items-center gap-2 border border-[#FAF8F3]/15 bg-[#17252B] px-4 py-2 text-xs font-bold text-[#E9B65C]">
-                <Calendar className="h-4 w-4 text-[#E9B65C]" />
+              <span className="inline-flex items-center gap-2 bg-[#F5EFE4] px-4 py-2 text-xs font-bold text-[#123F49]">
+                <Calendar className="h-4 w-4 text-[#C66B43]" />
                 {nights > 0 ? `${nights} ${t("nightsLabel")}` : "Invalid range"}
               </span>
             </div>
@@ -336,7 +337,7 @@ export function BookingWizard() {
         {/* STEP 2: Accommodation */}
         {step === 2 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               2. {t("selectAccommodation")}
             </h2>
             <div className="grid gap-5 sm:grid-cols-2">
@@ -348,10 +349,10 @@ export function BookingWizard() {
                     type="button"
                     onClick={() => selectAccommodationRoom(room.slug)}
                     className={cn(
-                      "flex flex-col overflow-hidden border bg-[#17252B] text-start transition-all",
+                      "flex flex-col overflow-hidden border text-start transition-all",
                       active
-                        ? "border-[#E9B65C] ring-2 ring-[#E9B65C]"
-                        : "border-[#FAF8F3]/15 hover:border-[#E9B65C]/60"
+                        ? "border-[#123F49] ring-2 ring-[#123F49]"
+                        : "border-[#17252B]/15 hover:border-[#C66B43]"
                     )}
                   >
                     <div className="relative aspect-[16/10] w-full">
@@ -365,11 +366,11 @@ export function BookingWizard() {
                       </div>
                     </div>
                     <div className="space-y-1.5 p-4">
-                      <p className="font-display text-lg font-semibold text-[#FAF8F3] uppercase">
+                      <p className="font-editorial text-xl font-medium text-[#17252B]">
                         {tLoc(room.name, locale)}
                       </p>
-                      <p className="text-xs text-[#9FAEB5]">{tLoc(room.bedConfig, locale)}</p>
-                      <p className="text-xs font-semibold text-[#E9B65C]">
+                      <p className="text-xs text-[#46575E]">{tLoc(room.bedConfig, locale)}</p>
+                      <p className="text-xs font-semibold text-[#123F49]">
                         Max {room.maxGuests} · {tCommon("pricingTba")}
                       </p>
                     </div>
@@ -383,17 +384,17 @@ export function BookingWizard() {
         {/* STEP 3: Guests & Surf Level */}
         {step === 3 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               3. {t("guestCount")} &amp; {t("surfExperience")}
             </h2>
 
             <div className="grid gap-6 sm:grid-cols-2">
               <div className="space-y-2">
-                <label htmlFor="booking-guests" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="booking-guests" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("guestCount")} (Max {selectedRoom.maxGuests} for {tLoc(selectedRoom.name, locale)})
                 </label>
                 <div className="flex items-center gap-3">
-                  <Users className="h-5 w-5 text-[#E9B65C]" />
+                  <Users className="h-5 w-5 text-[#C66B43]" />
                   <input
                     id="booking-guests"
                     type="number"
@@ -401,13 +402,13 @@ export function BookingWizard() {
                     max={selectedRoom.maxGuests}
                     value={guestCount}
                     onChange={(e) => setGuestCount(Math.max(1, Number(e.target.value) || 1))}
-                    className="w-28 border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm font-semibold text-[#FAF8F3]"
+                    className="w-28 border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm font-semibold text-[#17252B]"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label htmlFor="booking-surf-exp" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="booking-surf-exp" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("surfExperience")}
                 </label>
                 <select
@@ -418,7 +419,7 @@ export function BookingWizard() {
                       e.target.value as "first-time" | "beginner" | "intermediate" | "advanced"
                     )
                   }
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm text-[#17252B]"
                 >
                   <option value="first-time">{t("experienceLevels.first-time")}</option>
                   <option value="beginner">{t("experienceLevels.beginner")}</option>
@@ -433,7 +434,7 @@ export function BookingWizard() {
         {/* STEP 4: Surf Package */}
         {step === 4 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               4. {t("selectPackage")}
             </h2>
             <div className="grid gap-4 sm:grid-cols-2">
@@ -443,12 +444,12 @@ export function BookingWizard() {
                 className={cn(
                   "border p-5 text-start transition-colors",
                   packageSlug === ""
-                    ? "border-[#E9B65C] bg-[#123F49] text-[#FAF8F3]"
-                    : "border-[#FAF8F3]/15 bg-[#17252B] text-[#FAF8F3] hover:border-[#E9B65C]/60"
+                    ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
+                    : "border-[#17252B]/15 bg-[#F5EFE4]/50 text-[#17252B]"
                 )}
               >
-                <p className="font-display text-lg font-semibold uppercase">{t("noPackage")}</p>
-                <p className="mt-1 text-xs text-[#BAC9D1]">Accommodation concept interest only</p>
+                <p className="font-editorial text-xl">{t("noPackage")}</p>
+                <p className="mt-1 text-xs opacity-80">Accommodation concept interest only</p>
               </button>
 
               {SURF_PACKAGES.map((pkg) => {
@@ -461,17 +462,15 @@ export function BookingWizard() {
                     className={cn(
                       "border p-5 text-start transition-colors",
                       active
-                        ? "border-[#E9B65C] bg-[#123F49] text-[#FAF8F3]"
-                        : "border-[#FAF8F3]/15 bg-[#17252B] text-[#FAF8F3] hover:border-[#E9B65C]/60"
+                        ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
+                        : "border-[#17252B]/15 bg-[#F5EFE4]/50 text-[#17252B] hover:border-[#C66B43]"
                     )}
                   >
-                    <p className="text-[10px] font-bold tracking-widest text-[#E9B65C] uppercase">
+                    <p className="text-[10px] font-bold tracking-widest uppercase opacity-80">
                       {tLoc(pkg.durationLabel, locale)}
                     </p>
-                    <p className="mt-1 font-display text-lg font-semibold uppercase">
-                      {tLoc(pkg.name, locale)}
-                    </p>
-                    <p className="mt-1 text-xs text-[#BAC9D1]">{tLoc(pkg.subtitle, locale)}</p>
+                    <p className="mt-1 font-editorial text-xl">{tLoc(pkg.name, locale)}</p>
+                    <p className="mt-1 text-xs opacity-80">{tLoc(pkg.subtitle, locale)}</p>
                   </button>
                 );
               })}
@@ -482,7 +481,7 @@ export function BookingWizard() {
         {/* STEP 5: Optional Activities */}
         {step === 5 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               5. {t("optionalActivities")}
             </h2>
             <div className="grid gap-3 sm:grid-cols-2">
@@ -494,17 +493,17 @@ export function BookingWizard() {
                     className={cn(
                       "flex cursor-pointer items-center gap-3 border p-4 transition-colors",
                       checked
-                        ? "border-[#E9B65C] bg-[#123F49]/60"
-                        : "border-[#FAF8F3]/15 bg-[#17252B]"
+                        ? "border-[#123F49] bg-[#123F49]/8"
+                        : "border-[#17252B]/15 bg-[#F5EFE4]/40"
                     )}
                   >
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleActivity(act.id)}
-                      className="h-4 w-4 accent-[#E9B65C]"
+                      className="h-4 w-4 accent-[#123F49]"
                     />
-                    <span className="text-sm font-medium text-[#FAF8F3]">
+                    <span className="text-sm font-medium text-[#17252B]">
                       {tLoc(act.label, locale)}
                     </span>
                   </label>
@@ -517,9 +516,10 @@ export function BookingWizard() {
         {/* STEP 6: Customer Information */}
         {step === 6 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+            <h2 className="font-editorial text-3xl text-[#17252B]">
               6. {t("steps.6")}
             </h2>
+            {/* Honeypot */}
             <input
               type="text"
               name="website"
@@ -532,7 +532,7 @@ export function BookingWizard() {
             />
             <div className="grid gap-5 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <label htmlFor="guest-name" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="guest-name" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("fullName")} *
                 </label>
                 <input
@@ -541,12 +541,12 @@ export function BookingWizard() {
                   required
                   value={fullName}
                   onChange={(e) => setFullName(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="guest-email" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="guest-email" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("email")} *
                 </label>
                 <input
@@ -555,12 +555,12 @@ export function BookingWizard() {
                   required
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="guest-phone" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="guest-phone" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("phone")} *
                 </label>
                 <input
@@ -569,12 +569,12 @@ export function BookingWizard() {
                   required
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <label htmlFor="guest-country" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+                <label htmlFor="guest-country" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                   {t("country")} *
                 </label>
                 <input
@@ -583,13 +583,13 @@ export function BookingWizard() {
                   required
                   value={country}
                   onChange={(e) => setCountry(e.target.value)}
-                  className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                  className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
                 />
               </div>
             </div>
 
             <div className="space-y-1.5">
-              <label htmlFor="guest-requests" className="block text-xs font-bold tracking-wider text-[#E9B65C] uppercase">
+              <label htmlFor="guest-requests" className="block text-xs font-bold tracking-wider text-[#123F49] uppercase">
                 {t("specialRequests")}
               </label>
               <textarea
@@ -597,16 +597,16 @@ export function BookingWizard() {
                 rows={3}
                 value={specialRequests}
                 onChange={(e) => setSpecialRequests(e.target.value)}
-                className="w-full border border-[#FAF8F3]/25 bg-[#17252B] px-4 py-3 text-sm text-[#FAF8F3]"
+                className="w-full border border-[#17252B]/20 bg-[#F5EFE4]/50 px-4 py-3 text-sm"
               />
             </div>
 
-            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#9FAEB5]">
+            <label className="flex cursor-pointer items-start gap-2.5 text-xs leading-relaxed text-[#46575E]">
               <input
                 type="checkbox"
                 checked={marketingConsent}
                 onChange={(e) => setMarketingConsent(e.target.checked)}
-                className="mt-0.5 h-4 w-4 accent-[#E9B65C]"
+                className="mt-0.5 h-4 w-4 accent-[#123F49]"
               />
               <span>{t("marketingConsent")}</span>
             </label>
@@ -616,50 +616,48 @@ export function BookingWizard() {
         {/* STEP 7: Review Summary */}
         {step === 7 && (
           <div className="space-y-6">
-            <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
-              7. {t("reviewTitle")}
-            </h2>
+            <h2 className="font-editorial text-3xl text-[#17252B]">7. {t("reviewTitle")}</h2>
 
-            <dl className="grid gap-4 border border-[#FAF8F3]/15 bg-[#17252B] p-6 text-sm sm:grid-cols-2">
+            <dl className="grid gap-4 border border-[#17252B]/12 bg-[#F5EFE4] p-6 text-sm sm:grid-cols-2">
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Dates</dt>
-                <dd className="mt-1 font-medium text-[#FAF8F3]">
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Dates</dt>
+                <dd className="mt-1 font-medium text-[#17252B]">
                   {checkIn} → {checkOut} ({nights} {t("nightsLabel")})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Accommodation Concept</dt>
-                <dd className="mt-1 font-medium text-[#FAF8F3]">{tLoc(selectedRoom.name, locale)}</dd>
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Accommodation Concept</dt>
+                <dd className="mt-1 font-medium text-[#17252B]">{tLoc(selectedRoom.name, locale)}</dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Guests &amp; Level</dt>
-                <dd className="mt-1 font-medium text-[#FAF8F3]">
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Guests &amp; Level</dt>
+                <dd className="mt-1 font-medium text-[#17252B]">
                   {guestCount} · {t(`experienceLevels.${surfExperience}`)}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Surf Package</dt>
-                <dd className="mt-1 font-medium text-[#FAF8F3]">
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Surf Package</dt>
+                <dd className="mt-1 font-medium text-[#17252B]">
                   {selectedPackage ? tLoc(selectedPackage.name, locale) : t("noPackage")}
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Contact</dt>
-                <dd className="mt-1 text-[#FAF8F3]">
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Contact</dt>
+                <dd className="mt-1 text-[#17252B]">
                   {fullName} ({email} · {phone})
                 </dd>
               </div>
               <div>
-                <dt className="text-xs font-bold text-[#E9B65C] uppercase">Country</dt>
-                <dd className="mt-1 text-[#FAF8F3]">{country}</dd>
+                <dt className="text-xs font-bold text-[#123F49] uppercase">Country</dt>
+                <dd className="mt-1 text-[#17252B]">{country}</dd>
               </div>
             </dl>
 
-            <div className="flex items-start gap-3 border border-[#E9B65C]/30 bg-[#123F49]/60 p-4 text-xs leading-relaxed text-[#FAF8F3]">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#E9B65C]" />
+            <div className="flex items-start gap-3 border border-[#123F49]/20 bg-[#123F49]/6 p-4 text-xs leading-relaxed text-[#17252B]">
+              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[#123F49]" />
               <div className="space-y-1">
                 <p className="font-semibold">{t("pricingNotePrelaunch")}</p>
-                {availabilityNote && <p className="text-[#BAC9D1]">{availabilityNote}</p>}
+                {availabilityNote && <p className="text-[#46575E]">{availabilityNote}</p>}
               </div>
             </div>
           </div>
@@ -671,18 +669,18 @@ export function BookingWizard() {
             <div className="mx-auto flex h-16 w-16 items-center justify-center bg-[#123F49] text-[#E9B65C]">
               <CheckCircle2 className="h-8 w-8" />
             </div>
-            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#E9B65C] uppercase">
-              <TitritStar className="h-3.5 w-3.5" color="#E9B65C" />
+            <div className="inline-flex items-center gap-2 text-xs font-bold tracking-[0.2em] text-[#A44F2C] uppercase">
+              <TitritStar className="h-3.5 w-3.5" color="#C66B43" />
               <span>{t("referenceLabel")}: {result.referenceCode}</span>
             </div>
-            <h2 className="font-display text-3xl font-bold text-[#FAF8F3] uppercase sm:text-4xl">
+            <h2 className="font-editorial text-3xl text-[#17252B] sm:text-4xl">
               {t("successTitlePrelaunch")}
             </h2>
-            <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#9FAEB5] sm:text-base">
+            <p className="mx-auto max-w-xl text-sm leading-relaxed text-[#46575E] sm:text-base">
               {t("successBodyPrelaunch")}
             </p>
             {!result.backendConfigured && (
-              <p className="mx-auto max-w-xl border border-[#E9B65C]/35 bg-[#17252B] p-4 text-xs text-[#BAC9D1]">
+              <p className="mx-auto max-w-xl border border-[#C66B43]/40 bg-[#C66B43]/10 p-4 text-xs text-[#8F3D1B]">
                 {t("backendUnconfiguredNotice")}
               </p>
             )}
@@ -691,12 +689,12 @@ export function BookingWizard() {
 
         {/* Wizard Controls */}
         {step < 8 && (
-          <div className="mt-10 flex items-center justify-between border-t border-[#FAF8F3]/15 pt-6">
+          <div className="mt-10 flex items-center justify-between border-t border-[#17252B]/12 pt-6">
             {step > 1 ? (
               <button
                 type="button"
                 onClick={prevStep}
-                className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F3]/25 px-5 py-3 text-xs font-semibold tracking-[0.14em] text-[#FAF8F3] uppercase hover:border-[#E9B65C] hover:text-[#E9B65C]"
+                className="inline-flex items-center gap-2 border border-[#17252B]/25 px-5 py-3 text-xs font-semibold tracking-[0.14em] text-[#17252B] uppercase hover:border-[#123F49]"
               >
                 <ArrowLeft className="h-4 w-4 rtl:rotate-180" />
                 <span>{tCommon("previous")}</span>
@@ -709,7 +707,7 @@ export function BookingWizard() {
               <button
                 type="button"
                 onClick={nextStep}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
+                className="inline-flex items-center gap-2 bg-[#123F49] px-7 py-3.5 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
               >
                 <span>{tCommon("next")}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" />
@@ -719,7 +717,7 @@ export function BookingWizard() {
                 type="button"
                 disabled={submitting}
                 onClick={handleSubmit}
-                className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-8 py-4 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3] disabled:opacity-60"
+                className="inline-flex items-center gap-2 bg-[#C66B43] px-8 py-4 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#123F49] disabled:opacity-60"
               >
                 <Compass className="h-4 w-4" />
                 <span>

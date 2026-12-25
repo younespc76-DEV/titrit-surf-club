@@ -65,14 +65,14 @@ export default async function StayDetailPage({
         ]}
       />
 
-      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
+      <section className="bg-[#F5EFE4] py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           {/* Editorial Story & Gallery */}
           <div className="space-y-10 lg:col-span-8">
             <div className="space-y-4">
-              <p className="text-xs font-semibold text-[#E9B65C]">✦ {tStay("conceptDisclaimer")}</p>
-              <p className="text-lg leading-relaxed text-[#FAF8F3]">{tLoc(room.description, loc)}</p>
-              <p className="text-base leading-relaxed text-[#9FAEB5]">
+              <p className="text-xs font-semibold text-[#A44F2C]">✦ {tStay("conceptDisclaimer")}</p>
+              <p className="text-lg leading-relaxed text-[#17252B]">{tLoc(room.description, loc)}</p>
+              <p className="text-base leading-relaxed text-[#46575E]">
                 {tLoc(room.editorialStory, loc)}
               </p>
             </div>
@@ -82,7 +82,7 @@ export default async function StayDetailPage({
               {room.gallery.map((img, i) => (
                 <figure
                   key={`${img.src}-${i}`}
-                  className="relative overflow-hidden border border-[#FAF8F3]/15 bg-[#243239]"
+                  className="relative overflow-hidden border border-[#17252B]/12 bg-[#FAF8F3]"
                 >
                   <div className="aspect-[4/3]">
                     <img
@@ -99,17 +99,17 @@ export default async function StayDetailPage({
             </div>
 
             {/* Planned Amenities */}
-            <div className="border-t border-[#FAF8F3]/15 pt-8">
-              <h2 className="font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+            <div className="border-t border-[#17252B]/12 pt-8">
+              <h2 className="font-editorial text-2xl font-medium text-[#17252B]">
                 Planned Space Features &amp; Amenities
               </h2>
               <ul className="mt-6 grid gap-3 sm:grid-cols-2">
                 {(room.amenities[loc] || room.amenities.en).map((am) => (
                   <li
                     key={am}
-                    className="flex items-center gap-3 border border-[#FAF8F3]/15 bg-[#243239] px-4 py-3 text-sm text-[#FAF8F3]"
+                    className="flex items-center gap-3 border border-[#17252B]/10 bg-[#FAF8F3] px-4 py-3 text-sm text-[#17252B]"
                   >
-                    <Check className="h-4 w-4 shrink-0 text-[#E9B65C]" aria-hidden="true" />
+                    <Check className="h-4 w-4 shrink-0 text-[#C66B43]" aria-hidden="true" />
                     <span>{am}</span>
                   </li>
                 ))}
@@ -119,35 +119,35 @@ export default async function StayDetailPage({
 
           {/* Sticky Pre-Launch Inquiry & Availability Status Panel */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-28 space-y-6 border border-[#FAF8F3]/15 bg-[#243239] p-7">
-              <div className="space-y-2 border-b border-[#FAF8F3]/12 pb-5">
-                <ConceptBadge label={tCommon("prelaunchBadge")} />
-                <p className="pt-2 font-display text-2xl font-semibold text-[#FAF8F3]">
+            <div className="sticky top-28 space-y-6 border border-[#17252B]/15 bg-[#FAF8F3] p-7">
+              <div className="space-y-2 border-b border-[#17252B]/10 pb-5">
+                <ConceptBadge label={tCommon("prelaunchBadge")} tone="terracotta" />
+                <p className="pt-2 font-editorial text-2xl font-medium text-[#17252B]">
                   {tCommon("pricingTba")}
                 </p>
-                <p className="text-xs text-[#9FAEB5]">{tCommon("datesTba")}</p>
+                <p className="text-xs text-[#46575E]">{tCommon("datesTba")}</p>
               </div>
 
               <dl className="space-y-3 text-sm">
                 <div className="flex items-start gap-3">
-                  <BedDouble className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
+                  <BedDouble className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B43]" />
                   <div>
-                    <dt className="text-xs font-semibold text-[#E9B65C] uppercase">Configuration</dt>
-                    <dd className="text-[#FAF8F3]">{tLoc(room.bedConfig, loc)}</dd>
+                    <dt className="text-xs font-semibold text-[#123F49] uppercase">Configuration</dt>
+                    <dd className="text-[#17252B]">{tLoc(room.bedConfig, loc)}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
+                  <Users className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B43]" />
                   <div>
-                    <dt className="text-xs font-semibold text-[#E9B65C] uppercase">Capacity</dt>
-                    <dd className="text-[#FAF8F3]">{tLoc(room.guestCapacityLabel, loc)}</dd>
+                    <dt className="text-xs font-semibold text-[#123F49] uppercase">Capacity</dt>
+                    <dd className="text-[#17252B]">{tLoc(room.guestCapacityLabel, loc)}</dd>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
+                  <Calendar className="mt-0.5 h-4 w-4 shrink-0 text-[#C66B43]" />
                   <div>
-                    <dt className="text-xs font-semibold text-[#E9B65C] uppercase">Availability</dt>
-                    <dd className="text-[#9FAEB5]">
+                    <dt className="text-xs font-semibold text-[#123F49] uppercase">Availability</dt>
+                    <dd className="text-[#46575E]">
                       Live availability calendar opens once Taghazout property dates are finalized.
                     </dd>
                   </div>
@@ -156,7 +156,7 @@ export default async function StayDetailPage({
 
               <Link
                 href={room.bookableUnit ? `/booking?stay=${room.slug}` : "/booking"}
-                className="flex w-full items-center justify-center gap-2 rounded-full bg-[#E9B65C] px-6 py-4 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase transition-colors hover:bg-[#FAF8F3]"
+                className="flex w-full items-center justify-center gap-2 bg-[#123F49] px-6 py-4 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase transition-colors hover:bg-[#17252B]"
               >
                 <span>{tCommon("registerInterest")}</span>
                 <ArrowUpRight className="h-4 w-4" />
@@ -166,8 +166,8 @@ export default async function StayDetailPage({
         </div>
 
         {/* Related Accommodation Concepts */}
-        <div className="mx-auto mt-20 max-w-7xl border-t border-[#FAF8F3]/15 px-4 pt-14 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#FAF8F3] uppercase">
+        <div className="mx-auto mt-20 max-w-7xl border-t border-[#17252B]/12 px-4 pt-14 sm:px-6 lg:px-8">
+          <h2 className="font-editorial text-3xl font-medium text-[#17252B]">
             Explore Other Spaces
           </h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
@@ -175,7 +175,7 @@ export default async function StayDetailPage({
               <Link
                 key={item.slug}
                 href={`/stay/${item.slug}`}
-                className="group border border-[#FAF8F3]/15 bg-[#243239] transition-colors hover:border-[#E9B65C]"
+                className="group border border-[#17252B]/12 bg-[#FAF8F3] transition-colors hover:border-[#C66B43]"
               >
                 <div className="editorial-image-wrap aspect-[4/3]">
                   <img
@@ -186,10 +186,10 @@ export default async function StayDetailPage({
                   />
                 </div>
                 <div className="p-5">
-                  <p className="font-display text-xl font-semibold text-[#FAF8F3] uppercase group-hover:text-[#E9B65C]">
+                  <p className="font-editorial text-xl font-medium text-[#17252B] group-hover:text-[#123F49]">
                     {tLoc(item.name, loc)}
                   </p>
-                  <p className="mt-1 text-xs text-[#9FAEB5]">{tLoc(item.tagline, loc)}</p>
+                  <p className="mt-1 text-xs text-[#46575E]">{tLoc(item.tagline, loc)}</p>
                 </div>
               </Link>
             ))}

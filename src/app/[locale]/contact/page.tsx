@@ -45,19 +45,19 @@ export default async function ContactPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
       />
 
-      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
+      <section className="bg-[#F5EFE4] py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-7">
             <ContactForm />
           </div>
 
           <aside className="space-y-6 lg:col-span-5">
-            <div className="space-y-4 border border-[#FAF8F3]/15 bg-[#123F49] p-8 text-[#FAF8F3]">
+            <div className="space-y-4 border border-[#17252B]/14 bg-[#17252B] p-8 text-[#FAF8F3]">
               <p className="eyebrow text-[#E9B65C]">TITRIT SURF CLUB · ⵜⵉⵜⵔⵉⵜ</p>
-              <h2 className="font-display text-2xl font-bold uppercase">{t("channelsTitle")}</h2>
-              <p className="text-sm leading-relaxed text-[#BAC9D1]">{t("channelsNote")}</p>
+              <h2 className="font-editorial text-3xl">{t("channelsTitle")}</h2>
+              <p className="text-sm leading-relaxed text-[#F5EFE4]/80">{t("channelsNote")}</p>
 
-              <div className="space-y-3 border-t border-[#FAF8F3]/15 pt-5 text-sm">
+              <div className="space-y-3 border-t border-[#FAF8F3]/12 pt-5 text-sm">
                 <p className="flex items-start gap-3">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
                   <span>
@@ -91,7 +91,7 @@ export default async function ContactPage({
                     href={whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-4 py-2.5 text-xs font-bold tracking-wider text-[#17252B] uppercase"
+                    className="inline-flex items-center gap-2 bg-[#E9B65C] px-4 py-2.5 text-xs font-bold tracking-wider text-[#17252B] uppercase"
                   >
                     <MessageCircle className="h-4 w-4" />
                     <span>WhatsApp</span>
@@ -103,7 +103,7 @@ export default async function ContactPage({
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 rounded-full border border-[#FAF8F3]/25 px-4 py-2.5 text-xs font-semibold tracking-wider text-[#FAF8F3] uppercase hover:border-[#E9B65C]"
+                    className="inline-flex items-center gap-2 border border-[#FAF8F3]/25 px-4 py-2.5 text-xs font-semibold tracking-wider text-[#FAF8F3] uppercase hover:border-[#E9B65C]"
                   >
                     <Camera className="h-4 w-4" aria-hidden="true" />
                     <span>Instagram</span>

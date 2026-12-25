@@ -20,7 +20,7 @@ export async function generateMetadata({
     pathname: "/about",
     title: "Our Story & Amazigh Roots — TITRIT SURF CLUB (ⵜⵉⵜⵔⵉⵜ)",
     description:
-      "Titrit means star in Tamazight. Learn the story, Moroccan and Amazigh heritage, values, and pre-launch vision behind TITRIT SURF CLUB in Taghazout, Morocco.",
+      "Titrit means star in Tamazight. Learn the story, Amazigh heritage, values, and pre-launch vision behind TITRIT SURF CLUB in Taghazout, Morocco.",
   });
 }
 
@@ -47,30 +47,27 @@ export default async function AboutPage({
       />
 
       {/* Brand Story Spread */}
-      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
+      <section className="bg-[#F5EFE4] py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl items-start gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="space-y-6 lg:col-span-7">
-            <div className="inline-flex items-center gap-3 border-s-2 border-[#E9B65C] bg-[#243239] px-5 py-3">
-              <span className="font-tifinagh text-2xl text-[#E9B65C]">ⵜⵉⵜⵔⵉⵜ</span>
-              <span className="text-xs font-semibold tracking-[0.18em] text-[#FAF8F3] uppercase">
+            <div className="inline-flex items-center gap-3 border-s-2 border-[#C66B43] bg-[#FAF8F3] px-5 py-3">
+              <span className="font-tifinagh text-2xl text-[#123F49]">ⵜⵉⵜⵔⵉⵜ</span>
+              <span className="text-xs font-semibold tracking-[0.18em] text-[#17252B] uppercase">
                 Titrit · Star in Tamazight
               </span>
             </div>
 
-            <h2 className="font-display text-4xl leading-tight font-bold text-[#FAF8F3] uppercase sm:text-5xl">
-              Come for the waves.{" "}
-              <span className="font-headline font-medium lowercase italic text-[#E9B65C] rtl:not-italic">
-                Stay for the people.
-              </span>
+            <h2 className="font-editorial text-4xl leading-tight font-medium text-[#17252B] sm:text-5xl">
+              Come for the waves. Stay for the people.
             </h2>
 
-            <div className="space-y-5 text-base leading-[1.82] text-[#BAC9D1] sm:text-lg">
-              <p className="font-medium text-[#FAF8F3]">
-                Titrit means star in Tamazight. Inspired by our Amazigh roots and the wild beauty of
-                Morocco&apos;s Atlantic coast, TITRIT SURF CLUB is a place to find your rhythm,
+            <div className="space-y-5 text-base leading-[1.82] text-[#17252B]/85 sm:text-lg">
+              <p className="font-medium text-[#17252B]">
+                Titrit means star in Tamazight. Inspired by our Amazigh roots and the wild beauty
+                of Morocco&apos;s Atlantic coast, TITRIT SURF CLUB is a place to find your rhythm,
                 discover new horizons and connect with people who share your love for the ocean.
               </p>
-              <p>
+              <p className="text-[#46575E]">
                 Whether you&apos;re catching your first wave, chasing the perfect swell or simply
                 looking for a place to belong, your journey starts here. We believe a surf hostel
                 should never feel like an anonymous hotel corridor—nor like an improvised crash
@@ -78,7 +75,7 @@ export default async function AboutPage({
                 Moroccan cedar, handwoven wool, and open skies where solo travelers, beginners,
                 experienced surfers, and remote creatives gather around one table.
               </p>
-              <p>
+              <p className="text-[#46575E]">
                 Because TITRIT SURF CLUB is currently in development in Taghazout, we share our
                 vision openly and honestly. Every interior visual on this website is clearly marked
                 as an illustrative architectural concept, and confirmed opening dates, property
@@ -89,7 +86,7 @@ export default async function AboutPage({
           </div>
 
           <div className="space-y-6 lg:col-span-5">
-            <div className="editorial-image-wrap relative aspect-[3/4] border border-[#FAF8F3]/15">
+            <div className="editorial-image-wrap relative aspect-[3/4] border border-[#17252B]/12">
               <img
                 src="/images/brand-amazigh-coast.webp"
                 alt="Handwoven Amazigh rug beside a cream surfboard against sunlit Moroccan plaster"
@@ -100,15 +97,15 @@ export default async function AboutPage({
               </div>
             </div>
 
-            <div className="border border-[#FAF8F3]/15 bg-[#243239] p-6">
-              <p className="eyebrow text-[#E9B65C]">Pre-Launch Honesty</p>
-              <p className="mt-2 text-sm leading-relaxed text-[#9FAEB5]">
+            <div className="border border-[#17252B]/12 bg-[#FAF8F3] p-6">
+              <p className="eyebrow text-[#A44F2C]">Pre-Launch Honesty</p>
+              <p className="mt-2 text-sm leading-relaxed text-[#46575E]">
                 Zero invented reviews. Zero unconfirmed opening dates. Zero fake room availability.
                 Join our community today to follow real milestones from concept to opening day.
               </p>
               <Link
                 href="/booking"
-                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
+                className="mt-4 inline-flex items-center gap-2 text-xs font-bold tracking-[0.16em] text-[#123F49] uppercase hover:text-[#A44F2C]"
               >
                 <span>{tCommon("joinCommunity")}</span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
@@ -118,7 +115,7 @@ export default async function AboutPage({
         </div>
 
         {/* Core Values */}
-        <div className="mx-auto mt-20 max-w-7xl border-t border-[#FAF8F3]/15 px-4 pt-16 sm:px-6 lg:px-8">
+        <div className="mx-auto mt-20 max-w-7xl border-t border-[#17252B]/12 px-4 pt-16 sm:px-6 lg:px-8">
           <div className="grid gap-8 md:grid-cols-3">
             {[
               {
@@ -137,12 +134,10 @@ export default async function AboutPage({
                 body: "Welcoming solo backpackers, Moroccan residents, international travelers, couples, and remote workers under one warm roof.",
               },
             ].map((val) => (
-              <div key={val.title} className="space-y-3 border border-[#FAF8F3]/15 bg-[#243239] p-7">
-                <val.icon className="h-6 w-6 text-[#E9B65C]" />
-                <h3 className="font-display text-xl font-semibold text-[#FAF8F3] uppercase">
-                  {val.title}
-                </h3>
-                <p className="text-sm leading-relaxed text-[#9FAEB5]">{val.body}</p>
+              <div key={val.title} className="space-y-3 border border-[#17252B]/10 bg-[#FAF8F3] p-7">
+                <val.icon className="h-6 w-6 text-[#C66B43]" />
+                <h3 className="font-editorial text-2xl text-[#17252B]">{val.title}</h3>
+                <p className="text-sm leading-relaxed text-[#46575E]">{val.body}</p>
               </div>
             ))}
           </div>

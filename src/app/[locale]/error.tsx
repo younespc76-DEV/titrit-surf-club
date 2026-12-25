@@ -20,28 +20,26 @@ export default function LocaleError({
   }, [error]);
 
   return (
-    <section className="flex min-h-[82vh] items-center justify-center bg-[#17252B] px-6 py-32 text-center text-[#FAF8F3]">
+    <section className="flex min-h-[82vh] items-center justify-center bg-[#F5EFE4] px-6 py-32 text-center text-[#17252B]">
       <div className="max-w-lg space-y-6">
-        <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#E9B65C]/40">
-          <TitritStar className="h-7 w-7" color="#E9B65C" />
+        <div className="mx-auto flex h-14 w-14 items-center justify-center border border-[#C66B43]/40">
+          <TitritStar className="h-7 w-7" color="#C66B43" />
         </div>
-        <h1 className="font-display text-3xl font-bold uppercase sm:text-4xl">
-          {t("serverErrorTitle")}
-        </h1>
-        <p className="text-sm leading-relaxed text-[#9FAEB5] sm:text-base">
+        <h1 className="font-editorial text-3xl font-medium sm:text-4xl">{t("serverErrorTitle")}</h1>
+        <p className="text-sm leading-relaxed text-[#46575E] sm:text-base">
           {t("serverErrorBody")}
         </p>
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <button
             type="button"
             onClick={reset}
-            className="rounded-full bg-[#E9B65C] px-6 py-3 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
+            className="bg-[#123F49] px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
           >
             {t("tryAgain")}
           </button>
           <Link
             href="/"
-            className="rounded-full border border-[#FAF8F3]/25 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#FAF8F3] uppercase hover:border-[#E9B65C] hover:text-[#E9B65C]"
+            className="border border-[#17252B]/25 px-6 py-3 text-xs font-semibold tracking-[0.16em] text-[#17252B] uppercase hover:border-[#123F49]"
           >
             {tCommon("backToHome")}
           </Link>

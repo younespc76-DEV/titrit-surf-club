@@ -67,7 +67,7 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale} dir={dir} className={fontVariables}>
-      <body className="min-h-screen bg-[#17252B] text-[#FAF8F3] antialiased selection:bg-[#E9B65C] selection:text-[#17252B]">
+      <body className="min-h-screen bg-[#F5EFE4] text-[#17252B] antialiased selection:bg-[#E9B65C]/40 selection:text-[#17252B]">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <a
             href="#main-content"

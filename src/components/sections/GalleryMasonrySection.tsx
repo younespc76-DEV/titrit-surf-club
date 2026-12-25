@@ -19,7 +19,7 @@ const CATEGORIES: ("all" | GalleryCategory)[] = [
 ];
 
 /**
- * Concept B — Section 08 / VISUAL ARCHIVE (Midnight Elevated #243239)
+ * Concept A — Section 08 / VISUAL ARCHIVE (Warm Sand #F5EFE4)
  */
 export function GalleryMasonrySection({
   limit,
@@ -73,29 +73,29 @@ export function GalleryMasonrySection({
   return (
     <section
       aria-labelledby="gallery-masonry-heading"
-      className="border-t border-[#FAF8F3]/10 bg-[#243239] py-24 text-[#FAF8F3] sm:py-32"
+      className="border-t border-[#CBC6BC] bg-[#F5EFE4] py-24 text-[#17252B] sm:py-32"
     >
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-16">
         {!hideHeader && (
           <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
-              <span className="eyebrow mb-3 block text-[#E9B65C]">08 / {t("eyebrow")}</span>
+              <span className="eyebrow mb-3 block text-[#974722]">08 / {t("eyebrow")}</span>
               <h2
                 id="gallery-masonry-heading"
-                className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#FAF8F3] uppercase sm:text-5xl lg:text-[4rem]"
+                className="font-display text-4xl leading-[0.98] font-bold tracking-[-0.025em] text-[#17252B] uppercase sm:text-5xl lg:text-[4rem]"
               >
                 {locale === "ar" ? (
                   t("headline")
                 ) : (
                   <>
                     LIGHT, SALT &amp;{" "}
-                    <span className="font-headline font-medium lowercase italic text-[#E9B65C]">
+                    <span className="font-headline font-medium lowercase italic text-[#974722]">
                       warm earth.
                     </span>
                   </>
                 )}
               </h2>
-              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#9FAEB5]">
+              <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-[#49473F]">
                 {t("subtitle")}
               </p>
             </div>
@@ -103,7 +103,7 @@ export function GalleryMasonrySection({
             {limit && (
               <Link
                 href="/gallery"
-                className="inline-flex shrink-0 items-center gap-2 border-b border-[#E9B65C] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#E9B65C] uppercase hover:border-[#FAF8F3] hover:text-[#FAF8F3]"
+                className="inline-flex shrink-0 items-center gap-2 border-b-2 border-[#123F49] pb-1 font-display text-[13px] font-semibold tracking-[0.14em] text-[#123F49] uppercase hover:border-[#974722] hover:text-[#974722]"
               >
                 <span>{t("viewAll")}</span>
                 <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
@@ -127,8 +127,8 @@ export function GalleryMasonrySection({
               className={cn(
                 "border px-4 py-2 text-xs font-semibold tracking-[0.16em] uppercase transition-colors",
                 activeCategory === cat
-                  ? "border-[#E9B65C] bg-[#E9B65C] text-[#17252B]"
-                  : "border-[#FAF8F3]/20 bg-[#17252B] text-[#FAF8F3] hover:border-[#E9B65C] hover:text-[#E9B65C]"
+                  ? "border-[#123F49] bg-[#123F49] text-[#FAF8F3]"
+                  : "border-[#CBC6BC] bg-[#FAF8F3] text-[#17252B] hover:border-[#974722]"
               )}
             >
               {t(`categories.${cat}`)}
@@ -141,7 +141,7 @@ export function GalleryMasonrySection({
           {visibleItems.map((item, idx) => (
             <figure
               key={item.id}
-              className="group relative break-inside-avoid overflow-hidden border border-[#FAF8F3]/15 bg-[#17252B]"
+              className="group relative break-inside-avoid overflow-hidden border border-[#CBC6BC] bg-[#FAF8F3]"
             >
               <button
                 type="button"
@@ -167,16 +167,16 @@ export function GalleryMasonrySection({
                     tone={item.imageKind === "concept" ? "dark" : "light"}
                   />
                 </div>
-                <span className="absolute end-3 bottom-3 inline-flex h-9 w-9 items-center justify-center bg-[#17252B]/85 text-[#E9B65C] opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="absolute end-3 bottom-3 inline-flex h-9 w-9 items-center justify-center bg-[#17252B]/80 text-[#FAF8F3] opacity-0 transition-opacity group-hover:opacity-100">
                   <Maximize2 className="h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
 
               <figcaption className="space-y-1 p-4">
-                <p className="font-display text-base font-semibold text-[#FAF8F3] uppercase">
+                <p className="font-display text-base font-semibold text-[#17252B] uppercase">
                   {tLoc(item.title, locale)}
                 </p>
-                <p className="text-xs leading-relaxed text-[#9FAEB5]">
+                <p className="text-xs leading-relaxed text-[#49473F]">
                   {tLoc(item.caption, locale)}
                 </p>
               </figcaption>

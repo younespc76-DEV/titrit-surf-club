@@ -78,12 +78,12 @@ export default async function JournalArticlePage({
         ]}
       />
 
-      <article className="bg-[#17252B] py-16 text-[#FAF8F3] sm:py-24">
+      <article className="bg-[#FAF8F3] py-16 sm:py-24">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#FAF8F3]/15 pb-6 text-xs text-[#9FAEB5]">
+          <div className="mb-10 flex flex-wrap items-center justify-between gap-4 border-b border-[#17252B]/12 pb-6 text-xs text-[#46575E]">
             <Link
               href="/journal"
-              className="inline-flex items-center gap-2 font-semibold tracking-wider text-[#E9B65C] uppercase hover:text-[#FAF8F3]"
+              className="inline-flex items-center gap-2 font-semibold tracking-wider text-[#123F49] uppercase hover:text-[#A44F2C]"
             >
               <ArrowLeft className="h-3.5 w-3.5 rtl:rotate-180" />
               <span>All Journal Guides</span>
@@ -102,11 +102,11 @@ export default async function JournalArticlePage({
           <div className="space-y-12">
             {article.sections.map((sec, idx) => (
               <section key={idx} className="space-y-4">
-                <h2 className="font-display text-2xl font-bold text-[#FAF8F3] uppercase sm:text-3xl">
+                <h2 className="font-editorial text-3xl font-medium text-[#17252B]">
                   {tLoc(sec.heading, loc)}
                 </h2>
                 {(sec.paragraphs[loc] || sec.paragraphs.en).map((p, pIdx) => (
-                  <p key={pIdx} className="text-base leading-[1.85] text-[#BAC9D1] sm:text-lg">
+                  <p key={pIdx} className="text-base leading-[1.85] text-[#17252B]/85 sm:text-lg">
                     {p}
                   </p>
                 ))}
@@ -114,14 +114,12 @@ export default async function JournalArticlePage({
             ))}
 
             {/* Key Takeaways Box */}
-            <aside className="border-s-4 border-[#E9B65C] bg-[#243239] p-7">
-              <h3 className="font-display text-xl font-semibold text-[#FAF8F3] uppercase">
-                Key Takeaways
-              </h3>
-              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#BAC9D1]">
+            <aside className="border-s-4 border-[#C66B43] bg-[#F5EFE4] p-7">
+              <h3 className="font-editorial text-2xl text-[#17252B]">Key Takeaways</h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-[#17252B]/85">
                 {(article.takeaways[loc] || article.takeaways.en).map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
-                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#E9B65C]" />
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-[#123F49]" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -131,22 +129,20 @@ export default async function JournalArticlePage({
         </div>
 
         {/* Related Guides */}
-        <div className="mx-auto mt-20 max-w-7xl border-t border-[#FAF8F3]/15 px-4 pt-14 sm:px-6 lg:px-8">
-          <h2 className="font-display text-3xl font-bold text-[#FAF8F3] uppercase">
-            Continue Reading
-          </h2>
+        <div className="mx-auto mt-20 max-w-7xl border-t border-[#17252B]/12 px-4 pt-14 sm:px-6 lg:px-8">
+          <h2 className="font-editorial text-3xl font-medium text-[#17252B]">Continue Reading</h2>
           <div className="mt-8 grid gap-6 md:grid-cols-3">
             {related.map((rel) => (
               <Link
                 key={rel.slug}
                 href={`/journal/${rel.slug}`}
-                className="group border border-[#FAF8F3]/15 bg-[#243239] p-6 transition-colors hover:border-[#E9B65C]"
+                className="group border border-[#17252B]/12 bg-[#F5EFE4] p-6 transition-colors hover:border-[#C66B43]"
               >
-                <p className="eyebrow text-[#E9B65C]">{tLoc(rel.category, loc)}</p>
-                <p className="mt-2 font-display text-lg font-semibold text-[#FAF8F3] uppercase group-hover:text-[#E9B65C]">
+                <p className="eyebrow text-[#A44F2C]">{tLoc(rel.category, loc)}</p>
+                <p className="mt-2 font-editorial text-xl font-medium text-[#17252B] group-hover:text-[#123F49]">
                   {tLoc(rel.title, loc)}
                 </p>
-                <p className="mt-2 text-xs leading-relaxed text-[#9FAEB5]">
+                <p className="mt-2 text-xs leading-relaxed text-[#46575E]">
                   {tLoc(rel.excerpt, loc)}
                 </p>
               </Link>

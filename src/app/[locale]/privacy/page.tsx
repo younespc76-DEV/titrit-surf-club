@@ -41,10 +41,10 @@ export default async function PrivacyPage({
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Privacy Policy" }]}
       />
 
-      <section className="bg-[#17252B] py-16 text-[#FAF8F3] sm:py-24">
-        <div className="mx-auto max-w-3xl space-y-8 px-4 text-sm leading-relaxed text-[#BAC9D1] sm:px-6 sm:text-base">
-          <div className="flex items-start gap-3 border-s-4 border-[#E9B65C] bg-[#243239] p-5 text-xs leading-relaxed text-[#FAF8F3] sm:text-sm">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#E9B65C]" />
+      <section className="bg-[#FAF8F3] py-16 sm:py-24">
+        <div className="mx-auto max-w-3xl space-y-8 px-4 text-sm leading-relaxed text-[#17252B]/85 sm:px-6 sm:text-base">
+          <div className="flex items-start gap-3 border-s-4 border-[#C66B43] bg-[#F5EFE4] p-5 text-xs leading-relaxed text-[#17252B] sm:text-sm">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[#C66B43]" />
             <p>
               <strong>Template Notice — Not Reviewed Legal Advice:</strong> This document is a
               pre-launch legal template. Before operating commercially or processing live guest
@@ -56,9 +56,7 @@ export default async function PrivacyPage({
           </div>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
-              1. Data Controller Identity
-            </h2>
+            <h2 className="font-editorial text-2xl text-[#17252B]">1. Data Controller Identity</h2>
             <p>
               Legal entity name, Moroccan commercial registration (RC/ICE), confirmed Taghazout
               address, contact email, and CNDP declaration receipt number will be inserted here
@@ -67,7 +65,7 @@ export default async function PrivacyPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+            <h2 className="font-editorial text-2xl text-[#17252B]">
               2. Data Collected &amp; Minimization
             </h2>
             <p>
@@ -79,7 +77,7 @@ export default async function PrivacyPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+            <h2 className="font-editorial text-2xl text-[#17252B]">
               3. Lawful Basis, Consent &amp; Cookies
             </h2>
             <p>
@@ -90,7 +88,7 @@ export default async function PrivacyPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
+            <h2 className="font-editorial text-2xl text-[#17252B]">
               4. Storage, Security &amp; Cross-Border Transfers
             </h2>
             <p>
@@ -101,9 +99,7 @@ export default async function PrivacyPage({
           </section>
 
           <section className="space-y-3">
-            <h2 className="font-display text-xl font-bold text-[#FAF8F3] uppercase">
-              5. Your Data Rights
-            </h2>
+            <h2 className="font-editorial text-2xl text-[#17252B]">5. Your Data Rights</h2>
             <p>
               Under Moroccan Law No. 09-08 (and GDPR where applicable), individuals have the right
               to request access, rectification, deletion, or objection regarding their personal data

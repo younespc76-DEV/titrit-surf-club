@@ -83,52 +83,53 @@ export default async function SurfRentalsPage({
         ]}
       />
 
-      <section className="bg-[#17252B] py-20 text-[#FAF8F3] sm:py-28">
+      {/* Spec Table Layout — visually distinct from Lessons */}
+      <section className="bg-[#F5EFE4] py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-12 grid gap-6 md:grid-cols-2">
-            <div className="border border-[#FAF8F3]/15 bg-[#243239] p-7">
-              <Thermometer className="h-6 w-6 text-[#E9B65C]" />
-              <h2 className="mt-3 font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+            <div className="border border-[#17252B]/12 bg-[#FAF8F3] p-7">
+              <Thermometer className="h-6 w-6 text-[#C66B43]" />
+              <h2 className="mt-3 font-editorial text-2xl text-[#17252B]">
                 Atlantic Wetsuit Guide
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#9FAEB5]">
-                <strong className="text-[#FAF8F3]">Dec – May (16°C–18°C):</strong> 4/3 mm or warm 3/2 mm full wetsuit recommended.
+              <p className="mt-2 text-sm leading-relaxed text-[#46575E]">
+                <strong>Dec – May (16°C–18°C):</strong> 4/3 mm or warm 3/2 mm full wetsuit recommended.
                 <br />
-                <strong className="text-[#FAF8F3]">Jun – Nov (19°C–21°C):</strong> 3/2 mm full suit or shorty depending on wind chill.
+                <strong>Jun – Nov (19°C–21°C):</strong> 3/2 mm full suit or shorty depending on wind chill.
               </p>
             </div>
-            <div className="border border-[#FAF8F3]/15 bg-[#243239] p-7">
-              <Waves className="h-6 w-6 text-[#E9B65C]" />
-              <h2 className="mt-3 font-display text-2xl font-semibold text-[#FAF8F3] uppercase">
+            <div className="border border-[#17252B]/12 bg-[#FAF8F3] p-7">
+              <Waves className="h-6 w-6 text-[#123F49]" />
+              <h2 className="mt-3 font-editorial text-2xl text-[#17252B]">
                 Quiver Swap Philosophy
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#9FAEB5]">
+              <p className="mt-2 text-sm leading-relaxed text-[#46575E]">
                 Ride a 9&apos;2&quot; log on mellow summer mornings and switch to a crisp mid-length
                 when northwest groundswell pulses into the bay. Tariffs in MAD announced before opening.
               </p>
             </div>
           </div>
 
-          <div className="overflow-x-auto border border-[#FAF8F3]/15 bg-[#243239]">
+          <div className="overflow-x-auto border border-[#17252B]/15 bg-[#FAF8F3]">
             <table className="w-full min-w-[640px] border-collapse text-start text-sm">
               <thead>
-                <tr className="border-b border-[#FAF8F3]/15 bg-[#123F49] text-xs tracking-[0.14em] text-[#FAF8F3] uppercase">
+                <tr className="border-b border-[#17252B]/15 bg-[#123F49] text-xs tracking-[0.14em] text-[#FAF8F3] uppercase">
                   <th className="p-4 text-start font-semibold">Category</th>
                   <th className="p-4 text-start font-semibold">Planned Size Range</th>
                   <th className="p-4 text-start font-semibold">Best Suited For</th>
                   <th className="p-4 text-start font-semibold">Rate (MAD)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#FAF8F3]/10">
+              <tbody className="divide-y divide-[#17252B]/10">
                 {QUIVER_SPEC_ROWS.map((row) => (
-                  <tr key={row.category} className="hover:bg-[#17252B]/60">
-                    <td className="p-4 font-display text-base font-semibold text-[#FAF8F3]">
+                  <tr key={row.category} className="hover:bg-[#F5EFE4]/60">
+                    <td className="p-4 font-editorial text-lg font-medium text-[#17252B]">
                       {row.category}
-                      <p className="mt-0.5 font-sans text-xs font-normal text-[#9FAEB5]">{row.notes}</p>
+                      <p className="mt-0.5 font-sans text-xs text-[#46575E]">{row.notes}</p>
                     </td>
-                    <td className="p-4 font-mono text-xs text-[#E9B65C]">{row.sizes}</td>
-                    <td className="p-4 text-[#BAC9D1]">{row.idealFor}</td>
-                    <td className="p-4 text-xs font-semibold text-[#E9B65C] uppercase">
+                    <td className="p-4 font-mono text-xs text-[#123F49]">{row.sizes}</td>
+                    <td className="p-4 text-[#46575E]">{row.idealFor}</td>
+                    <td className="p-4 text-xs font-semibold text-[#A44F2C] uppercase">
                       {tCommon("pricingTba")}
                     </td>
                   </tr>
@@ -140,7 +141,7 @@ export default async function SurfRentalsPage({
           <div className="mt-10 flex justify-end">
             <Link
               href="/booking"
-              className="inline-flex items-center gap-2 rounded-full bg-[#E9B65C] px-7 py-4 text-xs font-bold tracking-[0.16em] text-[#17252B] uppercase hover:bg-[#FAF8F3]"
+              className="inline-flex items-center gap-2 bg-[#123F49] px-7 py-4 text-xs font-bold tracking-[0.16em] text-[#FAF8F3] uppercase hover:bg-[#17252B]"
             >
               <span>{tCommon("registerInterest")}</span>
               <ArrowUpRight className="h-4 w-4" />
@@ -149,6 +150,7 @@ export default async function SurfRentalsPage({
         </div>
       </section>
 
+      {/* Embed interactive 3D custom TITRIT concept surfboard right on the Rentals page too! */}
       <SurfboardSection />
       <FinalCtaSection />
     </>

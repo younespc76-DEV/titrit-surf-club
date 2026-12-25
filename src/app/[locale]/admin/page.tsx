@@ -40,7 +40,7 @@ export default async function AdminPage({
         imageAlt="Starry night sky over Taghazout"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Admin" }]}
       />
-      <section className="bg-[#17252B] py-16 text-[#FAF8F3] sm:py-24">
+      <section className="bg-[#F5EFE4] py-16 sm:py-24">
         <div className="px-4 sm:px-6 lg:px-8">
           <AdminDashboardClient />
         </div>
